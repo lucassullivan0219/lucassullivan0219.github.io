@@ -58,6 +58,9 @@
   t('real Joystick frame: both sticks centred', P.parseJoystick([0, 0, 0x22, 2, 0, 0, 0x22, 2]), { left: { x: 0, y: 0, direction: 0x22, event: 2 }, right: { x: 0, y: 0, direction: 0x22, event: 2 } });
   t('real Ack to our Ping: acks type 1, CRC 0x2d84', (function (a) { return [a.dataType, a.crc]; })(P.parseAck([0x0d, 0xa0, 0x0a, 0, 0, 0, 0, 0, 1, 0x84, 0x2d])), [1, 0x2d84]);
   t('our Ping frame to drone matches the CRC the Ack echoes', P.hex(P.ping(0x10)), '0a 55 01 08 70 10 00 00 00 00 00 00 00 00 84 2d');
+  t('parsePairing layout', P.parsePairing([1, 0, 2, 0, 3, 0, 9, 10, 20, 30, 40]), { address: [1, 2, 3], scramble: 9, channels: [10, 20, 30, 40] });
+  t('parseRssi signed', P.parseRssi([0xd8]).rssi, -40);
+  t('request Pairing frame', P.hex(P.request(0x12, 0x20)).slice(0, 20), '0a 55 04 01 70 20 12');
   t('parseLostConnection', P.parseLostConnection([0xe8, 3, 0x10, 0x27, 0x60, 0xea, 0, 0]), { timeNeutral: 1000, timeLanding: 10000, timeStop: 60000 });
   document.getElementById('sum').textContent = pass + ' passed, ' + fail + ' failed';
   document.title = (fail ? 'FAIL ' : 'PASS ') + pass + '/' + (pass + fail);

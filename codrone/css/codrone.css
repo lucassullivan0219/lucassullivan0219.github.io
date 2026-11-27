@@ -183,7 +183,7 @@ body{padding-inline:0;padding-bottom:0}
 .card{background:rgba(20,20,22,.94);border:1px solid var(--line);padding:14px;display:grid;gap:10px;min-width:0}
 .card h3{font:600 16px var(--font-head)}
 /* probe */
-.pscroll{overflow-x:auto}.pgrid{display:grid;grid-template-columns:100px repeat(4,minmax(64px,1fr)) 64px;gap:6px;align-items:center;min-width:480px}
+.pscroll{overflow-x:auto}.pgrid{display:grid;grid-template-columns:100px repeat(6,minmax(58px,1fr)) 64px;gap:6px;align-items:center;min-width:600px}
 .pgrid .h{font:500 11px var(--font-head);letter-spacing:.1em;color:var(--muted)}
 .pgrid .who{font:600 13px var(--font-head)}.pgrid .who small{display:block;font:400 11.5px var(--font-body);color:var(--muted)}
 .cnt{font:600 13px var(--font-mono);text-align:center;padding:6px;border:1px solid var(--seam)}

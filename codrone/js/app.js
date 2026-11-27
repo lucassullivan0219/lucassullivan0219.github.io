@@ -5,7 +5,7 @@
   'use strict';
   var P = window.CDPacket, L = window.CDLink;
   var $ = function (id) { return document.getElementById(id); };
-  var TABS = ['project', 'hardware', 'flow', 'probe', 'fly'];
+  var TABS = ['project', 'hardware', 'flow', 'docs', 'probe', 'fly'];
 
   /* ---------- tabs ---------- */
   var flowLoaded = false;
@@ -62,6 +62,8 @@
     if (p.dataType === P.DT.INFORMATION && (e = P.parseInformation(p.payload))) return '   = ' + e.modelName + ', firmware ' + e.version + ', built ' + e.date;
     if (p.dataType === P.DT.JOYSTICK && (e = P.parseJoystick(p.payload))) return '   = left (' + e.left.x + ',' + e.left.y + ') right (' + e.right.x + ',' + e.right.y + ')';
     if (p.dataType === P.DT.ACK && (e = P.parseAck(p.payload))) return '   = acks ' + (P.DT_NAME[e.dataType] || '0x' + e.dataType.toString(16)) + ', sender clock ' + e.time + ' ms';
+    if (p.dataType === P.DT.PAIRING && (e = P.parsePairing(p.payload))) return '   = radio address ' + e.address.map(function (a) { return '0x' + a.toString(16).padStart(4, '0'); }).join(' ') + ', scramble ' + e.scramble + ', channels ' + e.channels.join(' ') + '  (private: do not post)';
+    if (p.dataType === P.DT.RSSI && (e = P.parseRssi(p.payload))) return '   = ' + e.rssi + ' dBm (signed byte, unit assumed)';
     if (p.dataType === P.DT.LOST_CONNECTION && (e = P.parseLostConnection(p.payload))) return '   = neutral ' + e.timeNeutral + ', landing ' + e.timeLanding + ', stop ' + e.timeStop + ' (unit not documented, probably ms)';
     return '';
   }
@@ -80,7 +82,8 @@
   }
   var TARGETS = [[0x10, 'Drone'], [0x20, 'Controller'], [0x30, 'LinkClient'], [0x31, 'LinkServer']];
   var ASKS = [['PING', function (to) { return P.ping(to); }], ['INFO', function (to) { return P.request(P.DT.INFORMATION, to); }],
-              ['STATE', function (to) { return P.request(P.DT.STATE, to); }], ['LOST', function (to) { return P.request(P.DT.LOST_CONNECTION, to); }]];
+              ['STATE', function (to) { return P.request(P.DT.STATE, to); }], ['LOST', function (to) { return P.request(P.DT.LOST_CONNECTION, to); }],
+              ['PAIR', function (to) { return P.request(P.DT.PAIRING, to); }], ['RSSI', function (to) { return P.request(P.DT.RSSI, to); }]];
   var grid = $('pgrid');
   TARGETS.forEach(function (t) {
     var w = document.createElement('span'); w.className = 'who'; w.innerHTML = '0x' + t[0].toString(16) + '<small>' + t[1] + '</small>'; grid.appendChild(w);
@@ -123,7 +126,7 @@
         var m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
         s.pads[which].x = x; s.pads[which].y = y; drawPads();
       }
-      el.addEventListener('pointerdown', function (e) { if (id !== null) return; id = e.pointerId; el.setPointerCapture(id); el.classList.add('act'); setFrom(e); e.preventDefault(); });
+      el.addEventListener('pointerdown', function (e) { if (id !== null) return; id = e.pointerId; try { el.setPointerCapture(id); } catch (err) {} el.classList.add('act'); setFrom(e); e.preventDefault(); });
       el.addEventListener('pointermove', function (e) { if (e.pointerId === id) setFrom(e); });
       function up(e) { if (e.pointerId !== id) return; id = null; el.classList.remove('act'); s.pads[which].x = 0; s.pads[which].y = 0; drawPads(); }
       el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);

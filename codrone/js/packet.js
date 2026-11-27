@@ -9,7 +9,7 @@
   var DEV = { DRONE: 0x10, CONTROLLER: 0x20, LINK_CLIENT: 0x30, LINK_SERVER: 0x31, BASE: 0x70 };
   var DT = {
     PING: 0x01, ACK: 0x02, ERROR: 0x03, REQUEST: 0x04, ADDRESS: 0x06, INFORMATION: 0x07,
-    CONTROL: 0x10, COMMAND: 0x11, RSSI: 0x13, TIME_SYNC: 0x14,
+    CONTROL: 0x10, COMMAND: 0x11, PAIRING: 0x12, RSSI: 0x13, TIME_SYNC: 0x14,
     JOYSTICK: 0x71, STATE: 0x40, ATTITUDE: 0x41, ALTITUDE: 0x43, RANGE: 0x45, COUNT: 0x50, LOST_CONNECTION: 0x54
   };
   var CMD = { STOP: 0x01, FLIGHT_EVENT: 0x07 };
@@ -132,6 +132,13 @@
     if (p.length < 11) return null;
     return { time: u32(p, 0) + u32(p, 4) * 4294967296, dataType: p[8], crc: u16(p, 9) };
   }
+  /* Pairing (0x12), 11 bytes: three u16 radio addresses, u8 scramble, four u8 channels. Radio parameters of one pair: keep them private. */
+  function parsePairing(p) {
+    if (p.length < 11) return null;
+    return { address: [u16(p, 0), u16(p, 2), u16(p, 4)], scramble: p[6], channels: [p[7], p[8], p[9], p[10]] };
+  }
+  /* Rssi (0x13), 1 signed byte. */
+  function parseRssi(p) { return p.length < 1 ? null : { rssi: i8(p[0]) }; }
   function parseLostConnection(p) {
     if (p.length < 8) return null;
     return { timeNeutral: u16(p, 0), timeLanding: u16(p, 2), timeStop: u32(p, 4) };
@@ -144,7 +151,7 @@
   var api = { DEV: DEV, DT: DT, CMD: CMD, EVENT: EVENT, DT_NAME: DT_NAME, DEV_NAME: DEV_NAME, MODE_FLIGHT: MODE_FLIGHT,
     crc16: crc16, frame: frame, Parser: Parser, ping: ping, request: request, command: command,
     takeoff: takeoff, landing: landing, motorStop: motorStop, control: control,
-    parseState: parseState, parseAltitude: parseAltitude, parseInformation: parseInformation, parseJoystick: parseJoystick, parseAck: parseAck, parseError: parseError, parseTimeSync: parseTimeSync, parseLostConnection: parseLostConnection, i8: i8, hex: hex };
+    parseState: parseState, parseAltitude: parseAltitude, parseInformation: parseInformation, parseJoystick: parseJoystick, parseAck: parseAck, parsePairing: parsePairing, parseRssi: parseRssi, parseError: parseError, parseTimeSync: parseTimeSync, parseLostConnection: parseLostConnection, i8: i8, hex: hex };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.CDPacket = api;
 })(typeof window !== 'undefined' ? window : this);
