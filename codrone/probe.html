@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CoDrone Link Probe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Noto+Sans+TC:wght@400;500&display=swap">
+<style>
+/* Read-only probe: sends Ping (0x01) and Request (0x04) only, never Control (0x10) or Command (0x11).
+   Design system 黑漆・訊號紅: one dark look, red only for signal and the status band. */
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#141416;--line:#2e2e33;--seam:#222226;--paper:#ece8e1;--muted:#9a958e;
+  --red:#e01e37;--red-text:#ff5c6c;--lacq:#2a0b11;
+  --head:"Chakra Petch","Noto Sans TC",sans-serif;--body:"IBM Plex Sans","Noto Sans TC",sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--paper);font:15px/1.6 var(--body);
+  background-image:linear-gradient(180deg,rgba(236,232,225,.06),rgba(236,232,225,0) 40%),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,rgba(255,255,255,0) 1px 9px,rgba(0,0,0,.55) 9px 11px,rgba(255,255,255,0) 11px 22px);background-attachment:fixed}
+.band{background:var(--lacq);border-bottom:1px solid var(--red);padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.band h1{font:600 20px var(--head);margin:0;letter-spacing:.04em}
+.k{font:500 11px var(--head);letter-spacing:.1em;color:#cfc6bf}.v{font:600 14px var(--head)}
+main{max-width:1000px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left));display:grid;gap:16px}
+.card{background:rgba(20,20,22,.94);border:1px solid var(--line);padding:14px;display:grid;gap:10px;min-width:0}
+.card h2{font:600 16px var(--head);margin:0;letter-spacing:.04em}
+.note{font-size:13.5px;color:#cfcac2;margin:0}
+button{font:600 13px var(--head);letter-spacing:.06em;background:var(--panel);color:var(--paper);border:1px solid var(--line);padding:9px 12px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--red)}button:focus-visible{outline:2px solid var(--red-text);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--lacq);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));gap:6px;align-items:center}
+.grid .h{font:500 11px var(--head);letter-spacing:.1em;color:var(--muted)}
+.grid .who{font:600 13px var(--head)}
+.grid .who small{display:block;font:400 11.5px var(--body);color:var(--muted)}
+.cnt{font:600 13px var(--mono);text-align:center;padding:6px;border:1px solid var(--seam)}
+.cnt.hit{border-color:var(--red);color:var(--red-text)}
+#log{font:12.5px/1.5 var(--mono);background:#070708;border:1px solid var(--line);padding:10px;height:340px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.tx{color:var(--muted)}.rx{color:var(--paper)}.rx.link{color:var(--red-text)}.sys{color:#cfc6bf}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (max-width:640px){.grid{grid-template-columns:90px repeat(2,minmax(0,1fr))}.grid .h.x,.grid .x{display:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>LINK PROBE</h1>
+  <span><span class="k">PORT </span><span class="v" id="st-port">OFFLINE</span></span>
+  <span><span class="k">MODE </span><span class="v">READ-ONLY</span></span>
+  <span><span class="k">RX FRAMES </span><span class="v" id="st-rx">0</span></span>
+</header>
+<main>
+  <section class="card">
+    <h2>1 · CONNECT</h2>
+    <p class="note">遙控器用 micro USB 接電腦，裝上無人機電池，遙控器螢幕切到 LINK。按下面按鈕，在 Chrome 跳出的清單裡選遙控器（通常名稱有 STMicro 或 USB Serial）。這頁只送 Ping 和 Request，不會讓馬達轉。</p>
+    <div class="row"><button class="primary" id="btn-connect" type="button">CONNECT</button><button id="btn-close" type="button" disabled>DISCONNECT</button><span class="note" id="support"></span></div>
+  </section>
+  <section class="card">
+    <h2>2 · ASK EACH ADDRESS</h2>
+    <div class="grid" id="grid">
+      <span class="h">ADDRESS</span><span class="h">PING</span><span class="h">INFO</span><span class="h x">STATE</span><span class="h x">REPLIES</span>
+    </div>
+    <div class="row"><button id="btn-all" type="button" disabled>RUN ALL</button><button id="btn-clear" type="button">CLEAR LOG</button><button id="btn-copy" type="button">COPY LOG</button></div>
+    <p class="note">REPLIES 是從這個位址收到、CRC 正確的封包數。0x30 或 0x31 有數字就代表有東西以 Link 身分回應。</p>
+  </section>
+  <section class="card">
+    <h2>3 · LOG</h2>
+    <div id="log" role="log" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+(function(){
+  var BASE=0x70, TARGETS=[[0x10,'Drone'],[0x20,'Controller'],[0x30,'LinkClient'],[0x31,'LinkServer']];
+  var DATA={1:'Ping',2:'Ack',3:'Error',4:'Request',6:'Address',7:'Information',0x13:'Rssi',0x40:'State',0x50:'Count'};
+  var port=null, reader=null, writer=null, buf=[], rxTotal=0, replies={};
+  var $=function(id){return document.getElementById(id)}, logEl=$('log');
+  function hex(a){return Array.from(a,function(b){return b.toString(16).padStart(2,'0')}).join(' ')}
+  function nm(c,t){var n=t==='d'?DATA[c]:(TARGETS.find(function(x){return x[0]===c})||[0,'?'])[1];return (n||'?')+'(0x'+c.toString(16).padStart(2,'0')+')'}
+  function log(cls,txt){var d=document.createElement('div');d.className=cls;d.textContent=new Date().toLocaleTimeString('zh-TW',{hour12:false})+'  '+txt;logEl.appendChild(d);logEl.scrollTop=logEl.scrollHeight}
+  function crc16(a){var c=0;for(var i=0;i<a.length;i++){c^=a[i]<<8;for(var j=0;j<8;j++){c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xffff}}return c}
+  function frame(type,to,payload){var h=[type,payload.length,BASE,to].concat(payload);var c=crc16(h);return new Uint8Array([0x0a,0x55].concat(h,[c&255,c>>8]))}
+  if(crc16(new TextEncoder().encode('123456789'))!==0x31c3){log('sys','CRC self-test FAILED')}
+  // grid rows
+  TARGETS.forEach(function(t){
+    var g=$('grid'),w=document.createElement('span');w.className='who';w.innerHTML='0x'+t[0].toString(16)+'<small>'+t[1]+'</small>';g.appendChild(w);
+    [['PING',1,[0,0,0,0,0,0,0,0]],['INFO',4,[0x07]],['STATE',4,[0x40]]].forEach(function(b,i){
+      var el=document.createElement('button');el.type='button';el.textContent=b[0];el.disabled=true;el.className='ask'+(i===2?' x':'');
+      el.addEventListener('click',function(){send(b[1],t[0],b[2])});g.appendChild(el)});
+    var c=document.createElement('span');c.className='cnt x';c.id='cnt-'+t[0];c.textContent='0';g.appendChild(c);
+  });
+  function setConnected(on){$('btn-connect').disabled=on;$('btn-close').disabled=!on;$('btn-all').disabled=!on;
+    document.querySelectorAll('button.ask').forEach(function(b){b.disabled=!on});$('st-port').textContent=on?'LINKED':'OFFLINE'}
+  if(!('serial' in navigator)){$('support').textContent='這個瀏覽器沒有 Web Serial：請用電腦版 Chrome 或 Edge。';$('btn-connect').disabled=true}
+  async function send(type,to,payload){
+    if(!writer)return; var f=frame(type,to,payload);
+    log('tx','-> '+nm(to)+'  '+nm(type,'d')+(type===4?' '+nm(payload[0],'d'):'')+'   '+hex(f));
+    await writer.write(f);
+  }
+  function parse(){
+    while(true){
+      var i=-1;for(var k=0;k+1<buf.length;k++){if(buf[k]===0x0a&&buf[k+1]===0x55){i=k;break}}
+      if(i<0){buf=buf.slice(-1);return} if(i>0)buf=buf.slice(i);
+      if(buf.length<6)return; var len=buf[3],end=8+len; if(buf.length<end)return;
+      var body=buf.slice(2,6+len), got=buf[6+len]|(buf[7+len]<<8);
+      if(got===crc16(body)){
+        var type=buf[2],src=buf[4],dst=buf[5],pl=buf.slice(6,6+len); rxTotal++;$('st-rx').textContent=rxTotal;
+        replies[src]=(replies[src]||0)+1; var c=$('cnt-'+src); if(c){c.textContent=replies[src];c.classList.add('hit')}
+        log('rx'+((src===0x30||src===0x31)?' link':''),'<- '+nm(src)+' to '+nm(dst)+'  '+nm(type,'d')+'  ['+len+'] '+hex(pl));
+        buf=buf.slice(end);
+      } else buf=buf.slice(2);
+    }
+  }
+  async function readLoop(){
+    while(port&&port.readable){
+      reader=port.readable.getReader();
+      try{while(true){var r=await reader.read();if(r.done)break;for(var i=0;i<r.value.length;i++)buf.push(r.value[i]);parse()}}
+      catch(e){log('sys','read error: '+e.message)}
+      finally{reader.releaseLock();reader=null}
+    }
+  }
+  $('btn-connect').addEventListener('click',async function(){
+    try{
+      port=await navigator.serial.requestPort({filters:[{usbVendorId:0x0483}]});
+      await port.open({baudRate:57600});
+      writer=port.writable.getWriter(); var info=port.getInfo();
+      log('sys','opened vid=0x'+(info.usbVendorId||0).toString(16)+' pid=0x'+(info.usbProductId||0).toString(16)+' at 57600 baud; listening');
+      setConnected(true); readLoop();
+    }catch(e){log('sys','connect failed: '+e.message)}
+  });
+  $('btn-close').addEventListener('click',async function(){
+    try{if(reader)await reader.cancel();if(writer){writer.releaseLock();writer=null}await port.close()}catch(e){log('sys','close: '+e.message)}
+    port=null;setConnected(false);log('sys','closed');
+  });
+  $('btn-all').addEventListener('click',async function(){
+    for(var t of TARGETS){for(var b of [[1,[0,0,0,0,0,0,0,0]],[4,[0x07]],[4,[0x40]]]){await send(b[0],t[0],b[1]);await new Promise(function(r){setTimeout(r,400)})}}
+    log('sys','run all done; replies by address: '+TARGETS.map(function(t){return '0x'+t[0].toString(16)+'='+(replies[t[0]]||0)}).join(', '));
+  });
+  $('btn-clear').addEventListener('click',function(){logEl.textContent=''});
+  $('btn-copy').addEventListener('click',function(){var t=logEl.innerText;try{navigator.clipboard.writeText(t).then(function(){$('btn-copy').textContent='COPIED'},function(){})}catch(e){}});
+})();
+</script>
+</body>
+</html>
