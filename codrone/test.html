@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoDrone packet tests</title>
+<style>body{background:#0b0b0c;color:#ece8e1;font:14px/1.6 ui-monospace,Consolas,monospace;padding:16px}.ok{color:#9be29b}.bad{color:#ff5c6c}h1{font-size:16px}</style></head>
+<body><h1>CoDrone packet tests (js/packet.js)</h1><div id="out"></div><div id="sum"></div>
+<script src="js/packet.js"></script>
+<script>
+(function () {
+  var P = window.CDPacket, out = document.getElementById('out'), pass = 0, fail = 0;
+  function t(name, got, want) {
+    var g = JSON.stringify(got), w = JSON.stringify(want), ok = g === w;
+    ok ? pass++ : fail++;
+    var d = document.createElement('div'); d.className = ok ? 'ok' : 'bad';
+    d.textContent = (ok ? 'PASS ' : 'FAIL ') + name + (ok ? '' : '  got ' + g + '  want ' + w);
+    out.appendChild(d);
+  }
+  var enc = new TextEncoder();
+  t('CRC-16/XMODEM of "123456789" is 0x31C3', P.crc16(enc.encode('123456789')), 0x31c3);
+  t('takeoff frame bytes (07 11 to drone)', P.hex(P.takeoff()), '0a 55 11 02 70 10 07 11 36 81');
+  t('landing frame is takeoff with option 0x12', P.hex(P.landing()).slice(0, 23), '0a 55 11 02 70 10 07 12');
+  t('motor stop is two commands: event 0x10, then Stop', P.motorStop().map(P.hex).map(function (s) { return s.slice(0, 23); }),
+    ['0a 55 11 02 70 10 07 10', '0a 55 11 02 70 10 01 00']);
+  t('ping header', P.hex(P.ping(0x30)).slice(0, 17), '0a 55 01 08 70 30');
+  t('request State header+payload', P.hex(P.request(0x40, 0x10)).slice(0, 20), '0a 55 04 01 70 10 40');
+  // control frame: header 10 04 70 10, payload roll pitch yaw throttle
+  var c = P.control(0.5, -0.5, 0, 1, 1);
+  t('control payload at limit 100%', Array.prototype.slice.call(c, 6, 10), [50, 256 - 50, 0, 100]);
+  t('control payload at limit 50% full stick is 50', Array.prototype.slice.call(P.control(1, 1, 1, 1, 0.5), 6, 10), [50, 50, 50, 50]);
+  t('control never exceeds 100 even if input is 2', Array.prototype.slice.call(P.control(2, -2, 0, 0, 1), 6, 10), [100, 256 - 100, 0, 0]);
+  t('control length byte is 4', c[3], 4);
+  // parser: round trip, noise in front, split across pushes, bad CRC resync
+  var pr = new P.Parser(), f = P.frame(0x40, 0x20, [1, 2, 3, 4, 5, 6, 7, 88], 0x10);
+  var got = pr.push(Array.prototype.slice.call(f));
+  t('parser: one packet', got.length === 1 && got[0].dataType === 0x40 && got[0].from === 0x10 && got[0].payload.length === 8, true);
+  pr = new P.Parser();
+  var a = [9, 9, 0x0a].concat(Array.prototype.slice.call(f, 0, 5)), b = Array.prototype.slice.call(f, 5);
+  t('parser: nothing until complete', pr.push(a).length, 0);
+  t('parser: completes after second chunk, junk skipped', pr.push(b).length, 1);
+  var bad = Array.prototype.slice.call(f); bad[bad.length - 1] ^= 0xff;
+  pr = new P.Parser();
+  var res = pr.push(bad.concat(Array.prototype.slice.call(f)));
+  t('parser: bad CRC dropped, next good packet kept', res.length, 1);
+  var s = P.parseState([0x12, 0x13, 0, 2, 0, 1, 0, 87]);
+  t('parseState battery and flight name', [s.battery, s.modeFlightName], [87, 'FLIGHT']);
+  t('parseState too short is null', P.parseState([1, 2]), null);
+  var alt = P.parseAltitude([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x80, 0x3f]);
+  t('parseAltitude rangeHeight float 1.0', alt.rangeHeight, 1);
+  t('parseLostConnection', P.parseLostConnection([0xe8, 3, 0x10, 0x27, 0x60, 0xea, 0, 0]), { timeNeutral: 1000, timeLanding: 10000, timeStop: 60000 });
+  document.getElementById('sum').textContent = pass + ' passed, ' + fail + ' failed';
+  document.title = (fail ? 'FAIL ' : 'PASS ') + pass + '/' + (pass + fail);
+})();
+</script></body></html>

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CoDrone</title>
+<meta name="description" content="CoDrone EDU project hub and phone control page (Web Serial / WebUSB).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/codrone.css">
+</head>
+<body>
+<div class="wall" aria-hidden="true"></div>
+<div class="bar">
+  <span class="brand">CODRONE</span>
+  <nav class="tabs" aria-label="CoDrone pages">
+    <a href="#/project" data-tab="project">PROJECT</a>
+    <a href="#/hardware" data-tab="hardware">HARDWARE</a>
+    <a href="#/flow" data-tab="flow">FLOW</a>
+    <a href="#/probe" data-tab="probe">PROBE</a>
+    <a href="#/fly" data-tab="fly">FLY</a>
+  </nav>
+  <div class="linkbox"><span class="st" id="st-link">OFFLINE</span><button type="button" id="btn-link" class="go">CONNECT</button></div>
+</div>
+<main class="page">
+<section class="panel" id="p-project" hidden>
+<header class="hdr" id="top">
+  <div class="hrow">
+    <div class="hc"><h1>CoDrone 專案</h1><span class="lbl">pentadrone · Tello 的替代方案暫定 CoDrone EDU <span class="t" title="Lucas 2026-11-27">MINE</span></span></div>
+    <div class="hc big"><span class="lbl">一顆電池可飛</span><span><b>7–8</b><small>min</small></span></div>
+    <div class="hc"><span class="lbl">目前</span><a class="chip" data-st="now" href="#/fly">05 FLY 分頁 DRY 版：已寫，等實機</a></div>
+  </div>
+  <div class="hnote">Rev 0.3，2026-11-27。這個網站取代原本的 artifact 主頁：上面的分頁就是專案管理（PROJECT、HARDWARE、FLOW）加上控制（PROBE、FLY）。下一步：買 OTG 線（見 HARDWARE 的配套清單），先用電腦 Chrome 跑 PROBE 和 FLY 的 DRY，再用手機接。</div>
+</header>
+<details class="sec" id="work" open>
+  <summary>工作階段<span class="hint">6 個階段，3 個完成</span></summary>
+  <div class="in"><div class="strip"></div>
+  <details class="stage" data-st="done">
+    <summary><span class="no">01</span><h3>選定 Tello 的替代方案</h3><span class="chip" data-st="done">完成</span>
+      <span class="meta"><span>2026-11-27</span><span>結論 <b>CoDrone EDU（暫定）</b></span></span></summary>
+    <div class="body">
+      <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">1.1</span><span class="ttl"><b>查網頁能不能直接控制 CoDrone EDU</b><small>11/27</small></span></summary>
+        <div class="sb"><p>無人機沒有 Wi-Fi 和藍牙，只跟遙控器用 2.4 GHz 專用無線電連。<span class="t ref" title="Robolink CDE technical specifications v1.1">REF</span> 網頁要用 USB 接遙控器，走 serial（57600 baud，USB vendor ID 0x0483）。<span class="t ref" title="codrone-edu-typescript 0.1.2 原始碼">REF</span></p>
+        <details class="why"><summary>為什麼這比 Tello 好做網頁版</summary><div class="wi">Tello 用 UDP，瀏覽器送不出 UDP，網頁版做不到（卡片 PGD-0011）。CoDrone EDU 走 USB serial，Android Chrome 可以用 WebUSB 加 web-serial-polyfill 接上。<span class="t">AI likely</span> 前提是遙控器是 USB CDC-ACM 裝置；0x0483 是 STMicroelectronics，很可能是 STM32 虛擬 COM port，還沒在實機確認。<span class="t">AI likely</span></div></details>
+        </div></details>
+    </div>
+  </details>
+
+  <details class="stage" data-st="done">
+    <summary><span class="no">02</span><h3>開箱、清點</h3><span class="chip" data-st="done">完成</span>
+      <span class="meta"><span>2026-11-27</span><span>必要步驟 <b>3 / 3</b></span></span></summary>
+    <div class="body">
+      <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">2.1</span><span class="ttl"><b>拍開箱照，對盒內清單</b><small>11/27</small></span></summary>
+        <div class="sb"><p>10 項全部看得到，見下方「硬體 → 開箱」。<span class="t" title="Lucas 開箱照片 2026-11-27">OBS</span></p></div></details>
+      <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">2.2</span><span class="ttl"><b>確認附的線</b><small>11/27</small></span></summary>
+        <div class="sb"><p>紅色線一端 USB-A 公頭、一端 micro USB 公頭。手機是 USB-C，所以要另外買 OTG 轉接頭。<span class="t" title="Claude 判讀 Lucas 2026-11-27 開箱照片">OBS</span></p></div></details>
+      <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">2.3</span><span class="ttl"><b>遙控器的孔型</b><small>11/27</small></span></summary>
+        <div class="sb"><p>micro USB。<span class="t" title="Lucas 2026-11-27">OBS</span> 規格表也寫 Connector Micro-USB。<span class="t ref" title="CDE technical specifications v1.1">REF</span></p></div></details>
+    </div>
+  </details>
+
+  <details class="stage" data-st="now" id="st3">
+    <summary><span class="no">03</span><h3>手機操控頁的設計（grill）</h3><span class="chip" data-st="now">進行中</span>
+      <span class="meta"><span>第 1、2 輪定案</span><span>第 3 輪 <b>2 題待答</b></span></span></summary>
+    <div class="body">
+      <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">3.1</span><span class="ttl"><b>第 1 輪：範圍、連線、放哪、安全、DRY/WET</b><small>11/27</small></span></summary>
+        <div class="sb"><p>9 題照建議定案，見「決定」。<span class="t" title="卡片 PGD-0084，被 PGD-0085 取代">AGREED 11/27</span></p></div></details>
+      <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">3.2</span><span class="ttl"><b>第 2 輪：美編、拔線規則、速度上限、常亮</b><small>11/27</small></span></summary>
+        <div class="sb"><p>美編選 A 黑漆肋紋為底、介面全英文、上方紅漆狀態帶。「USB 拔掉就自動降落」做不到，改成警告加實機測試。<span class="t" title="卡片 PGD-0085">AGREED 11/27</span></p></div></details>
+      <details class="step" data-st="open" open><summary><span class="mark"></span><span class="n">3.3</span><span class="ttl"><b>第 3 輪：OTG 線、手機直拿</b><small>等你回答</small></span></summary>
+        <div class="sb">
+          <p><b>Q1</b> 買哪一種 OTG？建議：100Y 編號 141740，Type-C 轉 USB-A 母座的 15 cm OTG 線，NT$89，光復店有貨位。比硬轉接頭（NT$248）好：手機握在手上時，短線不會把手機的 USB-C 孔撬鬆。<span class="t">AI likely</span> 買之前請店員確認它是 USB-A「母座」。</p>
+          <p><b>Q2</b> 手機直拿時蓋「ROTATE TO LANDSCAPE」、停用搖桿；飛行中轉直就原地懸停？建議：要。轉向時畫面重排，搖桿會在手指下換位置，可能送出沒打算送的指令。<span class="t">AI likely</span> 已先照建議做進 FLY 分頁，你說不要就拿掉。</p>
+        </div></details>
+    </div>
+  </details>
+
+  <details class="stage" data-st="done">
+    <summary><span class="no">04</span><h3>封包模組（tdd）</h3><span class="chip" data-st="done">完成</span>
+      <span class="meta"><span>起飛、降落、停止、搖桿、讀電量</span><span>測試 <b>18 項</b></span></summary>
+    <div class="body">
+      <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">4.1</span><span class="ttl"><b>自己寫，單元測試對位元組</b><small>11/27</small></span></summary>
+        <div class="sb"><p><code>js/packet.js</code>：<code>0A 55</code>、dataType、長度、from 0x70、to 0x10、payload、CRC-16/CCITT（初值 0，低位元組先）。起飛 <code>07 11</code>，降落 <code>07 12</code>，停馬達 <code>07 10</code> 加 <code>01 00</code>，搖桿 4 個有號位元組。<span class="t ref" title="codrone-edu-typescript 0.1.2 dist/index.js；BYROBOT e_drone drone.py">REF</span></p>
+        <p>起飛封包 <code>0a 55 11 02 70 10 07 11 36 81</code> 和 probe.py 算的一樣；<a href="test.html" target="_blank" rel="noopener">test.html</a> 跑 18 項檢查。<span class="t" title="Claude 2026-11-27，內建瀏覽器跑 test.html">OBS</span></p></div></details>
+    </div>
+  </details>
+
+  <details class="stage" data-st="now" id="st5" open>
+    <summary><span class="no">05</span><h3>FLY 分頁 DRY 版</h3><span class="chip" data-st="now">進行中</span>
+      <span class="meta"><span>github.io/codrone/#/fly</span><span>DRY 不送指令；<b>還沒接實機</b></span></summary>
+    <div class="body">
+      <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">5.1</span><span class="ttl"><b>兩支搖桿、狀態帶、HOLD TO STOP、速度上限、直拿遮罩、WET 確認</b><small>11/27</small></span></summary>
+        <div class="sb"><p>搖桿用手指拖；電腦上可用 W A S D（左搖桿）和方向鍵（右搖桿）測試。DRY 時只顯示「會送出的封包」。規格見下方「FLY 分頁規格」。</p></div></details>
+      <details class="step" data-st="now" open><summary><span class="mark"></span><span class="n">5.2</span><span class="ttl"><b>在電腦 Chrome 打開 FLY，DRY 下推搖桿看封包</b><small>等你</small></span></summary>
+        <div class="sb"><p>先確認方向：左搖桿往上＝throttle 正、右搖桿往上＝pitch 正（往前）、右搖桿往右＝roll 正（往右）、左搖桿往右＝yaw 負（向右轉）。方向依廠商文件，沒有實機驗證。<span class="t ref" title="Robolink Block Documentation">REF</span></p></div></details>
+    </div>
+  </details>
+
+  <details class="stage" data-st="todo">
+    <summary><span class="no">06</span><h3>實機 WET</h3><span class="chip" data-st="todo">未開始</span>
+      <span class="meta"><span>需要 OTG 線</span></span></summary>
+    <div class="body">
+      <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">6.1</span><span class="ttl"><b>遙控器在電腦上的裝置名稱</b><small>11/27</small></span></summary>
+        <div class="sb"><p>DESKTOP-UURUTP1 的裝置管理員：「USB 序列裝置 (COM9)」，硬體 ID <code>USB\VID_0483&amp;PID_5740</code>。這是 STMicroelectronics 標準虛擬 COM port 的 ID，用 Windows 內建的通用序列驅動，所以是 CDC-ACM，手機的 WebUSB polyfill 有機會接上。<span class="t" title="Claude 2026-11-27 用 PowerShell Get-PnpDevice 在 DESKTOP-UURUTP1 讀取">OBS</span> 「PID 5740 就是 CDC」是我的推論。<span class="t">AI likely</span></p></div></details>
+      <details class="step" data-st="todo"><summary><span class="mark"></span><span class="n">6.2</span><span class="ttl"><b>手機 OTG 連上、讀到電量</b></span></summary><div class="sb"><p>不起飛，只讀資料：FLY 分頁的 BAT 出現數字就算成功。</p></div></details>
+      <details class="step" data-st="todo"><summary><span class="mark"></span><span class="n">6.3</span><span class="ttl"><b>低空起飛、降落、HOLD TO STOP</b></span></summary><div class="sb"><p>空曠室內，先確認停止馬達有效，速度上限維持預設 50%。</p></div></details>
+      <details class="step" data-st="todo"><summary><span class="mark"></span><span class="n">6.4</span><span class="ttl"><b>30 cm 高度故意拔 USB</b></span></summary><div class="sb"><p>看無人機會不會自己降落，結果記成卡片。網頁斷線後送不出任何指令，所以這要實測。<span class="t" title="卡片 PGD-0085">AGREED 11/27</span> 無人機有自己的「連線中斷」設定（neutral、landing、stop 三個時間），PROBE 的 LOST 按鈕可以讀出來，先讀再測。<span class="t ref" title="codrone-edu-typescript 0.1.2 setLostConnection，資料類型 0x54">REF</span></p></div></details>
+    </div>
+  </details>
+  </div>
+</details>
+<details class="sec" id="decide">
+  <summary>決定<span class="hint">定案 13 條、待答 3 題</span></summary>
+  <div class="in"><div class="strip"></div>
+    <div class="tbl"><table>
+      <tr><th>決定</th><th>內容</th><th>狀態</th></tr>
+      <tr><td>連線</td><td>Android 手機 OTG 直接接遙控器；經電腦轉送以後再說</td><td><span class="chip" data-st="done">定案</span></td></tr>
+      <tr><td>放哪</td><td>lucassullivan0219.github.io/codrone/，公開不上鎖；不放腦波功能。2026-11-27 起 artifact 內容全部搬到這裡，用分頁管理專案和控制 CoDrone</td><td><span class="chip" data-st="done">定案</span></td></tr>
+      <tr><td>範圍</td><td>第一版只有手動飛行</td><td><span class="chip" data-st="done">定案</span></td></tr>
+      <tr><td>封包</td><td>自己寫，參考 MIT 套件格式，單元測試對位元組</td><td><span class="chip" data-st="done">定案</span></td></tr>
+      <tr><td>電腦版</td><td>Tello 連線不動</td><td><span class="chip" data-st="done">定案</span></td></tr>
+      <tr><td>OTG 線</td><td>建議買 141740（NT$89，15 cm 線）</td><td><span class="chip" data-st="open">待答</span></td></tr>
+      <tr><td>手機直拿</td><td>遮罩、停用搖桿、飛行中轉直就懸停（已先做進去）</td><td><span class="chip" data-st="open">待答</span></td></tr>
+      <tr><td>搖桿滿量</td><td>上限 × 100，不是 × 127</td><td><span class="chip" data-st="open">待答</span></td></tr>
+    </table></div>
+    <p class="small muted">完整原文在 pentadrone repo 的卡片 PGD-0085。</p>
+  </div>
+</details>
+<details class="sec" id="ui">
+  <summary>FLY 分頁規格<span class="hint">DRY 版已做，未實機</span></summary>
+  <div class="in"><div class="strip"></div>
+    <div class="tbl"><table>
+      <tr><th>項目</th><th>規格</th></tr>
+      <tr><td>版面</td><td>橫放。左搖桿 THROTTLE · YAW，右搖桿 PITCH · ROLL（Mode 2）。上方紅漆狀態帶：DRY/WET、LINK、BAT、ALT、STATE、LIMIT。中間欄：HOLD TO STOP、TAKE OFF、LAND、封包顯示（和原規格「右上停止」不同，第一版先放中間，手指不會被搖桿擋到）。</td></tr>
+      <tr><td>美編</td><td>黑漆肋紋底、全英文、紅色只給停止、警告和狀態帶。</td></tr>
+      <tr><td>DRY / WET</td><td>每次打開是 DRY，只顯示要送的封包；切 WET 要連上遙控器，並按確認清單。飛行中不能切回 DRY，要先 LAND。</td></tr>
+      <tr><td>起飛前</td><td>沒按 TAKE OFF 之前，搖桿不送任何控制封包，避免在地上誤推油門。</td></tr>
+      <tr><td>安全</td><td>放開搖桿＝送中立值（原地懸停）；LAND 按一下；HOLD TO STOP 長按 0.6 秒，送「停止事件」加「停止指令」；網頁切到背景或離開 FLY 分頁＝送降落；USB 斷線＝全螢幕紅色警告。</td></tr>
+      <tr><td>速度上限</td><td>20%–100%，一格 10%，預設 50%；飛行中只能調低。搖桿推到底送「上限 × 100」，因為廠商 API 範圍是 −100 到 100。<span class="t ref" title="TI 的 CoDrone EDU 入門文件">REF</span> 原定案寫「上限 × 127」，我改成 100 以免超出廠商範圍，待你確認。<span class="t">OPEN</span></td></tr>
+      <tr><td>其他</td><td>連線期間螢幕常亮（Wake Lock）；每 0.7 秒唯讀詢問電量和高度。</td></tr>
+    </table></div>
+    <p class="small muted">其餘定案來自 2026-11-27 grill 第 1、2 輪。<span class="t" title="卡片 PGD-0085">AGREED 11/27</span></p>
+  </div>
+</details>
+<details class="sec" id="runlog">
+  <summary>記錄<span class="hint">最新在上</span></summary>
+  <div class="in"><div class="strip"></div>
+    <div class="log">
+      <div class="log-row"><time>11/27 晚</time><span><b>搬到 github.io 分頁網站</b>：PROJECT、HARDWARE、FLOW、PROBE、FLY 五個分頁；封包模組和 18 項測試；FLY 的 DRY 版。artifact 不再更新內容。</span></div>
+      <div class="log-row"><time>11/27 晚</time><span><b>查 100Y 門市與庫存</b>：新竹兩間門市，清大最近的是光復路二段 170 號；OTG 線 141740 有貨位；3 號電池庫存 0。</span></div>
+      <div class="log-row"><time>11/27 晚</time><span><b>遙控器在電腦上是 COM9</b>，硬體 ID VID_0483&amp;PID_5740，標準 USB 序列裝置。</span></div>
+      <div class="log-row"><time>11/27</time><span><b>加入資訊流圖</b>：讀使用手冊 v3.2 和規格表；查到協定和 BYROBOT e_drone 相同（PGD-0088）。遙控器確認是 micro USB。</span></div>
+      <div class="log-row"><time>11/27</time><span><b>建立主頁</b>，開箱照片存進 pentadrone repo（卡片 PGD-0087）。</span></div>
+      <div class="log-row"><time>11/27</time><span><b>查充電規格</b>：每顆充 60 分鐘、飛 7–8 分鐘。</span></div>
+      <div class="log-row"><time>11/27</time><span><b>grill 第 2 輪</b>：美編定案；拔 USB 自動降落做不到，改規則（PGD-0085）。</span></div>
+      <div class="log-row"><time>11/27</time><span><b>grill 第 1 輪</b>：9 題定案（PGD-0084）。</span></div>
+      <div class="log-row"><time>11/27</time><span><b>查 CoDrone EDU 網頁連線方式</b>（PGD-0083）。</span></div>
+    </div>
+  </div>
+</details>
+<details class="sec" id="ref">
+  <summary>參考資料<span class="hint">12 筆</span></summary>
+  <div class="in"><div class="strip"></div>
+    <ol class="refs">
+      <li>Robolink. <i>CoDrone EDU User Manual v3.2</i>. <a href="https://docs.robolink.com/files/co-drone-edu-manual-v-3-2.pdf" target="_blank" rel="noopener">docs.robolink.com</a></li>
+      <li>BYROBOT. <i>e_drone</i> Python library (MIT). <a href="https://github.com/byrobot-python/e_drone" target="_blank" rel="noopener">github.com/byrobot-python/e_drone</a></li>
+      <li>Robolink. <i>CoDrone EDU technical specifications v1.1</i>. <a href="https://docs.robolink.com/files/cde_technical_specifications_v_1_1.pdf" target="_blank" rel="noopener">docs.robolink.com</a></li>
+      <li>Robolink. <i>CoDrone EDU Python: Setup and Installation</i>. <a href="https://docs.robolink.com/docs/CoDroneEDU/Python/Setup-and-Installation/" target="_blank" rel="noopener">docs.robolink.com</a></li>
+      <li>codrone-edu-typescript 0.1.2 (MIT). <a href="https://app.unpkg.com/codrone-edu-typescript@0.1.2/files/dist/index.js" target="_blank" rel="noopener">unpkg</a></li>
+      <li>Google. <i>web-serial-polyfill</i>. <a href="https://www.npmjs.com/package/web-serial-polyfill" target="_blank" rel="noopener">npm</a></li>
+      <li>Chromium blink-dev. <i>Intent to Ship: Web Serial API on Android</i>. <a href="https://groups.google.com/a/chromium.org/g/blink-dev/c/HBJ-uYFvkpM" target="_blank" rel="noopener">groups.google.com</a></li>
+      <li>RobotShop. <i>CoDrone EDU</i>（附 micro USB 線）. <a href="https://eu.robotshop.com/products/codrone-edu" target="_blank" rel="noopener">eu.robotshop.com</a></li>
+      <li>UserTesting. <i>Drones and their apps: studying the in-flight user experience</i>. <a href="https://www.usertesting.com/blog/drone-apps-ux" target="_blank" rel="noopener">usertesting.com</a></li>
+      <li>Robolink. <i>Block Documentation</i>（roll、pitch、throttle、yaw 的正負方向）. <a href="https://docs.robolink.com/docs/CoDroneEDU/Blockly/Block-Documentation" target="_blank" rel="noopener">docs.robolink.com</a></li>
+      <li>Texas Instruments. <i>CoDrone EDU with TI-Nspire CX II: getting started</i>（set_roll 等範圍 −100 到 100）. <a href="https://education.ti.com/-/media/ti/education/files/product-resources/co-drone-edu/ti-nspire_codroneedu_gettingstarted_en.pdf" target="_blank" rel="noopener">education.ti.com</a></li>
+      <li>勝特力材料 100Y. 門市與庫存查詢. <a href="https://www.100y.com.tw/" target="_blank" rel="noopener">100y.com.tw</a></li>
+    </ol>
+  </div>
+</details>
+</section>
+<section class="panel" id="p-hardware" hidden>
+<details class="sec" id="hw" open>
+  <summary>硬體<span class="hint">CoDrone EDU 標準盒裝與手機配套</span></summary>
+  <div class="in"><div class="strip"></div>
+    <div class="bh" id="hw-box">開箱</div>
+    <div class="pair">
+      <figure class="gcard"><div class="bar"><i></i>開箱照片，2026-11-27</div>
+        <button type="button" class="shot" data-full="img/codrone-unbox-2026-11-27.jpg" aria-label="放大開箱照片"><img src="img/codrone-unbox-2026-11-27.jpg" alt="CoDrone EDU 開箱：盒子、Smart Controller、兩顆電池、雙電池充電座、紅色 USB 線、備用螺旋槳、螺絲起子、拆槳工具和螺絲" width="2000" height="1989" loading="lazy"></button>
+        <figcaption><span class="verdict">10 項都在</span><span>點圖放大</span><span class="t" title="Lucas 2026-11-27 拍攝；卡片 PGD-0087">OBS</span></figcaption></figure>
+      <div style="display:grid;gap:12px;min-width:0">
+        <ul class="kit">
+          <li><span class="q">1×</span><span>CoDrone EDU</span></li>
+          <li><span class="q">1×</span><span>Smart Controller（遙控器，手機接這個）</span></li>
+          <li><span class="q">2×</span><span>充電電池 3.7 V 530 mAh</span></li>
+          <li><span class="q">1×</span><span>雙電池充電座</span></li>
+          <li><span class="q">1×</span><span>USB 線：USB-A 公頭 ↔ micro USB 公頭（紅色）</span></li>
+          <li><span class="q">4×</span><span>備用螺旋槳（2 順時針、2 逆時針）</span></li>
+          <li><span class="q">1×</span><span>螺絲起子和螺絲</span></li>
+          <li><span class="q">1×</span><span>拆槳工具</span></li>
+          <li><span class="q">1×</span><span>Quickstart Guide、貼紙</span></li>
+          <li><span class="q">8×</span><span>彩色降落墊</span></li>
+        </ul>
+        <p class="small muted">清單來自你給的零售商截圖（卡片 PGD-0086），照片裡看得到的項目已對過。<span class="t" title="Lucas 截圖和照片 2026-11-27">OBS</span> 說明書、貼紙、降落墊照片裡沒拍到。</p>
+      </div>
+    </div>
+    <div class="meas">
+      <div><span class="tp">飛行時間</span><span class="v">7–8<small>min</small></span><span class="exp">每顆電池</span></div>
+      <div><span class="tp">充電時間</span><span class="v">60<small>min</small></span><span class="exp">每顆，用充電座</span></div>
+      <div><span class="tp">電池</span><span class="v">530<small>mAh</small></span><span class="exp">單芯 3.7 V Li-ion</span></div>
+      <div><span class="tp">無線</span><span class="v">2.4<small>GHz</small></span><span class="exp">非 Wi-Fi、非藍牙</span></div>
+    </div>
+    <p class="small muted">四個數字都來自 Robolink 技術規格。<span class="t ref" title="CDE technical specifications v1.1">REF</span></p>
+
+    <div class="bh" id="hw-link">連線</div>
+    <div class="chain">
+      <div class="p">Android 手機<small>USB-C 孔</small></div><span class="ar">←</span>
+      <div class="p buy">OTG 線（要買）<small>USB-C 公頭 → USB-A 母座</small></div><span class="ar">←</span>
+      <div class="p">盒內紅色線<small>USB-A → micro USB</small></div><span class="ar">←</span>
+      <div class="p">Smart Controller<small>micro USB；由手機供電</small></div><span class="ar">~</span>
+      <div class="p">CoDrone EDU<small>2.4 GHz</small></div>
+    </div>
+    <details class="why"><summary>快充頭能不能用、手機能不能邊飛邊充</summary><div class="wi"><ul>
+      <li>手機快充頭可以接充電座充電池，但不會比較快：快充頭只在對方要求時才升壓，充電座沒有要求就只給 5 V。<span class="t">AI likely</span></li>
+      <li>手機插著 OTG 轉接頭時，唯一的 USB-C 孔被佔用，一般不能同時充電。有「OTG + PD 充電」的一分二轉接頭，能不能同時傳資料和充電要看手機。<span class="t">AI possible</span></li>
+      <li>一顆電池飛 7–8 分鐘，換電池的空檔就能幫手機充電，所以建議買一般 OTG 轉接頭。</li>
+    </ul></div></details>
+    <div class="callout">iPhone 沒有 WebUSB，網頁沒辦法直連遙控器。這個控制頁只支援 Android。<span class="t">AI likely</span></div>
+
+    <div class="bh" id="hw-kit">手機直連的配套清單（勝特力 100Y）</div>
+    <p>手機要直接控制，只有一條路：手機 → OTG → 盒內紅線 → 遙控器 → 無人機。無人機只聽遙控器那顆晶片（HW2000B）的話，所以清單只有「讓手機接上遙控器 USB 孔」的東西。<span class="t ref" title="CoDrone EDU User Manual v3.2；technical specifications v1.1；卡片 PGD-0088">REF</span></p>
+    <div class="tbl"><table>
+      <tr><th>要不要買</th><th>品名</th><th>100Y 編號</th><th>價格</th><th>庫存（兩店合計）</th><th>光復店貨位</th></tr>
+      <tr class="pick"><td><b>買這個</b></td><td>2.0 手機線 U 盤數據線 銀色 15 cm（Type-C 轉 USB-A 母，OTG）</td><td>141740</td><td class="price">NT$89</td><td>3</td><td>170-1-48</td></tr>
+      <tr><td>同款換色</td><td>2.0 手機線 U 盤數據線 酒紅色（OTG）</td><td>139691</td><td class="price">NT$89</td><td>2</td><td>168-1-38</td></tr>
+      <tr><td>備選</td><td>Type-C 公對 USB3.2 母 OTG 轉換頭（硬轉接頭）</td><td>163524</td><td class="price">NT$248</td><td>25</td><td>168-1-20</td></tr>
+      <tr><td>可不買</td><td>3 號（AA）電池 2 顆，遙控器用</td><td>Panasonic 44142、119650</td><td>—</td><td>0</td><td>無庫存</td></tr>
+    </table></div>
+    <p class="small muted">全部來自勝特力 100Y 網站搜尋「OTG」「3號電池」「163524」的結果頁；庫存量是兩間門市的合計，網站沒列各店件數，只列貨位。<span class="t" title="Claude 2026-11-27 用內建瀏覽器查 100y.com.tw">OBS</span> 「U 盤數據線」是接隨身碟用的線，我推論它是 Type-C 公頭、USB-A 母座，網站沒寫母座，請店員確認。<span class="t">AI likely</span></p>
+    <details class="why" open><summary>清大店在哪</summary><div class="wi">100Y 網站首頁只列兩間新竹門市：勝特力材料（龍山西路 167 號）和昱傑電子（光復路二段 170 號）。沒有一間叫「清大店」。清大在光復路二段 101 號，所以光復路二段 170 號那間最近。<span class="t">AI likely</span> 搜尋結果的貨位前綴 170 對應光復店。<span class="t" title="100y.com.tw 首頁與搜尋結果頁">OBS</span> 出發前可打 03-5729570 確認有貨。<span class="t ref" title="100y.com.tw 首頁">REF</span></div></details>
+    <details class="why"><summary>電池為什麼可以不買、為什麼不買 nRF24L01 之類的模組</summary><div class="wi"><ul>
+      <li>遙控器用 2 顆 AA，也可以由 micro USB 供電；接手機時由手機供電。<span class="t ref" title="User Manual v3.2 第 12 頁">REF</span> 代價是手機電量掉得比較快。100Y 的 3 號電池這次都顯示庫存 0，便利商店買即可。</li>
+      <li>nRF24L01、HW2000 這類 2.4 GHz 模組是 SPI 晶片，手機沒有 SPI，也沒有任何網頁 API 能碰它；要接手機得再加一塊單晶片板轉成藍牙或 USB，而且它們也還沒被證實能和無人機對話。<span class="t" title="卡片 PGD-0089">AI likely</span> 所以不在這份清單裡。</li>
+      <li>iPhone 的 Safari 不支援 Web Bluetooth 和 WebUSB，加什麼模組都不能用網頁直連。<span class="t">AI likely</span></li>
+    </ul></div></details>
+    <div class="callout">還沒驗證：手機的 USB 孔能不能當 OTG 主機、Chrome Android 的 WebUSB 能不能接上這支遙控器。第一次接手機請先到 PROBE 分頁按 CONNECT，看清單裡有沒有遙控器。</div>
+  </div>
+</details>
+</section>
+<section class="panel" id="p-flow" hidden>
+<details class="sec" id="flow" open>
+  <summary>資訊流<span class="hint">所有官方做法都經過遙控器</span></summary>
+  <div class="in"><div class="strip"></div>
+    <p>主機（電腦、手機、計算機）用 USB 把指令交給遙控器，遙控器用 2.4 GHz 無線電轉給無人機；無人機把電量、高度、姿態傳回同一條路。<span class="t ref" title="CoDrone EDU User Manual v3.2 第 10–12 頁；technical specifications v1.1">REF</span></p>
+    <div class="flow" id="flowbox">
+      <div class="tools"><span>拖曳移動，雙指或按鈕縮放</span>
+        <button type="button" data-z="in" aria-label="放大">＋</button><button type="button" data-z="out" aria-label="縮小">－</button><button type="button" data-z="reset">重設</button><button type="button" data-z="full" id="fullbtn">全螢幕</button></div>
+      <div class="view" id="flowview"><div id="flowpan">
+<pre class="mermaid">%%{init: {"theme":"dark","themeVariables":{"background":"#141416","primaryColor":"#1b1b1e","primaryTextColor":"#ece8e1","primaryBorderColor":"#6f6b66","lineColor":"#9a958e","secondaryColor":"#2a0b11","tertiaryColor":"#0b0b0c","clusterBkg":"#0b0b0c","clusterBorder":"#2e2e33","edgeLabelBackground":"#141416","fontFamily":"IBM Plex Sans, Noto Sans TC, sans-serif"}}}%%
+flowchart LR
+  subgraph HOST["主機：封包裡的 Base 0x70"]
+    direction TB
+    PHONE["Android 手機 Chrome&lt;br/&gt;github.io/codrone（FLY 分頁）"]
+    WEB["電腦 Chrome&lt;br/&gt;Blockly / Python for Robolink"]
+    PY["電腦 Python&lt;br/&gt;codrone_edu 函式庫"]
+    TI["TI-Nspire CX II&lt;br/&gt;OS 6.3 以上"]
+  end
+  PHONE -- "OTG 轉接頭 + micro USB&lt;br/&gt;WebUSB serial 57600" --&gt; CTRL
+  WEB -- "micro USB&lt;br/&gt;Web Serial" --&gt; CTRL
+  PY -- "micro USB&lt;br/&gt;serial COM port" --&gt; CTRL
+  TI -- "Robolink 專用線" --&gt; CTRL
+  STICK(["你的雙手：搖桿、L1、方向鍵"]) -- "遙控狀態" --&gt; CTRL
+  CTRL["Smart Controller：0x20&lt;br/&gt;LINK 狀態 = 轉送程式指令&lt;br/&gt;遙控狀態 = 用自己的搖桿&lt;br/&gt;電源：2×AA 或 micro USB"]
+  CTRL &lt;-- "2.4 GHz，Essemi HW2000B&lt;br/&gt;下行：起飛、降落、搖桿值&lt;br/&gt;上行：電量、高度、姿態、感測器" --&gt; DRONE
+  DRONE["CoDrone EDU：0x10&lt;br/&gt;IMU、氣壓、ToF 前/下、光流、顏色×2"]
+  FW["電腦：韌體更新工具"] -. "無人機 micro USB&lt;br/&gt;只能更新韌體" .-&gt; DRONE
+  LINK["BYROBOT Link 模組：0x30&lt;br/&gt;協定裡有，和 CoDrone EDU 相容性未驗證"] -. "?" .-&gt; DRONE
+</pre>
+      </div></div>
+      <p class="note" id="flowerr" hidden>圖要從 cdn.jsdelivr.net 載入 Mermaid，這次沒載入（沒網路或被擋）。重新整理再試。</p>
+    </div>
+    <div class="legend"><span><b>實線</b>：官方文件寫的路徑</span><span><b>虛線</b>：只能更新韌體，或還沒驗證</span><span><b>0x70 / 0x20 / 0x10 / 0x30</b>：封包裡的裝置代碼</span></div>
+    <p class="small muted">每個封包的格式：<code>0A 55</code>｜類型｜長度｜從哪來｜到哪去｜內容｜CRC-16。<span class="t ref" title="codrone-edu-typescript 0.1.2；BYROBOT e_drone drone.py 第 202 行">REF</span> 遙控器在 LINK 狀態時搖桿不能用；要用搖桿飛，先按鍵切回遙控狀態。<span class="t ref" title="User Manual v3.2 第 10、12 頁">REF</span></p>
+
+    <div class="bh" id="flow-who">哪些硬體能發出控制訊號</div>
+    <div class="tbl"><table>
+      <tr><th>硬體</th><th>怎麼控制</th><th>官方支援</th><th>依據</th></tr>
+      <tr><td>Smart Controller 搖桿</td><td>遙控狀態直接飛</td><td>是</td><td><span class="t ref" title="User Manual v3.2 第 10、15–17 頁">REF</span></td></tr>
+      <tr><td>電腦或 Chromebook（Chrome）</td><td>Blockly、Python for Robolink，經遙控器</td><td>是</td><td><span class="t ref" title="docs.robolink.com/docs/CoDroneEDU">REF</span></td></tr>
+      <tr><td>電腦 Python</td><td>codrone_edu 函式庫，經遙控器</td><td>是</td><td><span class="t ref" title="pypi.org/project/codrone-edu">REF</span></td></tr>
+      <tr><td>TI-Nspire CX II 計算機</td><td>Python 模組＋Robolink 專用線，經遙控器</td><td>是（只限標準版）</td><td><span class="t ref" title="Robolink 2025-08 公告">REF</span></td></tr>
+      <tr><td>Android 手機</td><td>WebUSB＋OTG，經遙控器（本專案要做的）</td><td>否，官方說不支援手機</td><td><span class="t" title="Claude 推論">AI likely</span> 可行</td></tr>
+      <tr><td>另一支 Smart Controller</td><td>重新配對後取代原本那支</td><td>是</td><td><span class="t ref" title="User Manual v3.2 第 14 頁">REF</span></td></tr>
+      <tr><td>BYROBOT Link 模組</td><td>不經遙控器直接無線通訊</td><td>不明</td><td><span class="t" title="協定裡有 Link 0x30；未驗證相容">AI possible</span></td></tr>
+      <tr><td>無人機本身的 micro USB</td><td>不能下指令，只能更新韌體</td><td>—</td><td><span class="t ref" title="User Manual v3.2 第 9 頁">REF</span></td></tr>
+    </table></div>
+    <p class="small muted">能發出無人機聽得懂的無線訊號的，目前只確認有 Smart Controller（裡面是 HW2000B 晶片）。其他裝置都要透過它。<span class="t ref" title="technical specifications v1.1">REF</span></p>
+
+    <div class="bh" id="flow-bypass">開發者有沒有繞過遙控器</div>
+    <ul>
+      <li><b>沒找到公開的繞過做法。</b>搜尋 CoDrone EDU 搭配 SDR、nRF24、自製 HW2000B 發射端，都沒有結果。<span class="t" title="Claude 2026-11-27 WebSearch">OBS</span></li>
+      <li><b>第三方軟體有，但都經過遙控器。</b>codrone-edu-typescript 用 Web Serial；BYROBOT 的 e_drone 是 Python。兩者都是電腦接遙控器。<span class="t ref" title="unpkg codrone-edu-typescript；github.com/byrobot-python/e_drone">REF</span></li>
+      <li><b>協定和 BYROBOT 一樣。</b>e_drone 也用 57600 baud、<code>0A 55</code> 開頭、Drone 0x10、Controller 0x20、Base 0x70，所以 CoDrone EDU 很可能用 BYROBOT 的通訊協定。<span class="t" title="Claude 2026-11-27 用 gh api 讀 e_drone 原始碼">AI likely</span></li>
+      <li><b>唯一的線索是 BYROBOT 的 Link 模組。</b>協定裡有 Link 0x30「링크 모듈」，可能是 BYROBOT 給自家無人機用、不經遙控器的 USB 無線模組。和 CoDrone EDU 能不能配對沒有資料。<span class="t">AI possible</span></li>
+    </ul>
+    <details class="why"><summary>為什麼手機頁還是走遙控器</summary><div class="wi">遙控器是唯一確認能發訊號的硬體，網頁又碰不到 2.4 GHz 無線電，所以手機頁只能透過 USB 接遙控器。好處是遙控器本身還有緊急停止（按住 L1 並把左搖桿往下拉），網頁當掉時可以用。<span class="t ref" title="User Manual v3.2 第 16 頁">REF</span> 遙控器沒裝電池時由手機的 USB 供電。<span class="t ref" title="User Manual v3.2 第 12 頁">REF</span></div></details>
+    <div class="callout">還沒找到的資料：遙控器訊號中斷時，無人機會懸停、降落還是繼續飛。手冊沒寫，要靠第 6 階段的拔線測試。</div>
+
+    <div class="bh" id="flow-probe">Link 0x30 探測</div>
+    <p>PROBE 分頁會分別問 0x10、0x20、0x30、0x31「你是誰」（Ping、要 Information、要 State、要 LostConnection），列出每個收到的回覆。只送 Ping 和 Request，不送飛行指令，馬達不會轉。<span class="t" title="卡片 PGD-0089、PGD-0090">AI likely</span> <a href="#/probe">打開 PROBE →</a></p>
+  </div>
+</details>
+</section>
+<section class="panel" id="p-probe" hidden>
+  <h2 class="pt">PROBE <span class="muted" style="font-size:14px;font-weight:400">唯讀探測</span></h2>
+  <div class="card">
+    <p class="note">遙控器用 micro USB 接電腦（或手機 + OTG 線），裝上無人機電池，遙控器螢幕切到 LINK。按上方 CONNECT，在 Chrome 跳出的清單選遙控器（名稱通常有 STMicro 或 USB Serial）。這個分頁只送 Ping 和 Request，不送飛行指令，馬達不會轉。<span class="t" title="卡片 PGD-0089、PGD-0090">AI likely</span></p>
+    <p class="note">連線方式：<span id="sup"></span>　已收到封包：<b id="rxn">0</b></p>
+  </div>
+  <div class="card">
+    <h3>1 · 問每個位址</h3>
+    <div class="pscroll"><div class="pgrid" id="pgrid">
+      <span class="h">ADDRESS</span><span class="h">PING</span><span class="h">INFO</span><span class="h">STATE</span><span class="h">LOST</span><span class="h">REPLIES</span>
+    </div></div>
+    <div class="row"><button class="btn" id="btn-all" type="button" disabled>RUN ALL</button><button class="btn" id="btn-clear" type="button">CLEAR LOG</button><button class="btn" id="btn-copy" type="button">COPY LOG</button></div>
+    <p class="note">REPLIES 是從這個位址收到、CRC 正確的封包數。0x30 或 0x31 有數字，代表有東西以 Link 身分回應（紅字）。LOST 是讀無人機的「連線中斷」設定（資料類型 0x54），給 6.4 的拔線測試參考。</p>
+  </div>
+  <div class="card"><h3>2 · LOG</h3><div class="logbox" id="plog" role="log" aria-live="polite"></div></div>
+</section>
+<section class="panel" id="p-fly" hidden>
+  <div class="fband">
+    <div class="c"><span class="k">MODE</span><span class="seg"><button type="button" id="f-mode-dry" aria-pressed="true">DRY</button><button type="button" id="f-mode-wet" aria-pressed="false">WET</button></span></div>
+    <div class="c"><span class="k">LINK</span><span class="v warn" id="f-link">OFFLINE</span></div>
+    <div class="c"><span class="k">BAT</span><span class="v" id="f-bat">--</span></div>
+    <div class="c"><span class="k">ALT</span><span class="v" id="f-alt">--</span></div>
+    <div class="c"><span class="k">STATE</span><span class="v" id="f-state">GROUND</span></div>
+    <div class="c"><span class="k">LIMIT <b id="f-lim" class="v">50%</b></span><input type="range" id="f-limit" min="20" max="100" step="10" value="50" aria-label="Speed limit"></div>
+  </div>
+  <div class="stage-fly">
+    <div class="pad" id="padL"><span class="lbl">THROTTLE · YAW</span><div class="nub"></div></div>
+    <div class="mid">
+      <button type="button" class="btn stopbtn" id="btn-stop"><i></i>HOLD TO STOP</button>
+      <button type="button" class="btn primary" id="btn-takeoff">TAKE OFF</button>
+      <button type="button" class="btn" id="btn-land" disabled>LAND</button>
+      <div class="out" id="fout">DRY: nothing is sent to the drone. Pick CONNECT for live battery and height.</div>
+    </div>
+    <div class="pad" id="padR"><span class="lbl">PITCH · ROLL</span><div class="nub"></div></div>
+    <div class="cover" id="rot"><b>ROTATE TO LANDSCAPE</b></div>
+    <div class="cover alarm" id="alarm"><div style="display:grid;gap:14px;justify-items:center"><b id="alarm-msg">CONTROLLER LOST</b><p class="note">The page can no longer send commands. Check the drone by eye. Use the controller's own emergency stop (hold L1 and pull the left stick down).</p><button type="button" class="btn" id="alarm-ok">ACKNOWLEDGE</button></div></div>
+  </div>
+  <div class="modal" id="wetmodal" role="dialog" aria-modal="true" aria-labelledby="wet-h"><div class="box">
+    <b id="wet-h" style="font:700 18px var(--font-head)">SWITCH TO WET?</b>
+    <ul><li>Packets will go to the real drone.</li><li>Open space, propeller guards on, nobody near.</li><li>Speed limit is <b>50%</b> by default; keep it low for the first flights.</li><li>Controller emergency stop: hold L1 and pull the left stick down.</li></ul>
+    <div class="row"><button type="button" class="btn" id="wet-no">CANCEL</button><button type="button" class="btn primary" id="wet-yes">GO WET</button></div>
+  </div></div>
+</section>
+</main>
+<div class="lb" id="lb" hidden><img id="lbimg" alt=""><button type="button" id="lbclose">關閉 Esc</button></div>
+<script src="js/packet.js"></script>
+<script src="js/link.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
