@@ -45,6 +45,9 @@
   t('parseState too short is null', P.parseState([1, 2]), null);
   var alt = P.parseAltitude([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x80, 0x3f]);
   t('parseAltitude rangeHeight float 1.0', alt.rangeHeight, 1);
+  t('parseError time 2552, sensor flag 0x40000000', P.parseError([0xf8, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x40, 0, 0, 0, 0]), { time: 2552, sensorFlags: 0x40000000, stateFlags: 0 });
+  t('parseTimeSync counter 0x2d2b3a', P.parseTimeSync([0x3a, 0x2b, 0x2d, 0, 0, 0, 0, 0, 0, 0, 0]).time, 0x2d2b3a);
+  pr = new P.Parser(); pr.push(bad); t('parser counts bad CRC frames', pr.bad, 1);
   t('parseLostConnection', P.parseLostConnection([0xe8, 3, 0x10, 0x27, 0x60, 0xea, 0, 0]), { timeNeutral: 1000, timeLanding: 10000, timeStop: 60000 });
   document.getElementById('sum').textContent = pass + ' passed, ' + fail + ' failed';
   document.title = (fail ? 'FAIL ' : 'PASS ') + pass + '/' + (pass + fail);

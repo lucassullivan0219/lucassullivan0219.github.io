@@ -9,7 +9,7 @@
   var DEV = { DRONE: 0x10, CONTROLLER: 0x20, LINK_CLIENT: 0x30, LINK_SERVER: 0x31, BASE: 0x70 };
   var DT = {
     PING: 0x01, ACK: 0x02, ERROR: 0x03, REQUEST: 0x04, ADDRESS: 0x06, INFORMATION: 0x07,
-    CONTROL: 0x10, COMMAND: 0x11, RSSI: 0x13,
+    CONTROL: 0x10, COMMAND: 0x11, RSSI: 0x13, TIME_SYNC: 0x14,
     STATE: 0x40, ATTITUDE: 0x41, ALTITUDE: 0x43, RANGE: 0x45, COUNT: 0x50, LOST_CONNECTION: 0x54
   };
   var CMD = { STOP: 0x01, FLIGHT_EVENT: 0x07 };
@@ -45,7 +45,7 @@
 
   /* Incoming byte stream -> packets. Keeps a remainder between pushes. A bad CRC drops only the two start bytes,
      so the parser resynchronises on the next 0A 55. */
-  function Parser() { this.buf = []; }
+  function Parser() { this.buf = []; this.bad = 0; }
   Parser.prototype.push = function (bytes) {
     for (var i = 0; i < bytes.length; i++) this.buf.push(bytes[i]);
     var out = [];
@@ -63,6 +63,7 @@
         out.push({ dataType: this.buf[2], from: this.buf[4], to: this.buf[5], payload: this.buf.slice(6, 6 + len) });
         this.buf = this.buf.slice(end);
       } else {
+        this.bad++;
         this.buf = this.buf.slice(2);
       }
     }
@@ -102,6 +103,16 @@
     if (p.length < 16) return null;
     return { temperature: f32(p, 0), pressure: f32(p, 4), altitude: f32(p, 8), rangeHeight: f32(p, 12) };
   }
+  /* Error packet (0x03): u64 system time (ms), u32 sensor error flags, u32 state error flags. */
+  function parseError(p) {
+    if (p.length < 16) return null;
+    return { time: u32(p, 0) + u32(p, 4) * 4294967296, sensorFlags: u32(p, 8), stateFlags: u32(p, 12) };
+  }
+  /* Time sync packet (0x14): the first 8 bytes read as a little-endian counter in ms (our reading, not documented). */
+  function parseTimeSync(p) {
+    if (p.length < 8) return null;
+    return { time: u32(p, 0) + u32(p, 4) * 4294967296 };
+  }
   function parseLostConnection(p) {
     if (p.length < 8) return null;
     return { timeNeutral: u16(p, 0), timeLanding: u16(p, 2), timeStop: u32(p, 4) };
@@ -114,7 +125,7 @@
   var api = { DEV: DEV, DT: DT, CMD: CMD, EVENT: EVENT, DT_NAME: DT_NAME, DEV_NAME: DEV_NAME, MODE_FLIGHT: MODE_FLIGHT,
     crc16: crc16, frame: frame, Parser: Parser, ping: ping, request: request, command: command,
     takeoff: takeoff, landing: landing, motorStop: motorStop, control: control,
-    parseState: parseState, parseAltitude: parseAltitude, parseLostConnection: parseLostConnection, i8: i8, hex: hex };
+    parseState: parseState, parseAltitude: parseAltitude, parseError: parseError, parseTimeSync: parseTimeSync, parseLostConnection: parseLostConnection, i8: i8, hex: hex };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.CDPacket = api;
 })(typeof window !== 'undefined' ? window : this);

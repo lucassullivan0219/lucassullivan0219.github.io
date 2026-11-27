@@ -5,7 +5,7 @@
   'use strict';
   var P = window.CDPacket;
   var listeners = {};
-  var st = { mode: 'none', port: null, reader: null, writer: null, connected: false, parser: new P.Parser(), rx: 0, tx: 0, info: '' };
+  var st = { mode: 'none', port: null, reader: null, writer: null, connected: false, parser: new P.Parser(), rx: 0, tx: 0, bytes: 0, info: '' };
 
   function on(ev, fn) { (listeners[ev] = listeners[ev] || []).push(fn); }
   function emit(ev, a) { (listeners[ev] || []).forEach(function (f) { try { f(a); } catch (e) { console.error(e); } }); }
@@ -45,6 +45,7 @@
           for (;;) {
             var r = await st.reader.read();
             if (r.done) break;
+            st.bytes += r.value.length;
             var pk = st.parser.push(r.value);
             for (var i = 0; i < pk.length; i++) { st.rx++; emit('packet', pk[i]); }
           }
@@ -82,5 +83,5 @@
   }
 
   window.CDLink = { on: on, connect: connect, disconnect: disconnect, send: send, support: support,
-    get connected() { return st.connected; }, get info() { return st.info; }, get rx() { return st.rx; }, get tx() { return st.tx; } };
+    get connected() { return st.connected; }, get info() { return st.info; }, get rx() { return st.rx; }, get bytes() { return st.bytes; }, get bad() { return st.parser.bad; }, get tx() { return st.tx; } };
 })();

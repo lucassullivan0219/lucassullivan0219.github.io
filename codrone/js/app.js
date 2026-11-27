@@ -50,10 +50,17 @@
     var src = p.from;
     replies[src] = (replies[src] || 0) + 1;
     var c = $('cnt-' + src); if (c) { c.textContent = replies[src]; c.classList.add('hit'); }
-    $('rxn').textContent = L.rx;
-    if (!fly.quietPacket(p)) plog('rx' + ((src === 0x30 || src === 0x31) ? ' link' : ''), '<- ' + nm(src, 'd') + ' to ' + nm(p.to, 'd') + '  ' + (P.DT_NAME[p.dataType] || '0x' + p.dataType.toString(16)) + ' [' + p.payload.length + '] ' + P.hex(p.payload));
+    $('rxn').textContent = L.rx + ' packets, ' + L.bytes + ' raw bytes, ' + L.bad + ' bad CRC';
+    if (!fly.quietPacket(p)) plog('rx' + ((src === 0x30 || src === 0x31) ? ' link' : ''), '<- ' + nm(src, 'd') + ' to ' + nm(p.to, 'd') + '  ' + (P.DT_NAME[p.dataType] || '0x' + p.dataType.toString(16)) + ' [' + p.payload.length + '] ' + P.hex(p.payload) + decode(p));
     fly.onPacket(p);
   });
+  function decode(p) {
+    var e;
+    if (p.dataType === P.DT.ERROR && (e = P.parseError(p.payload))) return '   = time ' + e.time + ' ms, sensor flags 0x' + e.sensorFlags.toString(16) + ', state flags 0x' + e.stateFlags.toString(16);
+    if (p.dataType === P.DT.TIME_SYNC && (e = P.parseTimeSync(p.payload))) return '   = counter ' + e.time + ' (' + (e.time / 60000).toFixed(1) + ' min if ms)';
+    if (p.dataType === P.DT.STATE && (e = P.parseState(p.payload))) return '   = battery ' + e.battery + '%, flight ' + e.modeFlightName;
+    return '';
+  }
   function nm(c) { return (P.DEV_NAME[c] || '?') + '(0x' + c.toString(16).padStart(2, '0') + ')'; }
 
   /* ---------- probe tab (read-only: Ping and Request only) ---------- */
