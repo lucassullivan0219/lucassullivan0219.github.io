@@ -121,48 +121,10 @@
   }
   linkTags(document);
 
-  /* ---------- stages: chips and step counts, same as PDK ---------- */
-  var stages = $$('details.stage[data-n]'), lastNow = null;
-  stages.forEach(function (el) {
-    var st = el.dataset.st, chip = $('summary .chip', el); chip.dataset.st = st; chip.textContent = st === 'done' ? '完成' : (st === 'now' ? '進行中' : '未開始');
-    var steps = $$('details.step', el).filter(function (x) { return x.dataset.st !== 'optional'; }), done = steps.filter(function (x) { return x.dataset.st === 'done'; }).length;
-    var meta = $('summary .meta', el), h = (steps.length ? '<span><b>' + done + ' / ' + steps.length + '</b> 必要步驟</span>' : '') + (el.dataset.res ? '<span>' + el.dataset.res + '</span>' : '');
-    meta.innerHTML = h; if (st === 'now') lastNow = { n: el.dataset.n, t: $('h2', el).textContent, done: done, total: steps.length, id: el.id };
-  });
-  var nDone = stages.filter(function (x) { return x.dataset.st === 'done'; }).length;
-  $('#work-hint').textContent = '做到 ' + nDone + ' / ' + stages.length + ' 階段';
-  if (lastNow) { var cc = $('#cur-chip'); cc.textContent = lastNow.t.replace(/^階段 \d+：/, '階段 ' + lastNow.n + '：') + '・' + lastNow.done + ' / ' + lastNow.total + ' 步'; cc.href = '#' + lastNow.id; $('#cur-lbl').textContent = '目前'; }
-  $('#clock-big').innerHTML = '<i>' + nDone + '</i><u>/</u><i>' + stages.length + '</i><s>階段完成</s>';
-  var tl = $('#timeline');
-  stages.slice().sort(function (a, c) { return +a.dataset.n - +c.dataset.n; }).forEach(function (el) {
-    var li = document.createElement('li'); li.innerHTML = '<span class="date">階段 ' + el.dataset.n + '</span><span>' + $('h2', el).textContent.replace(/^階段 \d+：/, '') + '</span><span class="chip" data-st="' + el.dataset.st + '">' + (el.dataset.st === 'done' ? '完成' : el.dataset.st === 'now' ? '進行中' : '未開始') + '</span>'; tl.appendChild(li);
-  });
-  $('#rm-hint').textContent = '第 ' + (lastNow ? lastNow.n : '-') + ' / ' + stages.length + ' 階段';
-
-  /* ---------- header: expand the planning panel, black wall ---------- */
-  var more = $('#more'), mb = $('#more-btn');
-  function setMore(o) { more.hidden = !o; mb.setAttribute('aria-expanded', String(o)); $('#more-lbl').textContent = o ? '收起規劃' : '展開規劃'; mb.title = o ? '收起規劃' : '展開規劃：路線圖、兩條控制路線'; }
-  mb.addEventListener('click', function () { setMore(more.hidden); }); setMore(false);
-  var GL = '!#$%&()*+-/0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_{|}~';
-  function blackwall(cv) {
-    var g = cv.getContext('2d'), kind = cv.dataset.bw, cw = 7, ch = 10, cols = 0, rows = 0, grid = [], dpr, W, H, last = 0, vis = true;
-    function rnd() { return GL.charAt(Math.floor(Math.random() * GL.length)); }
-    function alpha(x, y) { if (kind === 'bar') { var cx = Math.abs(x / cols - .5) * 2; return (1 - y / rows * .55) * (0.25 + 0.75 * Math.pow(cx, 1.4)); } return Math.pow(x / cols, 1.6) * (0.55 + 0.45 * Math.sin((y + .5) / rows * Math.PI)); }
-    function size() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); cols = Math.ceil(W / cw); rows = Math.ceil(H / ch); grid = []; for (var i = 0; i < cols * rows; i++) grid.push(rnd()); draw(); }
-    function draw() { if (!cols) return; g.clearRect(0, 0, W, H); g.font = '600 9px "IBM Plex Mono",monospace'; g.textBaseline = 'top'; for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) { var a = alpha(x, y); if (a < .04) continue; g.fillStyle = 'rgba(' + (a > .8 ? '255,60,75' : '224,30,55') + ',' + (a * .75).toFixed(3) + ')'; g.fillText(grid[y * cols + x], x * cw, y * ch); } }
-    function tick(t) { requestAnimationFrame(tick); if (!vis || !grid.length || t - last < 110) return; last = t; for (var k = 0; k < Math.max(2, grid.length * .03); k++) grid[Math.floor(Math.random() * grid.length)] = rnd(); draw(); }
-    size(); window.addEventListener('resize', size);
-    if (window.IntersectionObserver) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(cv);
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; if (!reduce) requestAnimationFrame(tick);
-  }
-  $$('canvas.bw').forEach(function (cv) { try { blackwall(cv); } catch (e) {} });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { window.dispatchEvent(new Event('resize')); });
-
   /* ---------- routing and reveal ---------- */
   function panelOf(el) { var p = el.closest('.panel'); return p ? p.id.replace(/^p-/, '') : null; }
   function reveal(id) {
     var el = document.getElementById(id); if (!el) return;
-    if (more.contains(el) && more.hidden) setMore(true);
     for (var p = el; p; p = p.parentElement) { if (p.tagName === 'DETAILS') p.open = true; }
     el.scrollIntoView({ block: 'start' });
     if (el.classList.contains('refi') || el.classList.contains('log-row')) { el.classList.add('hit'); setTimeout(function () { el.classList.remove('hit'); }, 2400); }
@@ -189,31 +151,10 @@
         if (!s.id) return;
         var sm = s.querySelector('summary'), name = sm.childNodes[0].textContent.trim();
         var sa = document.createElement('a'); sa.className = 'sub'; sa.href = '#' + s.id; sa.textContent = name; rail.appendChild(sa);
-        $$('h3.bh[id]', s).forEach(function (h) { var ss = document.createElement('a'); ss.className = 'sub'; ss.style.paddingLeft = '34px'; ss.href = '#' + h.id; ss.textContent = h.textContent; rail.appendChild(ss); });
+        $$('.bh[id]', s).forEach(function (h) { var ss = document.createElement('a'); ss.className = 'sub'; ss.style.paddingLeft = '34px'; ss.href = '#' + h.id; ss.textContent = h.textContent; rail.appendChild(ss); });
       });
     });
   }
-
-  /* ---------- lightbox (PDK version: fits the window, zooms out to 10 %, in to 10x) ---------- */
-  var lb = $('#lb'), im = $('#lbimg'), pz = null, box = im.parentElement, fit = 1;
-  function pct() { if (pz) $('#lbpct').textContent = Math.round(pz.getScale() * fit * 100) + '%'; }
-  function open(src, alt) {
-    lb.hidden = false; im.alt = alt || ''; im.style.width = '';
-    im.onload = function () {
-      var W = box.clientWidth * 0.96, H = box.clientHeight * 0.92, nw = im.naturalWidth || W, nh = im.naturalHeight || H;
-      fit = Math.min(W / nw, H / nh, 1); im.style.width = Math.round(nw * fit) + 'px'; im.style.height = Math.round(nh * fit) + 'px';
-      if (window.Panzoom) { if (pz) pz.destroy(); pz = Panzoom(im, { minScale: 0.1, maxScale: 10 / fit, step: 0.25, canvas: true }); pz.reset({ animate: false }); im.addEventListener('panzoomchange', pct); pct(); }
-    };
-    im.src = src; if (im.complete && im.naturalWidth) im.onload();
-  }
-  function close() { lb.hidden = true; if (pz) pz.reset({ animate: false }); }
-  box.addEventListener('wheel', function (e) { if (pz) { e.preventDefault(); pz.zoomWithWheel(e); } }, { passive: false });
-  im.addEventListener('dblclick', function () { if (!pz) return; if (Math.abs(pz.getScale() - 1) < 0.01 && fit < 1) pz.zoom(1 / fit, { animate: true }); else pz.reset(); });
-  document.addEventListener('click', function (e) { var i = e.target; if (i.tagName !== 'IMG' || !i.closest('.main')) return; e.preventDefault(); open(i.currentSrc || i.src, i.alt); });
-  $('#lbclose').onclick = close; $('#lbfit').onclick = function () { pz && pz.reset(); }; $('#lb11').onclick = function () { pz && pz.zoom(1 / fit, { animate: true }); };
-  $('#lbin').onclick = function () { pz && pz.zoomIn(); }; $('#lbout').onclick = function () { pz && pz.zoomOut(); };
-  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === box) close(); });
-  document.addEventListener('keydown', function (e) { if (lb.hidden) return; if (e.key === 'Escape') close(); else if (pz) { if (e.key === '+' || e.key === '=') pz.zoomIn(); else if (e.key === '-') pz.zoomOut(); else if (e.key === '0') pz.reset(); } });
 
   /* ---------- hover: black wall 3 (lock-on, rising red rectangles) over whatever can be clicked ---------- */
   (function () {

@@ -13,7 +13,7 @@
     var m = /^#\/(\w+)(?:\/([\w-]+))?/.exec(location.hash), name = m && TABS.indexOf(m[1]) >= 0 ? m[1] : 'project', sec = m && m[2];
     TABS.forEach(function (t) {
       $('p-' + t).hidden = t !== name;
-      var a = document.querySelector('.flybar .tabs a[data-tab=' + t + ']');
+      var a = document.querySelector('.tabs a[data-tab=' + t + ']');
       if (t === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     document.body.classList.toggle('fly-on', name === 'fly');
@@ -28,18 +28,17 @@
 
   /* ---------- shared connection button ---------- */
   var sup = L.support();
-  var linkBtns = [].slice.call(document.querySelectorAll('.js-link')), linkSts = [].slice.call(document.querySelectorAll('.js-st'));
-  linkBtns.forEach(function (bt) {
-    bt.addEventListener('click', async function () {
-      if (L.connected) { await L.disconnect(); return; }
-      try { await L.connect(); } catch (e) { plog('sys', 'connect failed: ' + e.message); linkSts.forEach(function (x) { x.textContent = 'ERROR'; }); }
-    });
+  $('btn-link').addEventListener('click', async function () {
+    if (L.connected) { await L.disconnect(); return; }
+    try { await L.connect(); } catch (e) { plog('sys', 'connect failed: ' + e.message); $('st-link').textContent = 'ERROR'; }
   });
-  if (!sup.ok) { linkBtns.forEach(function (bt) { bt.disabled = true; }); linkSts.forEach(function (x) { x.textContent = 'NO SERIAL'; x.title = sup.text; }); }
+  if (!sup.ok) { $('btn-link').disabled = true; $('st-link').textContent = 'NO SERIAL'; $('st-link').title = sup.text; }
   function setLinkUi() {
     var on = L.connected;
-    linkBtns.forEach(function (bt) { bt.textContent = on ? 'DISCONNECT' : 'CONNECT'; bt.classList.toggle('go', !on); });
-    linkSts.forEach(function (x) { x.textContent = on ? 'LINKED' : (sup.ok ? 'OFFLINE' : 'NO SERIAL'); x.classList.toggle('on', on); });
+    $('btn-link').textContent = on ? 'DISCONNECT' : 'CONNECT';
+    $('btn-link').classList.toggle('go', !on);
+    $('st-link').textContent = on ? 'LINKED' : (sup.ok ? 'OFFLINE' : 'NO SERIAL');
+    $('st-link').classList.toggle('on', on);
     document.querySelectorAll('button.ask,#btn-all').forEach(function (b) { b.disabled = !on; });
     $('sup').textContent = sup.text;
   }
@@ -256,7 +255,7 @@
   function loadScript(src) { return new Promise(function (res, rej) { var e = document.createElement('script'); e.src = src; e.onload = res; e.onerror = rej; document.head.appendChild(e); }); }
   function loadFlow() {
     flowLoaded = true;
-    Promise.all([loadScript('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js'), window.Panzoom ? Promise.resolve() : loadScript('https://cdn.jsdelivr.net/npm/@panzoom/panzoom@4.5.1/dist/panzoom.min.js')]).then(function () {
+    Promise.all([loadScript('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js'), loadScript('https://cdn.jsdelivr.net/npm/@panzoom/panzoom@4.5.1/dist/panzoom.min.js')]).then(function () {
       window.mermaid.initialize({ startOnLoad: false, securityLevel: 'loose' });
       return window.mermaid.run({ querySelector: 'pre.mermaid' });
     }).then(initPanzoom).catch(function () { $('flowerr').hidden = false; });
@@ -283,6 +282,15 @@
     document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && box.classList.contains('full')) setFull(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('full') && !document.fullscreenElement) setFull(false); });
   }
+
+  /* ---------- photo lightbox ---------- */
+  (function () {
+    var lb = $('lb'), im = $('lbimg');
+    document.querySelectorAll('button.shot').forEach(function (b) { b.addEventListener('click', function () { var i = b.querySelector('img'); im.src = b.dataset.full; im.alt = i.alt; lb.hidden = false; $('lbclose').focus(); }); });
+    function close() { lb.hidden = true; im.removeAttribute('src'); }
+    $('lbclose').addEventListener('click', close); lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });
+  })();
 
   setLinkUi(); route();
 })();
