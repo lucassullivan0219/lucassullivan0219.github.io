@@ -96,15 +96,16 @@
     </div>
   </details>
 
-  <details class="stage" data-st="todo">
-    <summary><span class="no">06</span><h3>實機 WET</h3><span class="chip" data-st="todo">未開始</span>
-      <span class="meta"><span>需要 OTG 線</span></span></summary>
+  <details class="stage" data-st="now" open>
+    <summary><span class="no">06</span><h3>實機 WET</h3><span class="chip" data-st="now">進行中</span>
+      <span class="meta"><span>電腦 Chrome 的唯讀探測已通</span><span>手機和飛行 <b>未試</b></span></span></summary>
     <div class="body">
       <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">6.1</span><span class="ttl"><b>遙控器在電腦上的裝置名稱</b><small>11/27</small></span></summary>
         <div class="sb"><p>DESKTOP-UURUTP1 的裝置管理員：「USB 序列裝置 (COM9)」，硬體 ID <code>USB\VID_0483&amp;PID_5740</code>。這是 STMicroelectronics 標準虛擬 COM port 的 ID，用 Windows 內建的通用序列驅動，所以是 CDC-ACM，手機的 WebUSB polyfill 有機會接上。<span class="t" title="Claude 2026-11-27 用 PowerShell Get-PnpDevice 在 DESKTOP-UURUTP1 讀取">OBS</span> 「PID 5740 就是 CDC」是我的推論。<span class="t">AI likely</span></p></div></details>
-      <details class="step" data-st="todo"><summary><span class="mark"></span><span class="n">6.2</span><span class="ttl"><b>手機 OTG 連上、讀到電量</b></span></summary><div class="sb"><p>不起飛，只讀資料：FLY 分頁的 BAT 出現數字就算成功。</p></div></details>
+      <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">6.2</span><span class="ttl"><b>電腦 Chrome 連上、讀到電量</b><small>11/27</small></span></summary><div class="sb"><p>遙控器在 LINK 狀態時，Ping、Information、State、LostConnection 都有回覆：電量 100%，狀態 READY；無人機是 CoDrone EDU（韌體 26.4.14，2026-04-14），遙控器是 HW2000B 版（韌體 25.2.1，2025-02-21）。<span class="t" title="使用者貼上的 PROBE log，2026-11-27 12:52；Claude 對照 codrone_edu 2.11 和 e_drone 解碼">OBS</span> 第一次試時沒有回覆，只收到主動送來的封包。<span class="t" title="使用者截圖 12:44–12:45">OBS</span></p></div></details>
+      <details class="step" data-st="todo"><summary><span class="mark"></span><span class="n">6.2b</span><span class="ttl"><b>手機 OTG 連上、讀到電量</b></span></summary><div class="sb"><p>不起飛，只讀資料：FLY 分頁的 BAT 出現數字就算成功。</p></div></details>
       <details class="step" data-st="todo"><summary><span class="mark"></span><span class="n">6.3</span><span class="ttl"><b>低空起飛、降落、HOLD TO STOP</b></span></summary><div class="sb"><p>空曠室內，先確認停止馬達有效，速度上限維持預設 50%。</p></div></details>
-      <details class="step" data-st="todo"><summary><span class="mark"></span><span class="n">6.4</span><span class="ttl"><b>30 cm 高度故意拔 USB</b></span></summary><div class="sb"><p>看無人機會不會自己降落，結果記成卡片。網頁斷線後送不出任何指令，所以這要實測。<span class="t" title="卡片 PGD-0085">AGREED 11/27</span> 無人機有自己的「連線中斷」設定（neutral、landing、stop 三個時間），PROBE 的 LOST 按鈕可以讀出來，先讀再測。<span class="t ref" title="codrone-edu-typescript 0.1.2 setLostConnection，資料類型 0x54">REF</span></p></div></details>
+      <details class="step" data-st="todo"><summary><span class="mark"></span><span class="n">6.4</span><span class="ttl"><b>30 cm 高度故意拔 USB</b></span></summary><div class="sb"><p>看無人機會不會自己降落，結果記成卡片。網頁斷線後送不出任何指令，所以這要實測。<span class="t" title="卡片 PGD-0085">AGREED 11/27</span> 已讀到無人機的「連線中斷」設定：neutral 600、landing 20000、stop 120000（單位文件沒寫，可能是 ms）：收不到遙控訊號約 0.6 秒先回中立，約 20 秒降落，約 120 秒停馬達。<span class="t" title="PROBE LOST，2026-11-27 12:52 讀自無人機；欄位意義依 codrone-edu-typescript 的名稱，單位是推測">OBS</span> 但這是無人機和遙控器之間斷線的規則；手機和遙控器之間斷線時遙控器會不會繼續發訊號沒測。</p></div></details>
     </div>
   </details>
   </div>
@@ -146,6 +147,7 @@
   <summary>記錄<span class="hint">最新在上</span></summary>
   <div class="in"><div class="strip"></div>
     <div class="log">
+      <div class="log-row"><time>11/27 晚</time><span><b>第一次實機探測成功</b>：遙控器切到 LINK 後，電腦 Chrome 讀到無人機電量 100%、READY，以及兩者的型號和韌體日期。同時改正我先前把遙控器的 STATE 當成無人機的錯誤，並讓 PROBE 把每秒約 25 次的搖桿封包合併成一行。</span></div>
       <div class="log-row"><time>11/27 晚</time><span><b>搬到 github.io 分頁網站</b>：PROJECT、HARDWARE、FLOW、PROBE、FLY 五個分頁；封包模組和 18 項測試；FLY 的 DRY 版。artifact 不再更新內容。</span></div>
       <div class="log-row"><time>11/27 晚</time><span><b>查 100Y 門市與庫存</b>：新竹兩間門市，清大最近的是光復路二段 170 號；OTG 線 141740 有貨位；3 號電池庫存 0。</span></div>
       <div class="log-row"><time>11/27 晚</time><span><b>遙控器在電腦上是 COM9</b>，硬體 ID VID_0483&amp;PID_5740，標準 USB 序列裝置。</span></div>

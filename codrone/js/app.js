@@ -58,16 +58,23 @@
     var e;
     if (p.dataType === P.DT.ERROR && (e = P.parseError(p.payload))) return '   = time ' + e.time + ' ms, sensor flags 0x' + e.sensorFlags.toString(16) + ', state flags 0x' + e.stateFlags.toString(16);
     if (p.dataType === P.DT.TIME_SYNC && (e = P.parseTimeSync(p.payload))) return '   = counter ' + e.time + ' (' + (e.time / 60000).toFixed(1) + ' min if ms)';
-    if (p.dataType === P.DT.STATE && (e = P.parseState(p.payload))) return '   = battery ' + e.battery + '%, flight ' + e.modeFlightName;
+    if (p.dataType === P.DT.STATE && p.from === P.DEV.DRONE && (e = P.parseState(p.payload))) return '   = battery ' + e.battery + '%, flight ' + e.modeFlightName;
+    if (p.dataType === P.DT.INFORMATION && (e = P.parseInformation(p.payload))) return '   = ' + e.modelName + ', firmware ' + e.version + ', built ' + e.date;
+    if (p.dataType === P.DT.JOYSTICK && (e = P.parseJoystick(p.payload))) return '   = left (' + e.left.x + ',' + e.left.y + ') right (' + e.right.x + ',' + e.right.y + ')';
+    if (p.dataType === P.DT.ACK && (e = P.parseAck(p.payload))) return '   = acks ' + (P.DT_NAME[e.dataType] || '0x' + e.dataType.toString(16)) + ', sender clock ' + e.time + ' ms';
+    if (p.dataType === P.DT.LOST_CONNECTION && (e = P.parseLostConnection(p.payload))) return '   = neutral ' + e.timeNeutral + ', landing ' + e.timeLanding + ', stop ' + e.timeStop + ' (unit not documented, probably ms)';
     return '';
   }
   function nm(c) { return (P.DEV_NAME[c] || '?') + '(0x' + c.toString(16).padStart(2, '0') + ')'; }
 
   /* ---------- probe tab (read-only: Ping and Request only) ---------- */
-  var logEl = $('plog'), lines = 0;
+  var logEl = $('plog'), lines = 0, last = { key: '', el: null, n: 0 };
+  function stamp() { return new Date().toLocaleTimeString('zh-TW', { hour12: false }) + '  '; }
   function plog(cls, txt) {
+    var key = cls + '|' + txt;
+    if (last.el && last.key === key && last.el.parentNode === logEl) { last.n++; last.el.textContent = stamp() + txt + '   x' + last.n; return; }   // identical lines (the joystick stream) collapse into one
     var d = document.createElement('div'); d.className = cls;
-    d.textContent = new Date().toLocaleTimeString('zh-TW', { hour12: false }) + '  ' + txt;
+    d.textContent = stamp() + txt; last = { key: key, el: d, n: 1 };
     logEl.appendChild(d); if (++lines > 500) { logEl.removeChild(logEl.firstChild); lines--; }
     logEl.scrollTop = logEl.scrollHeight;
   }
@@ -230,8 +237,9 @@
         }
         ui();
       },
-      quietPacket: function (p) { return (p.dataType === P.DT.STATE || p.dataType === P.DT.ALTITUDE) && s.tabOn; },
+      quietPacket: function (p) { return (p.dataType === P.DT.STATE || p.dataType === P.DT.ALTITUDE) && p.from === P.DEV.DRONE && s.tabOn; },
       onPacket: function (p) {
+        if (p.from !== P.DEV.DRONE) return;
         if (p.dataType === P.DT.STATE) { var st = P.parseState(p.payload); if (st) { s.battery = st.battery; s.flight = st.modeFlightName; ui(); } }
         else if (p.dataType === P.DT.ALTITUDE) { var a = P.parseAltitude(p.payload); if (a && isFinite(a.rangeHeight)) { s.alt = Math.round(a.rangeHeight * 100); ui(); } }
       }

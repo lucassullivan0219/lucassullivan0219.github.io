@@ -10,7 +10,7 @@
   var DT = {
     PING: 0x01, ACK: 0x02, ERROR: 0x03, REQUEST: 0x04, ADDRESS: 0x06, INFORMATION: 0x07,
     CONTROL: 0x10, COMMAND: 0x11, RSSI: 0x13, TIME_SYNC: 0x14,
-    STATE: 0x40, ATTITUDE: 0x41, ALTITUDE: 0x43, RANGE: 0x45, COUNT: 0x50, LOST_CONNECTION: 0x54
+    JOYSTICK: 0x71, STATE: 0x40, ATTITUDE: 0x41, ALTITUDE: 0x43, RANGE: 0x45, COUNT: 0x50, LOST_CONNECTION: 0x54
   };
   var CMD = { STOP: 0x01, FLIGHT_EVENT: 0x07 };
   var EVENT = { STOP: 0x10, TAKEOFF: 0x11, LANDING: 0x12 };
@@ -113,6 +113,25 @@
     if (p.length < 8) return null;
     return { time: u32(p, 0) + u32(p, 4) * 4294967296 };
   }
+  var MODELS = { 0x00081003: 'Drone_8_Drone_P3 (CoDrone EDU, IMU)', 0x00042003: 'Drone_4_Controller_P3 (HW2000B)' };
+  /* Information (0x07), 13 bytes: u8 update mode, u32 model, version (u16 build, u8 minor, u8 major), u16 year, u8 month, u8 day. */
+  function parseInformation(p) {
+    if (p.length < 13) return null;
+    var model = u32(p, 1);
+    return { modeUpdate: p[0], model: model, modelName: MODELS[model] || ('0x' + model.toString(16)),
+             version: p[8] + '.' + p[7] + '.' + u16(p, 5), date: u16(p, 9) + '-' + p[11] + '-' + p[12] };
+  }
+  /* Joystick (0x71, sent by the controller in LINK state): two blocks of x, y (signed), direction, event. */
+  function parseJoystick(p) {
+    if (p.length < 8) return null;
+    var b = function (o) { return { x: i8(p[o]), y: i8(p[o + 1]), direction: p[o + 2], event: p[o + 3] }; };
+    return { left: b(0), right: b(4) };
+  }
+  /* Ack (0x02), 11 bytes: u64 sender system time (ms), u8 acknowledged data type, u16 CRC of the acknowledged packet. */
+  function parseAck(p) {
+    if (p.length < 11) return null;
+    return { time: u32(p, 0) + u32(p, 4) * 4294967296, dataType: p[8], crc: u16(p, 9) };
+  }
   function parseLostConnection(p) {
     if (p.length < 8) return null;
     return { timeNeutral: u16(p, 0), timeLanding: u16(p, 2), timeStop: u32(p, 4) };
@@ -125,7 +144,7 @@
   var api = { DEV: DEV, DT: DT, CMD: CMD, EVENT: EVENT, DT_NAME: DT_NAME, DEV_NAME: DEV_NAME, MODE_FLIGHT: MODE_FLIGHT,
     crc16: crc16, frame: frame, Parser: Parser, ping: ping, request: request, command: command,
     takeoff: takeoff, landing: landing, motorStop: motorStop, control: control,
-    parseState: parseState, parseAltitude: parseAltitude, parseError: parseError, parseTimeSync: parseTimeSync, parseLostConnection: parseLostConnection, i8: i8, hex: hex };
+    parseState: parseState, parseAltitude: parseAltitude, parseInformation: parseInformation, parseJoystick: parseJoystick, parseAck: parseAck, parseError: parseError, parseTimeSync: parseTimeSync, parseLostConnection: parseLostConnection, i8: i8, hex: hex };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.CDPacket = api;
 })(typeof window !== 'undefined' ? window : this);
