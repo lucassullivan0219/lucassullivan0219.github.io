@@ -148,6 +148,7 @@
   <summary>記錄<span class="hint">最新在上</span></summary>
   <div class="in"><div class="strip"></div>
     <div class="log">
+      <div class="log-row"><time>11/27 晚</time><span><b>讀到兩端的無線參數（PAIR）</b>：兩端相同，位址 6 位元組；發現 HW2000 的封包格式和 nRF24L01+ 不同，所以監聽只能抓原始位元。補上監聽計畫、USB 轉 SPI 的說明、硬轉接頭為什麼貴（卡片 PGD-0098）。</span></div>
       <div class="log-row"><time>11/27 晚</time><span><b>加入 DOCS 分頁、跳過遙控器的研究路線、PAIR/RSSI 探測</b>；更正 100Y 庫存：各店件數在商品頁，141740 光復店 0 件、龍山店 3 件（PGD-0096）。</span></div>
       <div class="log-row"><time>11/27 晚</time><span><b>第一次實機探測成功</b>：遙控器切到 LINK 後，電腦 Chrome 讀到無人機電量 100%、READY，以及兩者的型號和韌體日期。同時改正我先前把遙控器的 STATE 當成無人機的錯誤，並讓 PROBE 把每秒約 25 次的搖桿封包合併成一行。</span></div>
       <div class="log-row"><time>11/27 晚</time><span><b>搬到 github.io 分頁網站</b>：PROJECT、HARDWARE、FLOW、PROBE、FLY 五個分頁；封包模組和 18 項測試；FLY 的 DRY 版。artifact 不再更新內容。</span></div>
@@ -252,11 +253,21 @@
     </table></div>
     <p class="small muted">「U 盤數據線」是接隨身碟用的線，我推論它是 Type-C 公頭、USB-A 母座，商品頁沒寫「母」，請店員確認。<span class="t">AI likely</span> 163524 的商品名稱就寫「Type-C 對 USB3.2 母 OTG」。<span class="t ref" title="100y.com.tw/product/163524">REF</span></p>
     <details class="why" open><summary>清大店在哪</summary><div class="wi">100Y 網站首頁只列兩間新竹門市：勝特力材料（龍山西路 167 號，03-5773766）和昱傑電子（光復路二段 170 號，03-5729570），商品頁分別叫「龍山門市」「光復門市」。沒有一間叫「清大店」。清大在光復路二段 101 號，所以光復路二段 170 號最近。<span class="t">AI likely</span> <span class="t ref" title="100y.com.tw 首頁與商品頁">REF</span> 我先前說「網站只給兩店合計」是錯的，各店件數在商品頁，已在卡片 PGD-0096 更正。</div></details>
+    <details class="why" open><summary>為什麼硬轉接頭（NT$248）比 OTG 線（NT$89）貴，規格差在哪</summary><div class="wi">
+      <div class="tbl"><table>
+        <tr><th>項目</th><th><a href="https://www.100y.com.tw/product/163524" target="_blank" rel="noopener">163524 硬轉接頭</a></th><th><a href="https://www.100y.com.tw/product/141740" target="_blank" rel="noopener">141740 OTG 線</a></th><th><a href="https://www.100y.com.tw/product/141743" target="_blank" rel="noopener">141743 OTG 線（3.0 版）</a></th></tr>
+        <tr><td>價格</td><td>NT$248</td><td>NT$89</td><td>NT$252</td></tr>
+        <tr><td>USB 規格</td><td>USB 3.2</td><td>USB 2.0</td><td>USB 3.0</td></tr>
+        <tr><td>手機端 → 另一端</td><td>Type-C 公 → USB 3.2 A 母</td><td>Type-C 插頭 → 公母標示 M/F（公轉母）</td><td>同左</td></tr>
+        <tr><td>形式與重量</td><td>硬轉接頭，3 g</td><td>15 cm 線，重量沒寫</td><td>15 cm 線，18.5 g</td></tr>
+      </table></div>
+      <p class="small muted">規格來自三個商品頁的「規格參數」欄。<span class="t" title="Claude 2026-11-27 看 100y.com.tw 商品頁 163524、141740、141743">OBS</span> 價格差最像是 USB 速度等級造成的：同樣是 15 cm 線，3.0 版（NT$252）比 2.0 版（NT$89）貴約三倍；硬轉接頭的 USB 3.2 也屬於高速等級。商品頁沒有解釋定價原因，這是我的推論。<span class="t">AI likely</span></p>
+      <p>對這個專案沒差：遙控器是 USB 序列裝置（57600 baud），USB 2.0 綽綽有餘，多付的錢買的是用不到的 USB 3 高速線路。<span class="t" title="遙控器 USB 序列 57600 baud：卡片 PGD-0083、PGD-0093">AI likely</span> 硬轉接頭的好處只有光復店現在有貨，而且不會有線被拉扯。</p></div></details>
     <details class="why"><summary>電池為什麼可以不買</summary><div class="wi">遙控器用 2 顆 AA，也可以由 micro USB 供電；接手機時由手機供電。<span class="t ref" title="User Manual v3.2 printed p.12，PDF 第 8 頁">REF</span> 代價是手機電量掉得比較快。</div></details>
     <div class="callout">還沒驗證：手機的 USB 孔能不能當 OTG 主機、Chrome Android 的 WebUSB 能不能接上這支遙控器。第一次接手機請先到 PROBE 分頁按 CONNECT，看清單裡有沒有遙控器。</div>
 
     <div class="bh" id="hw-bypass">B. 手機跳過遙控器：研究路線，不保證成功</div>
-    <div class="callout">先講結論：零件買得到，但「手機直接對這架無人機發訊號」沒有任何現成做法，也沒有人公開過它的空中封包格式。這條路是逆向工程，零件只是入場券。我的估計：整條鏈做通的機率偏低，低於一半；做不通但學到封包格式的機率比較高。<span class="t">AI possible</span></div>
+    <div class="callout">先講結論：零件買得到，但「手機直接對這架無人機發訊號」沒有任何現成做法，也沒有人公開過它的空中封包格式。這條路是逆向工程，零件只是入場券。「先監聽、再看懂格式」是對的第一步，值得做；但 nRF24L01+ 和無人機用的 HW2000B 空中格式不一樣，所以最後能不能做到「手機直接發送控制」仍偏低，低於一半。<span class="t">AI possible</span></div>
     <div class="chain">
       <div class="p">Android 手機<small>Chrome，Web Bluetooth</small></div><span class="ar">~</span>
       <div class="p buy">ESP32 開發板<small>BLE ↔ SPI 橋接</small></div><span class="ar">—</span>
@@ -267,7 +278,7 @@
     <div class="tbl"><table>
       <tr><th>要不要買</th><th>品名（連結到 100Y）</th><th>價格</th><th>光復門市</th><th>龍山門市</th></tr>
       <tr class="pick"><td><b>要</b></td><td><a href="https://www.100y.com.tw/product/166558" target="_blank" rel="noopener">ESP32-C3 開發板 DevKitM-1（Type-C）· 166558</a></td><td class="price">NT$290</td><td>2 件</td><td>0 件，貨位 167-1-55-F3</td></tr>
-      <tr class="pick"><td><b>要</b></td><td><a href="https://www.100y.com.tw/product/95255" target="_blank" rel="noopener">NRF24L01+ 2.4GHz 無線模組 · 95255</a></td><td class="price">NT$80</td><td>4 件，貨位 168-1-10-B4</td><td>9 件，貨位 167-1-55-F1</td></tr>
+      <tr class="pick"><td><b>要</b></td><td><a href="https://www.100y.com.tw/product/95255" target="_blank" rel="noopener">NRF24L01+ 2.4GHz 無線模組 · 95255</a></td><td class="price">NT$80 × 4</td><td>4 件（剛好 4 顆），貨位 168-1-10-B4</td><td>9 件，貨位 167-1-55-F1</td></tr>
       <tr class="pick"><td><b>要</b></td><td><a href="https://www.100y.com.tw/product/99345" target="_blank" rel="noopener">透明麵包板 400 孔 · 99345</a></td><td class="price">NT$48</td><td colspan="2">兩店合計 103 件，光復貨位 170-2-33-B（各店件數沒查）</td></tr>
       <tr class="pick"><td><b>要</b></td><td><a href="https://www.100y.com.tw/product/98102" target="_blank" rel="noopener">麵包板跳線 · 98102</a></td><td class="price">NT$73</td><td colspan="2">兩店合計 58 包，光復貨位 170-2-25-C（各店件數沒查）</td></tr>
       <tr><td>建議</td><td>10 µF 電解電容 1 顆（接在 nRF24 模組的電源腳之間）</td><td>—</td><td colspan="2">店內電容區，我沒查庫存，所以沒有連結。nRF24 模組電源不穩常需要它。<span class="t">AI likely</span></td></tr>
@@ -281,7 +292,30 @@
       <li>所以第一步不是做控制，是先「聽」：用 ESP32 加 nRF24 當接收器，聽遙控器和無人機之間的封包，對照 PROBE 已經解出來的封包內容，看能不能認出格式。</li>
       <li>手機斷線的安全規則也要重想：跳過遙控器就沒有遙控器上的緊急停止（按住 L1 並把左搖桿往下拉）可用。<span class="t ref" title="User Manual v3.2 PDF 第 10 頁">REF</span></li>
     </ul></div></details>
-    <details class="why" open><summary>現在就能做、不用買東西的第一步</summary><div class="wi">遙控器接電腦、切到 LINK，在 PROBE 分頁對 0x10（無人機）和 0x20（遙控器）按 PAIR：它們會回報各自的無線位址、scramble 和 4 個頻道，這是判斷「聽得到、對不對得上」的第一手資料。這些數值是你這一組遙控器和無人機的無線參數，不要貼到公開的地方。RSSI 按鈕會讀訊號強度。兩個要求都是唯讀。<span class="t" title="PROBE 的 PAIR、RSSI 按鈕，2026-11-27 新增；結構依 e_drone protocol.py">AI likely</span></div></details>
+    <details class="why" open><summary>已經做完的第一步：讀兩端的無線參數（PAIR）</summary><div class="wi">
+      <ul>
+        <li>無人機和遙控器回報的無線參數<b>完全相同</b>：3 組 16 位元的位址（共 6 位元組）、1 個 scramble、4 個頻道。<span class="t" title="使用者貼上的 PROBE log，2026-11-27 13:15；數值不公開，存在私人 repo 卡片 PGD-0098">OBS</span> 這正是「兩者已配對」的樣子。</li>
+        <li>4 個頻道號都落在 nRF24L01+ 可調的範圍內（0–125，頻率 2400 MHz 加頻道號）。<span class="t ref" title="nRF24L01+ 規格書 RF_CH 暫存器">REF</span> 無人機用的 HW2000B 的頻道換算沒有文件，我假設一樣。<span class="t">AI likely</span></li>
+        <li>為什麼數值不放在這個公開網站：這是你這一組遙控器和無人機的無線參數。</li>
+        <li>也有重要壞消息：位址是 6 位元組（48 位元）。HW2000 的產品介紹寫位址可以是 16、32 或 48 位元，前導碼 2 到 16 位元組，資料最長 64 位元組，CRC 16 或 8 位元。nRF24L01+ 的位址最長 5 位元組、資料最長 32 位元組、封包格式也不同。<span class="t ref" title="Eastsoft HW2000 產品介紹 2015-08-20，文字有亂碼，只讀懂數字；nRF24L01+ Product Specification 1.0">REF</span> 所以 nRF24L01+ 沒辦法照一般方式「收」這個封包，只能走原始位元的監聽。<span class="t">AI likely</span></li>
+      </ul></div></details>
+    <details class="why" open><summary>監聽計畫（你提的做法，建議照做）</summary><div class="wi">
+      <p>想法是對的：監聽遙控器和無人機之間的無線封包，再對照 PROBE 已經解出來的內容找格式。因為遙控器接電腦時，我們同時看得到「電腦端的封包內容」，可以一邊動搖桿、一邊對照空中看到的位元，這比盲猜容易很多。<span class="t">AI likely</span></p>
+      <ol>
+        <li><b>只量有沒有訊號</b>：nRF24L01+ 有「載波偵測」暫存器（RPD），不需要懂格式就能知道某個頻道此刻有沒有訊號。4 顆模組各停在一個頻道，記錄何時有訊號，就能得到跳頻的節奏。不需要解碼。<span class="t ref" title="nRF24L01+ 規格書 RPD 暫存器">REF</span></li>
+        <li><b>抓原始位元</b>：用「亂數位址、不檢查 CRC」的混雜模式把頻道上的位元整個抓下來，在電腦上找已知的 6 位元組位址。這是公開的 nRF24 監聽技巧，但 SI24R1 等相容晶片不一定支援。<span class="t">AI possible</span></li>
+        <li><b>對照已知內容</b>：已知電腦端會收到的搖桿封包，動搖桿時看空中資料哪些位元跟著變，推出欄位、校驗和、scramble 的用法。</li>
+        <li>能還原格式之後，才談發送和手機橋接。發送還要解決配對、跳頻同步，所以這步最難，不保證。</li>
+      </ol>
+      <p><b>為什麼買 4 顆模組</b>：無人機在 4 個頻道間跳（我假設，沒驗證 <span class="t">AI possible</span>），一顆模組只能聽一個頻道，4 顆各聽一個就不用先解跳頻同步。光復店剛好有 4 顆。</p>
+      <p><b>更直接的做法（選項）</b>：打開遙控器，用邏輯分析儀接它內部 STM32 和 HW2000B 之間的 SPI 線，可以直接看到無線晶片的暫存器設定和送出去的原始內容。需要邏輯分析儀（實驗室儀器清單裡沒有；100Y 的 <a href="https://www.100y.com.tw/product/111566" target="_blank" rel="noopener">LA1010 · 111566</a>，NT$2980，庫存 3 件，各店件數沒查），而且要拆機、找得到測試點，會不會壞或影響保固我沒有評估。<span class="t">AI possible</span></p></div></details>
+    <details class="why"><summary>手機的 Type-C 能不能直接接 nRF24L01+</summary><div class="wi">
+      <ul>
+        <li><b>不能直接接。</b>nRF24L01+ 是 SPI 晶片（SCK、MOSI、MISO、CSN 加 CE、IRQ 腳），手機的 USB-C 只有 USB。中間一定要有東西把 USB 變成 SPI。<span class="t ref" title="nRF24L01+ 規格書；USB Type-C 規格">REF</span></li>
+        <li><b>最少的中間件是 USB 轉 SPI 橋接板</b>（不用寫韌體）。我在 100Y 只找到一個有貨的：<a href="https://www.100y.com.tw/product/127556" target="_blank" rel="noopener">CH341A 編程器模組 · 127556</a>，NT$178，兩店合計 8 件，各店件數沒查。FT232H、CP2130 搜尋沒有結果。<span class="t" title="Claude 2026-11-27 搜尋 100y.com.tw">OBS</span></li>
+        <li>但我不建議：這種模組是燒錄器，不一定接出 CE 和 IRQ 腳，邏輯電平可能是 5 V，手機端要自己寫 CH341 的 WebUSB 驅動，每次 SPI 傳輸要經過 USB 和手機，延遲是毫秒級，而封包監聽和跳頻都很吃時間。<span class="t">AI likely</span> 這些我都沒驗證。</li>
+        <li><b>建議用 ESP32 當中間件</b>：它直接驅動 nRF24、處理計時，手機只負責顯示和下指令。監聽階段先接電腦的 USB（Web Serial），之後再換成手機的藍牙。ESP32 開發板上的 USB 通常是 CP210x 或 CH34x 這類廠商專用晶片，不是標準序列裝置，手機的 WebUSB 轉換層接不上，所以手機端要走藍牙。這句只是一般情況，這塊板子上實際用哪顆晶片我沒查。<span class="t">AI possible</span></li>
+      </ul></div></details>
     <details class="why"><summary>比較穩的另一條路（也不是「跳過遙控器」）</summary><div class="wi">ESP32-S3 有 USB 主機功能，可以接遙控器的 micro USB，手機用藍牙連 ESP32，ESP32 把封包轉給遙控器。這樣不用破解無線電，缺點是還是要帶著遙控器，而且 100Y 的 ESP32-S3 兩店都缺貨（166559）。<span class="t">AI possible</span></div></details>
   </div>
 </details>
