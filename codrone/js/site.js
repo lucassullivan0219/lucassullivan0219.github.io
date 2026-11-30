@@ -12,7 +12,7 @@
   /* ---------- run log ---------- */
   function rowSt(e) { return /更正/.test(e.title) ? 'fix' : (/✗/.test(e.title) ? 'fail' : 'done'); }
   function when(t) { return t; }
-  var STAGE_OF = { sel: '階段 1 選定方案', box: '階段 2 開箱', design: '階段 3 設計', flow: '資訊流', probe: '階段 6 實機', wet: '階段 6 實機', kit: '採買', docs: '文件', spy: '監聽', site: '階段 5 FLY' };
+  var STAGE_OF = { sel: '階段 1 選定方案', box: '階段 2 開箱', design: '階段 3 設計', flow: '資訊流', probe: '階段 6 實機', wet: '階段 6 實機', kit: '採買', docs: '文件', spy: '監聽', site: '階段 5 FLY', fly: '階段 5 FLY' };
   function logTags(e) {
     var t = [], x = e.title + ' ' + e.body;
     if (STAGE_OF[e.step]) t.push(STAGE_OF[e.step]);

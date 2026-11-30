@@ -19,7 +19,8 @@ window.LOG = [
   { t: '11/27', step: 'docs', card: 'PGD-0097', src: 'Claude 2026-11-27', title: '建立 DOCS 分頁與官方文件私人副本', body: '3 份官方 PDF 存私人 repo；公開頁放索引、SHA-256 和 e_drone 原始碼（MIT）。' },
   { t: '11/27 13:15', step: 'spy', card: 'PGD-0098', src: '使用者貼上的 PROBE log，2026-11-27 13:15', title: '讀到兩端的無線參數', body: '無人機和遙控器的 Pairing 回覆完全相同；位址 6 位元組，4 個頻道；數值不公開。' },
   { t: '11/27', step: 'spy', card: 'PGD-0098', src: 'Claude 讀 Eastsoft HW2000 產品介紹，2026-11-27', title: '發現 HW2000 的封包格式和 nRF24L01+ 不同', body: '位址最長 48 位元、資料最長 64 位元組；nRF24 只能抓原始位元。' },
-  { t: '11/27', step: 'site', src: '使用者要求 2026-11-27', title: '主頁改成 PDK 頁面的版型', body: 'header 加高、燈條、黑牆 3 懸停特效、左側目錄、工作階段排序、實驗記錄與 Q&A 與參考資料照 PDK、claim ledger 連到出處。' }
+  { t: '11/27', step: 'site', src: '使用者要求 2026-11-27', title: '主頁改成 PDK 頁面的版型', body: 'header 加高、燈條、黑牆 3 懸停特效、左側目錄、工作階段排序、實驗記錄與 Q&A 與參考資料照 PDK、claim ledger 連到出處。' },
+  { t: '11/30 19:31', step: 'fly', src: 'Claude 在 Claude 桌面版內建瀏覽器開公開站 FLY 分頁，用鍵盤與指標事件操作，2026-11-30', title: 'FLY 的 DRY 測試（沒接實機）', body: '8 個方向都對：W 油門 +50、S −50、A 偏航 +50（左轉）、D −50、↑ 俯仰 +50（前進）、↓ −50、← 橫滾 −50、→ +50；放開回 0。TAKE OFF、LAND、MOTOR STOP 的位元組和 test.html 相同；HOLD TO STOP 短按 0.3 秒不觸發、長按 0.8 秒觸發；飛行中上限只能調低；沒連線時不能切 WET。test.html 31/31 通過。方向是否符合真實飛行要等 WET 實測。' }
 ];
 
 window.REFS = [

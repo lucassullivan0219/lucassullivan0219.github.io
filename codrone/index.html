@@ -62,8 +62,8 @@
     <div class="body">
       <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">5.1</span><span class="ttl"><b>兩支搖桿、狀態帶、HOLD TO STOP、速度上限、直拿遮罩、WET 確認</b><small>11/27</small></span></summary>
         <div class="sb"><p>搖桿用手指拖；電腦上可用 W A S D（左搖桿）和方向鍵（右搖桿）測試。DRY 時只顯示「會送出的封包」。規格見下方「FLY 分頁規格」。</p></div></details>
-      <details class="step" data-st="now" open><summary><span class="mark"></span><span class="n">5.2</span><span class="ttl"><b>在電腦 Chrome 打開 FLY，DRY 下推搖桿看封包</b><small>等你</small></span></summary>
-        <div class="sb"><p>先確認方向：左搖桿往上＝throttle 正、右搖桿往上＝pitch 正（往前）、右搖桿往右＝roll 正（往右）、左搖桿往右＝yaw 負（向右轉）。方向依廠商文件，沒有實機驗證。<span class="t ref" title="Robolink Block Documentation">REF</span></p></div></details>
+      <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">5.2</span><span class="ttl"><b>在電腦 Chrome 打開 FLY，DRY 下推搖桿看封包</b><small>11/30</small></span></summary>
+        <div class="sb"><p>先確認方向：左搖桿往上＝throttle 正、右搖桿往上＝pitch 正（往前）、右搖桿往右＝roll 正（往右）、左搖桿往右＝yaw 負（向右轉）。方向依廠商文件，沒有實機驗證。<span class="t ref" title="Robolink Block Documentation">REF</span> 2026-11-30 在內建瀏覽器實測 8 個方向，封包數值全部符合上面的對應，速度上限 50% 時推到底是 ±50；HOLD TO STOP 要按滿 0.6 秒。<span class="t" title="Claude 2026-11-30 19:31，Claude 桌面版內建瀏覽器，公開站 FLY 分頁，鍵盤與指標事件">OBS</span> 真實飛行方向還要 WET 實測。</p></div></details>
     </div>
   </details>
   <details class="stage" data-st="now" open>
@@ -486,10 +486,10 @@ flowchart LR
 <div class="lb" id="lb" hidden><img id="lbimg" alt=""><button type="button" id="lbclose">關閉 Esc</button></div>
 <script src="js/packet.js?v=20261127c"></script>
 <script src="js/link.js?v=20261127c"></script>
-<script src="js/data.js?v=20261127c"></script>
+<script src="js/data.js?v=20261130a"></script>
 <script src="js/neon.js?v=20261127c"></script>
 <script src="js/blackwall.js?v=20261127c"></script>
-<script src="js/site.js?v=20261127c"></script>
+<script src="js/site.js?v=20261130a"></script>
 <script src="js/app.js?v=20261127c"></script>
 </body>
 </html>
