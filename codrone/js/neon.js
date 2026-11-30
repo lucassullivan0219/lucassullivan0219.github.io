@@ -22,12 +22,15 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight;
     [base, light].forEach(function (cv) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; });
     gB.setTransform(dpr, 0, 0, dpr, 0, 0); gL.setTransform(dpr, 0, 0, dpr, 0, 0);
+    TOP = topY();
   }
   function bottomY() {                         // keep the floor channel above the preview toolbar
     var bar = document.querySelector('.sw-bar'); var h = bar ? bar.getBoundingClientRect().height : 0;
-    return H - h - 22;
+    return H - h - GAP;
   }
-  var TOP = 26;                                 // ceiling channel centre
+  var GAP = 22;                                 // channel centre to its edge: the bottom channel sits GAP above the screen bottom
+  var TOP = 26;                                 // ceiling channel centre: GAP below the bottom of the tab bar (set in size())
+  function topY() { var b = document.querySelector('.bar'); return (b ? b.offsetHeight : 0) + GAP; }
 
   function slot(y) {                            // the cut: a dark recessed channel interrupting the flutes
     var g = gB;
@@ -104,6 +107,7 @@
       var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { draw(false); }, 120); });
     },
     level: function (v) { level = v; if (gL) frame(1); },
-    replay: function () { if (gL) animate(); }
+    replay: function () { if (gL) animate(); },
+    refresh: function () { if (gL) draw(false); }
   };
 })();

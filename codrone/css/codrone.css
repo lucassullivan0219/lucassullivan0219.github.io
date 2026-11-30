@@ -256,3 +256,35 @@ body.fly-on .wall{display:block}
 .hdr h1{font-size:34px}
 .hdr .hnote{padding:22px 18px;font-size:14.5px}
 .bwhover{display:block}
+
+/* ===== 2026-11-30 (user request): bar flush to the top at twice its height (50 -> 100 px);
+   the top neon channel sits under the bar, as far from it as the bottom channel is from the screen bottom ===== */
+:root{--under-light:0px;--bar-h:100px}
+body{padding-top:0}
+.bar{top:0;min-height:var(--bar-h);align-items:center}
+.bar .tabs{align-self:stretch;align-items:stretch}
+.bar .tabs a{display:flex;align-items:center}
+.layout{padding-top:44px}
+.rail{top:calc(var(--bar-h) + 56px);max-height:calc(100vh - var(--bar-h) - 76px)}
+.panel [id],.page [id]{scroll-margin-top:calc(var(--bar-h) + 56px)}
+.rail a.mid{font-weight:600;color:var(--paper)}
+.rail a.sub{padding-left:24px;font-size:12.5px}
+/* pane 1 header: half of the 382 px version */
+.hdr .hrow{min-height:0;padding-block:10px}
+.hdr h1{font-size:28px}
+.hdr .hnote{padding:12px 18px;font-size:14px}
+/* narrow screens: one row, tabs scroll sideways, so the bar does not wrap into three rows and cover the page */
+@media (max-width:700px){
+  :root{--bar-h:64px}
+  .bar{flex-wrap:nowrap}
+  .bar .brand{font-size:13px;padding-right:8px}
+  .bar .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto}
+  .bar .tabs a{padding:0 9px;font-size:12px;white-space:nowrap}
+  .linkbox{margin-left:6px;flex:0 0 auto}
+  .linkbox .st{display:none}
+  .layout{padding-top:20px}
+}
+/* FLY: the joysticks need the height (a phone on its side is about 360 px tall), so the bar stays at its old 50 px there */
+body.fly-on{--bar-h:50px}
+body.fly-on .layout{padding-top:0}
+#p-fly{height:calc(100dvh - var(--bar-h))}

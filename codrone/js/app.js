@@ -21,7 +21,8 @@
     if (name === 'flow' && !flowLoaded) loadFlow();
     fly.onTab(name === 'fly');
     if (window.CDSite) window.CDSite.onRoute(name, sec);
-    if (name !== 'fly' && !sec) window.scrollTo(0, 0);
+    if (!sec) window.scrollTo(0, 0);
+    if (window.NeonWall && window.NeonWall.refresh) window.NeonWall.refresh();   // bar height differs on FLY
   }
   window.CDRoute = function (tab, id) { var h = '#/' + tab + (id ? '/' + id : ''); if (location.hash === h) route(); else location.hash = h; };
   window.addEventListener('hashchange', route);

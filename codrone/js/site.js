@@ -139,20 +139,22 @@
   }, true);
   window.CDSite = { reveal: reveal, onRoute: function (tab, id) { buildRail(tab); if (id) setTimeout(function () { reveal(id); }, 30); } };
 
-  /* ---------- left rail: page titles, with the section titles of the current page under it ---------- */
-  var TITLES = [['project', '專案 PROJECT'], ['hardware', '硬體 HARDWARE'], ['flow', '資訊流 FLOW'], ['docs', '文件 DOCS'], ['probe', '探測 PROBE'], ['fly', '飛行 FLY']];
-  var rail = $('#rail');
+  /* ---------- left rail: only the current page's middle headings (sections) and small headings under them;
+     the page names themselves are in the top bar (2026-11-30 user request) ---------- */
+  var rail = $('#rail'), autoId = 0;
+  function ensureId(el, pre) { if (!el.id) el.id = pre + '-' + (++autoId); return el.id; }
+  function smallHeads(sec) {
+    var stages = $$('details.stage', sec);
+    if (stages.length) return stages.map(function (st) { var h = st.querySelector('summary h3'), n = st.querySelector('summary .no'); return [ensureId(st, 'stage'), (n ? n.textContent + ' ' : '') + h.textContent]; });
+    return $$('.bh', sec).map(function (h) { return [ensureId(h, 'bh'), h.textContent]; });
+  }
   function buildRail(cur) {
     rail.innerHTML = '';
-    TITLES.forEach(function (t) {
-      var a = document.createElement('a'); a.href = '#/' + t[0]; a.textContent = t[1]; a.dataset.tab = t[0]; if (t[0] === cur) a.setAttribute('aria-current', 'page'); rail.appendChild(a);
-      if (t[0] !== cur) return;
-      $$('#p-' + t[0] + ' > details.sec.top, #p-' + t[0] + ' > details.sec:not(.sub)').forEach(function (s) {
-        if (!s.id) return;
-        var sm = s.querySelector('summary'), name = sm.childNodes[0].textContent.trim();
-        var sa = document.createElement('a'); sa.className = 'sub'; sa.href = '#' + s.id; sa.textContent = name; rail.appendChild(sa);
-        $$('.bh[id]', s).forEach(function (h) { var ss = document.createElement('a'); ss.className = 'sub'; ss.style.paddingLeft = '34px'; ss.href = '#' + h.id; ss.textContent = h.textContent; rail.appendChild(ss); });
-      });
+    $$('#p-' + cur + ' details.sec').forEach(function (s) {
+      if (s.parentElement.closest('details.sec')) return;
+      var sm = s.querySelector('summary'), name = sm.childNodes[0].textContent.trim();
+      var sa = document.createElement('a'); sa.className = 'mid'; sa.href = '#' + ensureId(s, 'sec'); sa.textContent = name; rail.appendChild(sa);
+      smallHeads(s).forEach(function (h) { var ss = document.createElement('a'); ss.className = 'sub'; ss.href = '#' + h[0]; ss.textContent = h[1]; rail.appendChild(ss); });
     });
   }
 

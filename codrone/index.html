@@ -7,8 +7,8 @@
 <meta name="description" content="CoDrone EDU project hub and phone control page (Web Serial / WebUSB).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/codrone.css?v=20261127c">
-<link rel="stylesheet" href="css/pdk-sections.css?v=20261127c">
+<link rel="stylesheet" href="css/codrone.css?v=20261130b">
+<link rel="stylesheet" href="css/pdk-sections.css?v=20261130b">
 </head>
 <body data-bg="n">
 <canvas id="nb" class="nwall" aria-hidden="true"></canvas><canvas id="nl" class="nwall" aria-hidden="true"></canvas>
@@ -32,7 +32,6 @@
 <header class="hdr" id="top">
   <div class="hrow">
     <div class="hc"><h1>CoDrone 專案</h1><span class="lbl">pentadrone · Tello 的替代方案暫定 CoDrone EDU <span class="t" title="Lucas 2026-11-27">MINE</span></span></div>
-    <div class="hc big"><span class="lbl">一顆電池可飛</span><span><b>7–8</b><small>min</small></span></div>
     <div class="hc"><span class="lbl">目前</span><a class="chip" data-st="now" href="#/fly">05 FLY 分頁 DRY 版：已寫，等實機</a></div>
   </div>
   <div class="hnote">Rev 0.4，2026-11-27。分頁就是專案管理（PROJECT、HARDWARE、FLOW、DOCS）加上控制（PROBE、FLY）。已在電腦上讀到真實無人機（見 HARDWARE 的「實機讀到的資料」）。下一步：手機接遙控器的 PROBE 測試；另外「手機跳過遙控器」的零件清單在 HARDWARE 的 B 區，那是研究路線，不保證成功。</div>
@@ -46,13 +45,28 @@
       <span class="meta"><span>第 1、2 輪定案</span><span>第 3 輪 <b>2 題待答</b></span></span></summary>
     <div class="body">
       <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">3.1</span><span class="ttl"><b>第 1 輪：範圍、連線、放哪、安全、DRY/WET</b><small>11/27</small></span></summary>
-        <div class="sb"><p>9 題照建議定案，見「決定」。<span class="t" title="卡片 PGD-0084，被 PGD-0085 取代">AGREED 11/27</span></p></div></details>
+        <div class="sb"><p>9 題照建議定案，見下方「定案總表」。<span class="t" title="卡片 PGD-0084，被 PGD-0085 取代">AGREED 11/27</span></p></div></details>
       <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">3.2</span><span class="ttl"><b>第 2 輪：美編、拔線規則、速度上限、常亮</b><small>11/27</small></span></summary>
         <div class="sb"><p>美編選 A 黑漆肋紋為底、介面全英文、上方紅漆狀態帶。「USB 拔掉就自動降落」做不到，改成警告加實機測試。<span class="t" title="卡片 PGD-0085">AGREED 11/27</span></p></div></details>
       <details class="step" id="s-q3" data-st="open" open><summary><span class="mark"></span><span class="n">3.3</span><span class="ttl"><b>第 3 輪：OTG 線、手機直拿</b><small>等你回答</small></span></summary>
         <div class="sb">
           <p><b>Q1</b> 買哪一種 OTG？光復店只有硬轉接頭 163524（NT$248，3 件）；NT$89 的 15 cm OTG 線 141740 光復店 0 件，只有龍山店有（3 件）。建議：能去龍山店就買 141740，短線不會把手機的 USB-C 孔撬鬆；只去光復店就買 163524。<span class="t">AI likely</span> 買之前請店員確認是 USB-A「母座」。</p>
           <p><b>Q2</b> 手機直拿時蓋「ROTATE TO LANDSCAPE」、停用搖桿；飛行中轉直就原地懸停？建議：要。轉向時畫面重排，搖桿會在手指下換位置，可能送出沒打算送的指令。<span class="t">AI likely</span> 已先照建議做進 FLY 分頁，你說不要就拿掉。</p>
+        </div></details>
+      <details class="step" id="decide" data-st="done"><summary><span class="mark"></span><span class="n">表</span><span class="ttl"><b>定案總表</b><small>定案 13 條、待答 3 題</small></span></summary>
+        <div class="sb">
+        <div class="tbl"><table>
+      <tr><th>決定</th><th>內容</th><th>狀態</th></tr>
+      <tr><td>連線</td><td>Android 手機 OTG 直接接遙控器；經電腦轉送以後再說</td><td><span class="chip" data-st="done">定案</span></td></tr>
+      <tr><td>放哪</td><td>lucassullivan0219.github.io/codrone/，公開不上鎖；不放腦波功能。2026-11-27 起 artifact 內容全部搬到這裡，用分頁管理專案和控制 CoDrone</td><td><span class="chip" data-st="done">定案</span></td></tr>
+      <tr><td>範圍</td><td>第一版只有手動飛行</td><td><span class="chip" data-st="done">定案</span></td></tr>
+      <tr><td>封包</td><td>自己寫，參考 MIT 套件格式，單元測試對位元組</td><td><span class="chip" data-st="done">定案</span></td></tr>
+      <tr><td>電腦版</td><td>Tello 連線不動</td><td><span class="chip" data-st="done">定案</span></td></tr>
+      <tr><td>OTG 線</td><td>龍山店買 141740（NT$89，15 cm 線）；只去光復店買 163524（NT$248）</td><td><span class="chip" data-st="open">待答</span></td></tr>
+      <tr><td>手機直拿</td><td>遮罩、停用搖桿、飛行中轉直就懸停（已先做進去）</td><td><span class="chip" data-st="open">待答</span></td></tr>
+      <tr><td>搖桿滿量</td><td>上限 × 100，不是 × 127</td><td><span class="chip" data-st="open">待答</span></td></tr>
+    </table></div>
+    <p class="small muted">完整原文在 pentadrone repo 的卡片 PGD-0085。</p>
         </div></details>
     </div>
   </details>
@@ -61,9 +75,23 @@
       <span class="meta"><span>github.io/codrone/#/fly</span><span>DRY 不送指令；<b>還沒接實機</b></span></summary>
     <div class="body">
       <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">5.1</span><span class="ttl"><b>兩支搖桿、狀態帶、HOLD TO STOP、速度上限、直拿遮罩、WET 確認</b><small>11/27</small></span></summary>
-        <div class="sb"><p>搖桿用手指拖；電腦上可用 W A S D（左搖桿）和方向鍵（右搖桿）測試。DRY 時只顯示「會送出的封包」。規格見下方「FLY 分頁規格」。</p></div></details>
+        <div class="sb"><p>搖桿用手指拖；電腦上可用 W A S D（左搖桿）和方向鍵（右搖桿）測試。DRY 時只顯示「會送出的封包」。規格見下方「FLY 分頁規格」表。</p></div></details>
       <details class="step" data-st="done"><summary><span class="mark"></span><span class="n">5.2</span><span class="ttl"><b>在電腦 Chrome 打開 FLY，DRY 下推搖桿看封包</b><small>11/30</small></span></summary>
         <div class="sb"><p>先確認方向：左搖桿往上＝throttle 正、右搖桿往上＝pitch 正（往前）、右搖桿往右＝roll 正（往右）、左搖桿往右＝yaw 負（向右轉）。方向依廠商文件，沒有實機驗證。<span class="t ref" title="Robolink Block Documentation">REF</span> 2026-11-30 在內建瀏覽器實測 8 個方向，封包數值全部符合上面的對應，速度上限 50% 時推到底是 ±50；HOLD TO STOP 要按滿 0.6 秒。<span class="t" title="Claude 2026-11-30 19:31，Claude 桌面版內建瀏覽器，公開站 FLY 分頁，鍵盤與指標事件">OBS</span> 真實飛行方向還要 WET 實測。</p></div></details>
+      <details class="step" id="ui" data-st="done"><summary><span class="mark"></span><span class="n">表</span><span class="ttl"><b>FLY 分頁規格</b><small>DRY 版已做，未實機</small></span></summary>
+        <div class="sb">
+        <div class="tbl"><table>
+      <tr><th>項目</th><th>規格</th></tr>
+      <tr><td>版面</td><td>橫放。左搖桿 THROTTLE · YAW，右搖桿 PITCH · ROLL（Mode 2）。上方紅漆狀態帶：DRY/WET、LINK、BAT、ALT、STATE、LIMIT。中間欄：HOLD TO STOP、TAKE OFF、LAND、封包顯示（和原規格「右上停止」不同，第一版先放中間，手指不會被搖桿擋到）。</td></tr>
+      <tr><td>美編</td><td>黑漆肋紋底、全英文、紅色只給停止、警告和狀態帶。</td></tr>
+      <tr><td>DRY / WET</td><td>每次打開是 DRY，只顯示要送的封包；切 WET 要連上遙控器，並按確認清單。飛行中不能切回 DRY，要先 LAND。</td></tr>
+      <tr><td>起飛前</td><td>沒按 TAKE OFF 之前，搖桿不送任何控制封包，避免在地上誤推油門。</td></tr>
+      <tr><td>安全</td><td>放開搖桿＝送中立值（原地懸停）；LAND 按一下；HOLD TO STOP 長按 0.6 秒，送「停止事件」加「停止指令」；網頁切到背景或離開 FLY 分頁＝送降落；USB 斷線＝全螢幕紅色警告。</td></tr>
+      <tr><td>速度上限</td><td>20%–100%，一格 10%，預設 50%；飛行中只能調低。搖桿推到底送「上限 × 100」，因為廠商 API 範圍是 −100 到 100。<span class="t ref" title="TI 的 CoDrone EDU 入門文件">REF</span> 原定案寫「上限 × 127」，我改成 100 以免超出廠商範圍，待你確認。<span class="t">OPEN</span></td></tr>
+      <tr><td>其他</td><td>連線期間螢幕常亮（Wake Lock）；每 0.7 秒唯讀詢問電量和高度。</td></tr>
+    </table></div>
+    <p class="small muted">其餘定案來自 2026-11-27 grill 第 1、2 輪。<span class="t" title="卡片 PGD-0085">AGREED 11/27</span></p>
+        </div></details>
     </div>
   </details>
   <details class="stage" data-st="now" open>
@@ -112,39 +140,6 @@
   </details>
   <div class="bh" id="work-todo">未開始</div>
   <p class="muted small">目前沒有未開始的階段。</p>
-  </div>
-</details>
-<details class="sec" id="decide">
-  <summary>決定<span class="hint">定案 13 條、待答 3 題</span></summary>
-  <div class="in"><div class="strip"></div>
-    <div class="tbl"><table>
-      <tr><th>決定</th><th>內容</th><th>狀態</th></tr>
-      <tr><td>連線</td><td>Android 手機 OTG 直接接遙控器；經電腦轉送以後再說</td><td><span class="chip" data-st="done">定案</span></td></tr>
-      <tr><td>放哪</td><td>lucassullivan0219.github.io/codrone/，公開不上鎖；不放腦波功能。2026-11-27 起 artifact 內容全部搬到這裡，用分頁管理專案和控制 CoDrone</td><td><span class="chip" data-st="done">定案</span></td></tr>
-      <tr><td>範圍</td><td>第一版只有手動飛行</td><td><span class="chip" data-st="done">定案</span></td></tr>
-      <tr><td>封包</td><td>自己寫，參考 MIT 套件格式，單元測試對位元組</td><td><span class="chip" data-st="done">定案</span></td></tr>
-      <tr><td>電腦版</td><td>Tello 連線不動</td><td><span class="chip" data-st="done">定案</span></td></tr>
-      <tr><td>OTG 線</td><td>龍山店買 141740（NT$89，15 cm 線）；只去光復店買 163524（NT$248）</td><td><span class="chip" data-st="open">待答</span></td></tr>
-      <tr><td>手機直拿</td><td>遮罩、停用搖桿、飛行中轉直就懸停（已先做進去）</td><td><span class="chip" data-st="open">待答</span></td></tr>
-      <tr><td>搖桿滿量</td><td>上限 × 100，不是 × 127</td><td><span class="chip" data-st="open">待答</span></td></tr>
-    </table></div>
-    <p class="small muted">完整原文在 pentadrone repo 的卡片 PGD-0085。</p>
-  </div>
-</details>
-<details class="sec" id="ui">
-  <summary>FLY 分頁規格<span class="hint">DRY 版已做，未實機</span></summary>
-  <div class="in"><div class="strip"></div>
-    <div class="tbl"><table>
-      <tr><th>項目</th><th>規格</th></tr>
-      <tr><td>版面</td><td>橫放。左搖桿 THROTTLE · YAW，右搖桿 PITCH · ROLL（Mode 2）。上方紅漆狀態帶：DRY/WET、LINK、BAT、ALT、STATE、LIMIT。中間欄：HOLD TO STOP、TAKE OFF、LAND、封包顯示（和原規格「右上停止」不同，第一版先放中間，手指不會被搖桿擋到）。</td></tr>
-      <tr><td>美編</td><td>黑漆肋紋底、全英文、紅色只給停止、警告和狀態帶。</td></tr>
-      <tr><td>DRY / WET</td><td>每次打開是 DRY，只顯示要送的封包；切 WET 要連上遙控器，並按確認清單。飛行中不能切回 DRY，要先 LAND。</td></tr>
-      <tr><td>起飛前</td><td>沒按 TAKE OFF 之前，搖桿不送任何控制封包，避免在地上誤推油門。</td></tr>
-      <tr><td>安全</td><td>放開搖桿＝送中立值（原地懸停）；LAND 按一下；HOLD TO STOP 長按 0.6 秒，送「停止事件」加「停止指令」；網頁切到背景或離開 FLY 分頁＝送降落；USB 斷線＝全螢幕紅色警告。</td></tr>
-      <tr><td>速度上限</td><td>20%–100%，一格 10%，預設 50%；飛行中只能調低。搖桿推到底送「上限 × 100」，因為廠商 API 範圍是 −100 到 100。<span class="t ref" title="TI 的 CoDrone EDU 入門文件">REF</span> 原定案寫「上限 × 127」，我改成 100 以免超出廠商範圍，待你確認。<span class="t">OPEN</span></td></tr>
-      <tr><td>其他</td><td>連線期間螢幕常亮（Wake Lock）；每 0.7 秒唯讀詢問電量和高度。</td></tr>
-    </table></div>
-    <p class="small muted">其餘定案來自 2026-11-27 grill 第 1、2 輪。<span class="t" title="卡片 PGD-0085">AGREED 11/27</span></p>
   </div>
 </details>
 <details class="sec" id="runlog"><summary>實驗記錄<span class="hint" id="log-hint"></span></summary><div class="in">
@@ -486,10 +481,10 @@ flowchart LR
 <div class="lb" id="lb" hidden><img id="lbimg" alt=""><button type="button" id="lbclose">關閉 Esc</button></div>
 <script src="js/packet.js?v=20261127c"></script>
 <script src="js/link.js?v=20261127c"></script>
-<script src="js/data.js?v=20261130a"></script>
-<script src="js/neon.js?v=20261127c"></script>
+<script src="js/data.js?v=20261130b"></script>
+<script src="js/neon.js?v=20261130b"></script>
 <script src="js/blackwall.js?v=20261127c"></script>
-<script src="js/site.js?v=20261130a"></script>
-<script src="js/app.js?v=20261127c"></script>
+<script src="js/site.js?v=20261130b"></script>
+<script src="js/app.js?v=20261130b"></script>
 </body>
 </html>
