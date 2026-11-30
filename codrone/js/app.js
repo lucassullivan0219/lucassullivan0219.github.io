@@ -5,12 +5,14 @@
   'use strict';
   var P = window.CDPacket, L = window.CDLink;
   var $ = function (id) { return document.getElementById(id); };
-  var TABS = ['project', 'hardware', 'flow', 'docs', 'probe', 'fly'];
+  var TABS = ['progress', 'kit', 'signal', 'probe', 'fly'];
+  var ALIAS = { project: 'progress', hardware: 'kit', flow: 'signal', docs: 'progress' };   // old links keep working
 
   /* ---------- tabs ---------- */
   var flowLoaded = false;
   function route() {
-    var m = /^#\/(\w+)(?:\/([\w-]+))?/.exec(location.hash), name = m && TABS.indexOf(m[1]) >= 0 ? m[1] : 'project', sec = m && m[2];
+    var m = /^#\/(\w+)(?:\/([\w-]+))?/.exec(location.hash), key = m && (ALIAS[m[1]] || m[1]), name = key && TABS.indexOf(key) >= 0 ? key : 'progress', sec = m && m[2];
+    if (m && m[1] === 'docs' && !sec) sec = 'docs-top';
     TABS.forEach(function (t) {
       $('p-' + t).hidden = t !== name;
       var a = document.querySelector('.tabs a[data-tab=' + t + ']');
@@ -18,7 +20,7 @@
     });
     document.body.classList.toggle('fly-on', name === 'fly');
     document.title = 'CoDrone · ' + name.toUpperCase();
-    if (name === 'flow' && !flowLoaded) loadFlow();
+    if (name === 'signal' && !flowLoaded) loadFlow();
     fly.onTab(name === 'fly');
     if (window.CDSite) window.CDSite.onRoute(name, sec);
     if (!sec) window.scrollTo(0, 0);

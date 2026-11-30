@@ -7,8 +7,8 @@
 <meta name="description" content="CoDrone EDU project hub and phone control page (Web Serial / WebUSB).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/codrone.css?v=20261130b">
-<link rel="stylesheet" href="css/pdk-sections.css?v=20261130b">
+<link rel="stylesheet" href="css/codrone.css?v=20261130c">
+<link rel="stylesheet" href="css/pdk-sections.css?v=20261130c">
 </head>
 <body data-bg="n">
 <canvas id="nb" class="nwall" aria-hidden="true"></canvas><canvas id="nl" class="nwall" aria-hidden="true"></canvas>
@@ -16,10 +16,9 @@
 <div class="bar">
   <span class="brand">CODRONE</span>
   <nav class="tabs" aria-label="CoDrone pages">
-    <a href="#/project" data-tab="project">PROJECT</a>
-    <a href="#/hardware" data-tab="hardware">HARDWARE</a>
-    <a href="#/flow" data-tab="flow">FLOW</a>
-    <a href="#/docs" data-tab="docs">DOCS</a>
+    <a href="#/progress" data-tab="progress">PROGRESS</a>
+    <a href="#/kit" data-tab="kit">KIT</a>
+    <a href="#/signal" data-tab="signal">SIGNAL</a>
     <a href="#/probe" data-tab="probe">PROBE</a>
     <a href="#/fly" data-tab="fly">FLY</a>
   </nav>
@@ -28,13 +27,13 @@
 <div class="layout">
 <nav class="rail" id="rail" aria-label="頁面標題"></nav>
 <main class="page">
-<section class="panel" id="p-project" hidden>
+<section class="panel" id="p-progress" hidden>
 <header class="hdr" id="top">
   <div class="hrow">
     <div class="hc"><h1>CoDrone 專案</h1><span class="lbl">pentadrone · Tello 的替代方案暫定 CoDrone EDU <span class="t" title="Lucas 2026-11-27">MINE</span></span></div>
     <div class="hc"><span class="lbl">目前</span><a class="chip" data-st="now" href="#/fly">05 FLY 分頁 DRY 版：已寫，等實機</a></div>
   </div>
-  <div class="hnote">Rev 0.4，2026-11-27。分頁就是專案管理（PROJECT、HARDWARE、FLOW、DOCS）加上控制（PROBE、FLY）。已在電腦上讀到真實無人機（見 HARDWARE 的「實機讀到的資料」）。下一步：手機接遙控器的 PROBE 測試；另外「手機跳過遙控器」的零件清單在 HARDWARE 的 B 區，那是研究路線，不保證成功。</div>
+  <div class="hnote">Rev 0.4，2026-11-27。分頁就是專案管理（PROGRESS、KIT、SIGNAL）加上控制（PROBE、FLY）。已在電腦上讀到真實無人機（見 KIT 的「實機讀到的資料」）。下一步：手機接遙控器的 PROBE 測試；另外「手機跳過遙控器」的零件清單在 KIT 的 B 區，那是研究路線，不保證成功。</div>
 </header>
 <details class="sec" id="work" open>
   <summary>工作階段<span class="hint">6 個階段，3 個完成</span></summary>
@@ -166,10 +165,61 @@
 <details class="sec" id="ref"><summary>參考資料<span class="hint">APA 第 7 版</span></summary><div class="in">
   <div class="filt"><input type="search" id="ref-q" placeholder="搜尋作者、標題、用途" aria-label="搜尋參考資料"><span class="cnt" id="ref-count"></span></div>
   <div class="reflist" id="ref-list"></div>
-  <p class="muted small">APA 目前最新是第 7 版（2019 年 10 月），沒有第 8 版。<span class="t ref" title="https://apastyle.apa.org/blog/new-edition-here">REF</span> 頁面上標 REF 的地方，點下去會跳到這裡對應的條目；標 OBS 且有卡片的地方，會跳到實驗記錄。官方 PDF 的完整頁碼索引在 DOCS 分頁。</p>
+  <p class="muted small">APA 目前最新是第 7 版（2019 年 10 月），沒有第 8 版。<span class="t ref" title="https://apastyle.apa.org/blog/new-edition-here">REF</span> 頁面上標 REF 的地方，點下去會跳到這裡對應的條目；標 OBS 且有卡片的地方，會跳到實驗記錄。官方 PDF 的完整頁碼索引在下面的「官方文件」與「事實出處索引」。</p>
+
+  <h3 class="bh" id="docs-top" style="margin-top:22px">文件與資料來源</h3>
+  <div class="bh" id="docs-official">官方文件</div>
+  <div class="docsub">
+      <p>每份文件都列出：官方連結、檔案大小、SHA-256（用來確認你下載的和我讀的是同一份）、這個專案用了它的哪些頁。完整 PDF 副本存在你的私人 repo（pentadrone，<code>zettelkasten/media/official-docs/</code>，附 MANIFEST.txt），電腦上是 <code>C:\Users\User\Desktop\dev\pentadrone\zettelkasten\media\official-docs\</code>。為什麼不直接放在這個公開網站，見下面「為什麼不轉載」。</p>
+      <div class="tbl"><table>
+        <tr><th>文件</th><th>出版者</th><th>官方連結</th><th>大小 · SHA-256（前 16 碼）</th><th>本專案用到的內容</th></tr>
+        <tr><td>CoDrone EDU User Manual v3.2</td><td>Robolink</td><td><a href="https://docs.robolink.com/files/co-drone-edu-manual-v-3-2.pdf" target="_blank" rel="noopener">PDF</a></td><td>3,714,911 B<br><code>971e61eef9fe1d21</code></td><td>遙控器按鍵與 LINK 切換、供電、配對、起飛降落、緊急停止、兩個 micro USB 孔的用途</td></tr>
+        <tr><td>CoDrone EDU Technical Specifications v1.1</td><td>Robolink</td><td><a href="https://docs.robolink.com/files/cde_technical_specifications_v_1_1.pdf" target="_blank" rel="noopener">PDF</a></td><td>2,006,634 B<br><code>431ea83b3a531f80</code></td><td>HW2000B 無線電、50 m 視距、micro USB 連接器、飛行時間、感測器</td></tr>
+        <tr><td>CoDrone EDU with TI-Nspire CX II: getting started</td><td>Texas Instruments</td><td><a href="https://education.ti.com/-/media/ti/education/files/product-resources/co-drone-edu/ti-nspire_codroneedu_gettingstarted_en.pdf" target="_blank" rel="noopener">PDF</a></td><td>5,930,477 B<br><code>ebea5f522c1d13317</code></td><td>搖桿值範圍 −100 到 100（頁碼沒核對）</td></tr>
+        <tr><td>CoDrone EDU 文件網站：Python 安裝、函式文件、Blockly 方塊文件</td><td>Robolink</td><td><a href="https://docs.robolink.com/docs/CoDroneEDU/" target="_blank" rel="noopener">docs.robolink.com</a></td><td>網頁，會變動，沒存副本</td><td>官方不支援手機；roll、pitch、throttle、yaw 的正負方向（Blockly 方塊文件）</td></tr>
+        <tr><td>RobotShop 商品頁</td><td>RobotShop</td><td><a href="https://eu.robotshop.com/products/codrone-edu" target="_blank" rel="noopener">eu.robotshop.com</a></td><td>網頁，沒存副本</td><td>盒內附一條 micro USB 線</td></tr>
+      </table></div>
+      <p class="small muted">SHA-256 完整值和頁碼對照在 MANIFEST.txt。手冊的「printed 頁碼」和 PDF 頁碼不同：兩個印刷頁共用一個 PDF 頁，例如印刷第 12 頁在 PDF 第 8 頁。<span class="t" title="Claude 2026-11-27 用 pdftotext 檢查手冊第 5 到 10 頁">OBS</span></p>
+  </div>
+  <div class="bh" id="docs-index">事實出處索引</div>
+  <div class="docsub">
+      <div class="tbl"><table>
+        <tr><th>事實</th><th>出處</th><th>位置</th></tr>
+        <tr><td>電腦接遙控器時，按鈕在「遙控狀態」和「LINK 狀態」間切換；要用搖桿飛就不能在 LINK</td><td>User Manual v3.2</td><td>印刷第 11、12 頁（PDF 第 7、8 頁）</td></tr>
+        <tr><td>遙控器可由 micro USB 供電，不一定要 AA 電池</td><td>User Manual v3.2</td><td>印刷第 12 頁（PDF 第 8 頁）</td></tr>
+        <tr><td>遙控器和無人機的 micro USB 孔用途（寫程式、韌體更新；無人機的孔不充電也不能寫程式）</td><td>User Manual v3.2</td><td>PDF 第 6、7 頁</td></tr>
+        <tr><td>配對方式、起飛降落（按住 L1 三秒）</td><td>User Manual v3.2</td><td>印刷第 14 頁（PDF 第 9 頁）</td></tr>
+        <tr><td>緊急停止：按住 L1 並把左搖桿往下拉</td><td>User Manual v3.2</td><td>印刷第 16 頁（PDF 第 10 頁）；PDF 第 5 頁也提到</td></tr>
+        <tr><td>無人機和遙控器用 HW2000B 2.4 GHz 無線電，視距 50 m；遙控器是 micro USB</td><td>Technical Specifications v1.1</td><td>PDF 第 1 到 3 頁</td></tr>
+        <tr><td>封包格式、裝置代碼、資料類型、Information、Pairing、Joystick、LostConnection 結構</td><td>e_drone（MIT，已放在下方）</td><td><code>protocol.py</code>、<code>system.py</code></td></tr>
+        <tr><td>型號代碼 0x00081003 = CoDrone EDU（IMU）</td><td>codrone_edu 2.11 的 system.py 第 81 行</td><td><a href="https://pypi.org/project/codrone-edu/" target="_blank" rel="noopener">PyPI</a>（沒有放副本：沒有找到授權聲明）</td></tr>
+        <tr><td>起飛、降落、停止的封包內容</td><td>codrone-edu-typescript 0.1.2（npm 標示 MIT）、e_drone <code>drone.py</code></td><td><a href="https://app.unpkg.com/codrone-edu-typescript@0.1.2/files/dist/index.js" target="_blank" rel="noopener">unpkg</a>；<code>drone.py</code> 沒放副本</td></tr>
+        <tr><td>手機用 WebUSB 模擬序列埠</td><td>web-serial-polyfill 1.0.15（Apache-2.0）</td><td><a href="js/vendor/serial.js">js/vendor/serial.js</a>、<a href="js/vendor/LICENSE-web-serial-polyfill.txt">授權</a>（已放在本站）</td></tr>
+      </table></div>
+      <p class="small muted">頁碼是我用 pdftotext 在 PDF 裡找關鍵句得到的，只核對到手冊第 5 到 10 頁和規格表第 1 到 3 頁；TI 文件沒核對頁碼。<span class="t" title="Claude 2026-11-27">OBS</span></p>
+  </div>
+  <div class="bh" id="docs-src">完整原始碼（授權允許，放在本站）</div>
+  <div class="docsub">
+      <p>BYROBOT 的 e_drone 函式庫的兩個檔案，原樣複製，連同 MIT 授權全文。封包結構都在裡面（註解是韓文）。</p>
+      <ul>
+        <li><a href="docs/e_drone/protocol.py">protocol.py</a>（85 KB）：資料類型、指令類型、封包結構</li>
+        <li><a href="docs/e_drone/system.py">system.py</a>（14 KB）：裝置類型、模式、錯誤旗標、型號代碼</li>
+        <li><a href="docs/e_drone/LICENSE">LICENSE</a>、<a href="docs/e_drone/README.txt">README.txt</a>（來源 commit、複製日期）</li>
+        <li>來源：<a href="https://github.com/byrobot-python/e_drone" target="_blank" rel="noopener">github.com/byrobot-python/e_drone</a>，commit 8a4eef6，2026-11-27 複製。<span class="t ref" title="gh api，Claude 2026-11-27">REF</span></li>
+      </ul>
+  </div>
+  <div class="bh" id="docs-why">為什麼不把官方 PDF 直接轉載在這個網站</div>
+  <div class="docsub">
+      <ul>
+        <li>這個網站是公開的，任何人都能下載。Robolink 和 TI 的 PDF 是他們的著作，文件上沒有看到允許轉載的授權聲明，我沒有權利替他們公開轉載。<span class="t" title="Claude 2026-11-27 讀了三份 PDF 和 docs.robolink.com，沒找到轉載授權">OBS</span></li>
+        <li>所以公開網站放的是：官方連結、檔案指紋（SHA-256）、本專案用到哪一頁的索引，以及授權允許的原始碼全文。完整 PDF 副本在你的私人 repo 和這台電腦上，自己查資料不受影響。</li>
+        <li>codrone_edu（Robolink 的 Python 函式庫）的套件資料沒有寫授權，同樣沒有放副本。codrone-edu-typescript 在 npm 標示 MIT，但套件裡沒有授權檔、也沒有作者，我也沒有放副本。<span class="t" title="Claude 2026-11-27 檢查兩個套件的 metadata 和檔案">OBS</span></li>
+        <li>如果你還是想公開轉載：可以寫信問 Robolink（官網列的 info@robolink.com）要書面許可，有了再放。我不會替你寄信。</li>
+      </ul>
+  </div>
 </div></details>
 </section>
-<section class="panel" id="p-hardware" hidden>
+<section class="panel" id="p-kit" hidden>
 <details class="sec" id="hw" open>
   <summary>硬體<span class="hint">CoDrone EDU 標準盒裝與手機配套</span></summary>
   <div class="in"><div class="strip"></div>
@@ -274,7 +324,7 @@
     <p class="small muted">全部 2026-11-27 查自商品頁。<span class="t" title="Claude 2026-11-27 用內建瀏覽器看 100y.com.tw">OBS</span> 95255 的商品說明寫它用 SI24R1 晶片，和 nRF24L01+ 相容，所以模組上不一定是 Nordic 原廠晶片。<span class="t ref" title="100y.com.tw/product/95255 商品敘述">REF</span> ESP32-C3 有 Bluetooth 5 (LE)。<span class="t ref" title="100y.com.tw/product/166558">REF</span> 還要一條 USB-C 資料線給開發板，用手機那條即可。</p>
     <details class="why" open><summary>還不知道的事（為什麼不保證）</summary><div class="wi"><ul>
       <li>nRF24L01+ 能不能收發 HW2000B 的封包：東軟說 HW2000 系列和 nRF24L01、BK2423 硬體相容，換晶片不用改板；這是 HW2000 系列的說法，HW2000B 本身沒有證實。<span class="t ref" title="Eastsoft HW2000 產品介紹 2015；卡片 PGD-0089">REF</span> <span class="t">AI possible</span></li>
-      <li>空中封包格式：協定裡的 Pairing 結構有 3 個位址、1 個 scramble、4 個頻道（跳頻）。<span class="t ref" title="e_drone protocol.py class Pairing，已放在 DOCS 分頁">REF</span> 但封包框架、CRC、跳頻順序、配對握手都沒有公開資料，也沒找到任何人做過。<span class="t" title="卡片 PGD-0088、PGD-0089">OBS</span></li>
+      <li>空中封包格式：協定裡的 Pairing 結構有 3 個位址、1 個 scramble、4 個頻道（跳頻）。<span class="t ref" title="e_drone protocol.py class Pairing，已放在 PROGRESS 的參考資料">REF</span> 但封包框架、CRC、跳頻順序、配對握手都沒有公開資料，也沒找到任何人做過。<span class="t" title="卡片 PGD-0088、PGD-0089">OBS</span></li>
       <li>所以第一步不是做控制，是先「聽」：用 ESP32 加 nRF24 當接收器，聽遙控器和無人機之間的封包，對照 PROBE 已經解出來的封包內容，看能不能認出格式。</li>
       <li>手機斷線的安全規則也要重想：跳過遙控器就沒有遙控器上的緊急停止（按住 L1 並把左搖桿往下拉）可用。<span class="t ref" title="User Manual v3.2 PDF 第 10 頁">REF</span></li>
     </ul></div></details>
@@ -306,7 +356,7 @@
   </div>
 </details>
 </section>
-<section class="panel" id="p-flow" hidden>
+<section class="panel" id="p-signal" hidden>
 <details class="sec" id="flow" open>
   <summary>資訊流<span class="hint">所有官方做法都經過遙控器</span></summary>
   <div class="in"><div class="strip"></div>
@@ -370,69 +420,6 @@ flowchart LR
   </div>
 </details>
 </section>
-<section class="panel" id="p-docs" hidden>
-  <h2 class="pt">DOCS <span class="muted" style="font-size:14px;font-weight:400">文件與資料來源</span></h2>
-  <details class="sec" id="docs-official" open>
-    <summary>官方文件<span class="hint">3 份 PDF、4 組網頁</span></summary>
-    <div class="in"><div class="strip"></div>
-      <p>每份文件都列出：官方連結、檔案大小、SHA-256（用來確認你下載的和我讀的是同一份）、這個專案用了它的哪些頁。完整 PDF 副本存在你的私人 repo（pentadrone，<code>zettelkasten/media/official-docs/</code>，附 MANIFEST.txt），電腦上是 <code>C:\Users\User\Desktop\dev\pentadrone\zettelkasten\media\official-docs\</code>。為什麼不直接放在這個公開網站，見下面「為什麼不轉載」。</p>
-      <div class="tbl"><table>
-        <tr><th>文件</th><th>出版者</th><th>官方連結</th><th>大小 · SHA-256（前 16 碼）</th><th>本專案用到的內容</th></tr>
-        <tr><td>CoDrone EDU User Manual v3.2</td><td>Robolink</td><td><a href="https://docs.robolink.com/files/co-drone-edu-manual-v-3-2.pdf" target="_blank" rel="noopener">PDF</a></td><td>3,714,911 B<br><code>971e61eef9fe1d21</code></td><td>遙控器按鍵與 LINK 切換、供電、配對、起飛降落、緊急停止、兩個 micro USB 孔的用途</td></tr>
-        <tr><td>CoDrone EDU Technical Specifications v1.1</td><td>Robolink</td><td><a href="https://docs.robolink.com/files/cde_technical_specifications_v_1_1.pdf" target="_blank" rel="noopener">PDF</a></td><td>2,006,634 B<br><code>431ea83b3a531f80</code></td><td>HW2000B 無線電、50 m 視距、micro USB 連接器、飛行時間、感測器</td></tr>
-        <tr><td>CoDrone EDU with TI-Nspire CX II: getting started</td><td>Texas Instruments</td><td><a href="https://education.ti.com/-/media/ti/education/files/product-resources/co-drone-edu/ti-nspire_codroneedu_gettingstarted_en.pdf" target="_blank" rel="noopener">PDF</a></td><td>5,930,477 B<br><code>ebea5f522c1d13317</code></td><td>搖桿值範圍 −100 到 100（頁碼沒核對）</td></tr>
-        <tr><td>CoDrone EDU 文件網站：Python 安裝、函式文件、Blockly 方塊文件</td><td>Robolink</td><td><a href="https://docs.robolink.com/docs/CoDroneEDU/" target="_blank" rel="noopener">docs.robolink.com</a></td><td>網頁，會變動，沒存副本</td><td>官方不支援手機；roll、pitch、throttle、yaw 的正負方向（Blockly 方塊文件）</td></tr>
-        <tr><td>RobotShop 商品頁</td><td>RobotShop</td><td><a href="https://eu.robotshop.com/products/codrone-edu" target="_blank" rel="noopener">eu.robotshop.com</a></td><td>網頁，沒存副本</td><td>盒內附一條 micro USB 線</td></tr>
-      </table></div>
-      <p class="small muted">SHA-256 完整值和頁碼對照在 MANIFEST.txt。手冊的「printed 頁碼」和 PDF 頁碼不同：兩個印刷頁共用一個 PDF 頁，例如印刷第 12 頁在 PDF 第 8 頁。<span class="t" title="Claude 2026-11-27 用 pdftotext 檢查手冊第 5 到 10 頁">OBS</span></p>
-    </div>
-  </details>
-
-  <details class="sec" id="docs-index" open>
-    <summary>事實出處索引<span class="hint">這個站上的哪句話來自哪份文件的哪一頁</span></summary>
-    <div class="in"><div class="strip"></div>
-      <div class="tbl"><table>
-        <tr><th>事實</th><th>出處</th><th>位置</th></tr>
-        <tr><td>電腦接遙控器時，按鈕在「遙控狀態」和「LINK 狀態」間切換；要用搖桿飛就不能在 LINK</td><td>User Manual v3.2</td><td>印刷第 11、12 頁（PDF 第 7、8 頁）</td></tr>
-        <tr><td>遙控器可由 micro USB 供電，不一定要 AA 電池</td><td>User Manual v3.2</td><td>印刷第 12 頁（PDF 第 8 頁）</td></tr>
-        <tr><td>遙控器和無人機的 micro USB 孔用途（寫程式、韌體更新；無人機的孔不充電也不能寫程式）</td><td>User Manual v3.2</td><td>PDF 第 6、7 頁</td></tr>
-        <tr><td>配對方式、起飛降落（按住 L1 三秒）</td><td>User Manual v3.2</td><td>印刷第 14 頁（PDF 第 9 頁）</td></tr>
-        <tr><td>緊急停止：按住 L1 並把左搖桿往下拉</td><td>User Manual v3.2</td><td>印刷第 16 頁（PDF 第 10 頁）；PDF 第 5 頁也提到</td></tr>
-        <tr><td>無人機和遙控器用 HW2000B 2.4 GHz 無線電，視距 50 m；遙控器是 micro USB</td><td>Technical Specifications v1.1</td><td>PDF 第 1 到 3 頁</td></tr>
-        <tr><td>封包格式、裝置代碼、資料類型、Information、Pairing、Joystick、LostConnection 結構</td><td>e_drone（MIT，已放在下方）</td><td><code>protocol.py</code>、<code>system.py</code></td></tr>
-        <tr><td>型號代碼 0x00081003 = CoDrone EDU（IMU）</td><td>codrone_edu 2.11 的 system.py 第 81 行</td><td><a href="https://pypi.org/project/codrone-edu/" target="_blank" rel="noopener">PyPI</a>（沒有放副本：沒有找到授權聲明）</td></tr>
-        <tr><td>起飛、降落、停止的封包內容</td><td>codrone-edu-typescript 0.1.2（npm 標示 MIT）、e_drone <code>drone.py</code></td><td><a href="https://app.unpkg.com/codrone-edu-typescript@0.1.2/files/dist/index.js" target="_blank" rel="noopener">unpkg</a>；<code>drone.py</code> 沒放副本</td></tr>
-        <tr><td>手機用 WebUSB 模擬序列埠</td><td>web-serial-polyfill 1.0.15（Apache-2.0）</td><td><a href="js/vendor/serial.js">js/vendor/serial.js</a>、<a href="js/vendor/LICENSE-web-serial-polyfill.txt">授權</a>（已放在本站）</td></tr>
-      </table></div>
-      <p class="small muted">頁碼是我用 pdftotext 在 PDF 裡找關鍵句得到的，只核對到手冊第 5 到 10 頁和規格表第 1 到 3 頁；TI 文件沒核對頁碼。<span class="t" title="Claude 2026-11-27">OBS</span></p>
-    </div>
-  </details>
-
-  <details class="sec" id="docs-src" open>
-    <summary>完整原始碼（授權允許，放在本站）<span class="hint">e_drone：MIT</span></summary>
-    <div class="in"><div class="strip"></div>
-      <p>BYROBOT 的 e_drone 函式庫的兩個檔案，原樣複製，連同 MIT 授權全文。封包結構都在裡面（註解是韓文）。</p>
-      <ul>
-        <li><a href="docs/e_drone/protocol.py">protocol.py</a>（85 KB）：資料類型、指令類型、封包結構</li>
-        <li><a href="docs/e_drone/system.py">system.py</a>（14 KB）：裝置類型、模式、錯誤旗標、型號代碼</li>
-        <li><a href="docs/e_drone/LICENSE">LICENSE</a>、<a href="docs/e_drone/README.txt">README.txt</a>（來源 commit、複製日期）</li>
-        <li>來源：<a href="https://github.com/byrobot-python/e_drone" target="_blank" rel="noopener">github.com/byrobot-python/e_drone</a>，commit 8a4eef6，2026-11-27 複製。<span class="t ref" title="gh api，Claude 2026-11-27">REF</span></li>
-      </ul>
-    </div>
-  </details>
-
-  <details class="sec" id="docs-why">
-    <summary>為什麼不把官方 PDF 直接轉載在這個網站<span class="hint">版權</span></summary>
-    <div class="in"><div class="strip"></div>
-      <ul>
-        <li>這個網站是公開的，任何人都能下載。Robolink 和 TI 的 PDF 是他們的著作，文件上沒有看到允許轉載的授權聲明，我沒有權利替他們公開轉載。<span class="t" title="Claude 2026-11-27 讀了三份 PDF 和 docs.robolink.com，沒找到轉載授權">OBS</span></li>
-        <li>所以公開網站放的是：官方連結、檔案指紋（SHA-256）、本專案用到哪一頁的索引，以及授權允許的原始碼全文。完整 PDF 副本在你的私人 repo 和這台電腦上，自己查資料不受影響。</li>
-        <li>codrone_edu（Robolink 的 Python 函式庫）的套件資料沒有寫授權，同樣沒有放副本。codrone-edu-typescript 在 npm 標示 MIT，但套件裡沒有授權檔、也沒有作者，我也沒有放副本。<span class="t" title="Claude 2026-11-27 檢查兩個套件的 metadata 和檔案">OBS</span></li>
-        <li>如果你還是想公開轉載：可以寫信問 Robolink（官網列的 info@robolink.com）要書面許可，有了再放。我不會替你寄信。</li>
-      </ul>
-    </div>
-  </details>
-</section>
 <section class="panel" id="p-probe" hidden>
   <h2 class="pt">PROBE <span class="muted" style="font-size:14px;font-weight:400">唯讀探測</span></h2>
   <div class="card">
@@ -481,10 +468,10 @@ flowchart LR
 <div class="lb" id="lb" hidden><img id="lbimg" alt=""><button type="button" id="lbclose">關閉 Esc</button></div>
 <script src="js/packet.js?v=20261127c"></script>
 <script src="js/link.js?v=20261127c"></script>
-<script src="js/data.js?v=20261130b"></script>
-<script src="js/neon.js?v=20261130b"></script>
+<script src="js/data.js?v=20261130c"></script>
+<script src="js/neon.js?v=20261130c"></script>
 <script src="js/blackwall.js?v=20261127c"></script>
-<script src="js/site.js?v=20261130b"></script>
-<script src="js/app.js?v=20261130b"></script>
+<script src="js/site.js?v=20261130c"></script>
+<script src="js/app.js?v=20261130c"></script>
 </body>
 </html>

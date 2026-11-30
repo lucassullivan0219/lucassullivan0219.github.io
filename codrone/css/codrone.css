@@ -259,7 +259,7 @@ body.fly-on .wall{display:block}
 
 /* ===== 2026-11-30 (user request): bar flush to the top at twice its height (50 -> 100 px);
    the top neon channel sits under the bar, as far from it as the bottom channel is from the screen bottom ===== */
-:root{--under-light:0px;--bar-h:100px}
+:root{--under-light:0px;--bar-h:75px}
 body{padding-top:0}
 .bar{top:0;min-height:var(--bar-h);align-items:center}
 .bar .tabs{align-self:stretch;align-items:stretch}
@@ -288,3 +288,16 @@ body{padding-top:0}
 body.fly-on{--bar-h:50px}
 body.fly-on .layout{padding-top:0}
 #p-fly{height:calc(100dvh - var(--bar-h))}
+
+/* ===== 2026-11-30 (user request): bar 75 px (FLY stays 50 px), bar text larger; phone layout unchanged ===== */
+@media (min-width:701px){
+  .bar .brand{font-size:24px}
+  .bar .tabs a{font-size:20px;padding:0 18px}
+  .linkbox .st{font-size:18px}
+  .linkbox button{font-size:18px;min-height:46px;padding:7px 18px}
+  body.fly-on .bar .brand{font-size:15px}
+  body.fly-on .bar .tabs a{font-size:13px;padding:0 12px}
+  body.fly-on .linkbox .st{font-size:12px}
+  body.fly-on .linkbox button{font-size:12px;min-height:34px;padding:7px 11px}
+}
+.docsub{display:block}
