@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eulerian Video Magnification · 歐拉影像放大</title>
+<meta name="description" content="MIT CSAIL Eulerian Video Magnification (Wu et al., SIGGRAPH 2012) 純瀏覽器即時實作：Color (Gaussian) 與 Motion (Laplacian) 放大、內建合成範例、本機影片上傳、即時攝影機、ROI 示波器與 FFT 頻譜。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="導覽">
+    <a href="../">← All projects</a>
+    <a href="test.html">引擎測試（8 項）</a>
+    <a href="#how">演算法與論文對照</a>
+    <a href="https://people.csail.mit.edu/mrub/evm/" target="_blank" rel="noopener">MIT 專案主頁 ↗</a>
+  </nav>
+
+  <h1>Eulerian Video Magnification</h1>
+  <p class="lede">
+    將 MIT CSAIL 論文（Wu et al., SIGGRAPH 2012）做成完全在瀏覽器端即時執行的純 JS 引擎：不追蹤物件軌跡（Lagrangian），而是將每個空間位置的像素視為時間序列（Eulerian），經空間多尺度金字塔與時間帶通濾波後放大，讓肉眼不可見的脈搏膚色變化與亞像素微振動清晰浮現。
+  </p>
+
+  <!-- Source & Presets -->
+  <section class="card source-card" id="sourceCard" aria-label="影像來源與範例">
+    <h2>影像來源（支援拖放本機影片，完全離線在瀏覽器內運算）</h2>
+    <div class="row">
+      <button type="button" class="btn" data-scene="pulse" aria-pressed="true">脈搏膚色 (Color)</button>
+      <button type="button" class="btn" data-scene="vibration" aria-pressed="false">亞像素微振動 (Motion)</button>
+      <button type="button" class="btn" data-scene="dual-freq" aria-pressed="false">雙頻選擇性 (Bandpass)</button>
+      <span class="sep" aria-hidden="true"></span>
+      <label class="btn file-label">
+        上傳本機影片
+        <input type="file" id="videoFile" accept="video/*">
+      </label>
+      <button type="button" class="btn" id="btnWebcam" aria-pressed="false">開啟攝影機</button>
+    </div>
+    <p class="hint" id="sourceHint"></p>
+    <p class="warn-msg" id="sourceErr" hidden></p>
+  </section>
+
+  <!-- Main Workspace -->
+  <div class="main-grid">
+    <!-- Left: Visual Comparison -->
+    <section class="card" aria-label="即時對比畫面">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <div class="row">
+          <button type="button" class="btn sm" id="btnPause" aria-pressed="false">暫停</button>
+          <button type="button" class="btn sm" id="btnReset" title="清除時間濾波器暫態狀態">重置暫態</button>
+          <span class="sep" aria-hidden="true"></span>
+          <button type="button" class="btn sm" data-view="sbs" aria-pressed="true">並排對比</button>
+          <button type="button" class="btn sm" data-view="split" aria-pressed="false">分割滑桿</button>
+          <label class="hint" id="mirrorWrap" hidden style="margin:0;align-items:center;gap:4px">
+            <input type="checkbox" id="chkMirror" checked> 鏡像
+          </label>
+        </div>
+        <span class="hint" style="margin:0">點擊畫面移動 ROI 探針</span>
+      </div>
+
+      <!-- Side-by-Side View -->
+      <div class="sbs-grid" id="sbsView">
+        <div class="view-box">
+          <canvas id="origCanvas" aria-label="原始輸入畫面"></canvas>
+          <span class="view-tag">Original 原始</span>
+        </div>
+        <div class="view-box">
+          <canvas id="outCanvas" aria-label="EVM 放大後畫面"></canvas>
+          <span class="view-tag accent" id="outBadge">EVM 放大 (α=55)</span>
+        </div>
+      </div>
+
+      <!-- Split Wipe View -->
+      <div class="split-wrap" id="splitView" hidden>
+        <canvas id="splitCanvas" aria-label="分割線對比畫面"></canvas>
+        <span class="view-tag">Original</span>
+        <span class="view-tag right accent" id="splitBadge">EVM</span>
+      </div>
+
+      <!-- Telemetry -->
+      <div class="reads" aria-live="polite">
+        <div class="read"><span class="k">ROI 偵測主頻</span><span class="v" id="rdFreq">-- Hz</span></div>
+        <div class="read"><span class="k">等效心率</span><span class="v" id="rdBpm">-- BPM</span></div>
+        <div class="read"><span class="k">單幀運算耗時</span><span class="v" id="rdMs">-- ms</span></div>
+        <div class="read"><span class="k">幀率 / 解析度</span><span class="v" id="rdFps">30 fps</span></div>
+      </div>
+    </section>
+
+    <!-- Right: EVM Parameters -->
+    <section class="card" aria-label="EVM 參數控制">
+      <h2>演算法參數</h2>
+
+      <div class="ctrl-group">
+        <div class="seg" role="group" aria-label="EVM 模式">
+          <button type="button" class="btn sm" data-mode="color" aria-pressed="true">Color · Gaussian</button>
+          <button type="button" class="btn sm" data-mode="motion" aria-pressed="false">Motion · Laplacian</button>
+        </div>
+        <div class="row" style="justify-content:space-between;font-size:13px">
+          <label>濾波器
+            <select id="selFilter">
+              <option value="butter">Butterworth 2nd IIR</option>
+              <option value="iir1">1st-order IIR 差值</option>
+            </select>
+          </label>
+          <label>解析度
+            <select id="selRes">
+              <option value="160x120">160×120</option>
+              <option value="240x180" selected>240×180</option>
+              <option value="320x240">320×240</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-row">
+          <label class="lbl" for="slAlpha">放大倍率 α</label>
+          <input type="range" id="slAlpha" min="0" max="100" step="1" value="55">
+          <span class="val" id="valAlpha">55</span>
+        </div>
+        <div class="ctrl-row">
+          <label class="lbl" for="slFLow">低截止 f_low</label>
+          <input type="range" id="slFLow" min="0.1" max="4.5" step="0.05" value="0.8">
+          <span class="val" id="valFLow">0.80 Hz</span>
+        </div>
+        <div class="ctrl-row">
+          <label class="lbl" for="slFHigh">高截止 f_high</label>
+          <input type="range" id="slFHigh" min="0.3" max="6.0" step="0.05" value="2.0">
+          <span class="val" id="valFHigh">2.00 Hz</span>
+        </div>
+        <div class="band-chips" aria-label="常用頻帶捷徑">
+          <button type="button" class="chip-btn" data-band="0.2,0.6">呼吸 0.2–0.6 Hz</button>
+          <button type="button" class="chip-btn" data-band="0.5,1.3">低頻 0.5–1.3 Hz</button>
+          <button type="button" class="chip-btn" data-band="0.8,2.0">心率 0.8–2.0 Hz</button>
+          <button type="button" class="chip-btn" data-band="2.2,3.5">高頻 2.2–3.5 Hz</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-row">
+          <label class="lbl" for="slLevels">金字塔層數 L</label>
+          <input type="range" id="slLevels" min="2" max="6" step="1" value="4">
+          <span class="val" id="valLevels">4</span>
+        </div>
+        <div class="ctrl-row" id="rowLambda">
+          <label class="lbl" for="slLambda">空間波長 λc</label>
+          <input type="range" id="slLambda" min="4" max="120" step="2" value="16">
+          <span class="val" id="valLambda">16 px</span>
+        </div>
+        <div class="ctrl-row">
+          <label class="lbl" for="slChrom">色度衰減 I/Q</label>
+          <input type="range" id="slChrom" min="0" max="1" step="0.05" value="1.0">
+          <span class="val" id="valChrom">1.00</span>
+        </div>
+        <div class="alpha-pills" id="alphaPills" aria-label="各金字塔層有效放大倍率"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Real-time ROI Scope & FFT Spectrum -->
+  <div class="plot-grid">
+    <section class="card" aria-label="ROI 時間波形示波器">
+      <h2>ROI 區域時間波形（原始 vs. 放大後）</h2>
+      <canvas class="plot" id="scopeCanvas"></canvas>
+    </section>
+    <section class="card" aria-label="ROI 即時頻譜">
+      <h2>ROI 即時 FFT 頻譜（自動估測通帶主頻）</h2>
+      <canvas class="plot" id="specCanvas"></canvas>
+    </section>
+  </div>
+
+  <!-- Algorithm & Paper Notes -->
+  <section class="card notes" id="how" style="margin-top:14px">
+    <h2>演算法與 MIT 論文（Wu et al., SIGGRAPH 2012）對照</h2>
+    <div class="scroll-x">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>步驟</th>
+            <th>Color Magnification（顏色放大）</th>
+            <th>Motion Magnification（微動作放大）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>色彩空間</strong></td>
+            <td colspan="2">RGB → NTSC <code>YIQ</code>（亮度 Y 與色度 I, Q 分離，匹配 MATLAB <code>rgb2ntsc</code>）。</td>
+          </tr>
+          <tr>
+            <td><strong>空間分解</strong></td>
+            <td>5-tap Burt-Adelson <strong>Gaussian 降採樣</strong>至第 <code>L</code> 層，以空間池化平均抑制感測雜訊與 8-bit 量化誤差。</td>
+            <td>建構 <code>L</code> 層 <strong>Laplacian 金字塔</strong>，將影像分離為不同空間波長 <code>λ</code> 的頻帶。</td>
+          </tr>
+          <tr>
+            <td><strong>時間濾波</strong></td>
+            <td colspan="2">逐像素執行 O(1) 記憶體 Streaming <strong>2 階 Butterworth 帶通</strong>（雙線性轉換，對應 <code>butter(1, [fl, fh]/(fs/2), 'bandpass')</code>）或 <strong>1 階 IIR 差值</strong>，首幀以零直流暫態初始化。</td>
+          </tr>
+          <tr>
+            <td><strong>放大與衰減</strong></td>
+            <td>直接乘上 <code>α</code> 後上採樣疊加回原圖（預設 <code>chromAttenuation = 1.0</code> 保留血色變化）。</td>
+            <td>依一階泰勒線性近似條件 <code>(1+α)δ &lt; λ/8</code>，由 <code>δ = λc / (8(1+α))</code> 計算各層 <code>currAlpha</code>，歸零最細與最粗層，並以 <code>chromAttenuation ≈ 0.1</code> 抑制彩邊偽影。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>實測技巧與演算法極限</h3>
+    <ul>
+      <li><strong>用官方影片測試</strong>：可從 <a href="https://people.csail.mit.edu/mrub/evm/" target="_blank" rel="noopener">MIT EVM 官網</a> 下載 <code>face.mp4</code>（Color 模式，<code>0.8–1.2 Hz</code>）或 <code>baby.mp4</code>／<code>wrist.mp4</code>（Motion 模式，<code>0.4–1.0 Hz</code>），直接拖曳進本頁即可離線運算。</li>
+      <li><strong>攝影機自測脈搏</strong>：切換至 <code>Color · Gaussian</code>、頻帶 <code>0.8–2.0 Hz</code>、保持頭部靜止與光線穩定，把 ROI 移到額頭或臉頰等待 3–5 秒，即可在頻譜圖看到心率峰值。</li>
+      <li><strong>線性近似極限</strong>：EVM 仰賴微小位移的一階泰勒展開 <code>I(x+δ) ≈ I(x) + δ·∂I/∂x</code>；若畫面出現大動作、鏡頭晃動或 <code>α</code> 過高，會在高對比邊緣產生光暈偽影（可在「亞像素微振動」場景刻意將 <code>α</code> 拉到 80+ 親自觀察）。</li>
+    </ul>
+  </section>
+
+  <footer>
+    純瀏覽器實作 · 參考 H.-Y. Wu, M. Rubinstein, E. Shih, J. Guttag, F. Durand, W. T. Freeman, <em>Eulerian Video Magnification for Revealing Subtle Changes in the World</em>, ACM TOG (SIGGRAPH 2012).
+  </footer>
+</div>
+
+<!-- Hidden media elements for offscreen capture -->
+<video id="hiddenVideo" playsinline muted loop hidden></video>
+
+<script src="engine.js"></script>
+<script src="scenes.js"></script>
+<script src="plots.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

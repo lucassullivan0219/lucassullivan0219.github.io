@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVM 引擎測試</title>
+<style>
+:root { --bg:#fafaf7; --fg:#1c1c1a; --muted:#6b6b66; --ok:#2e7d4f; --bad:#c0392b; --link:#1f5fa8; }
+@media (prefers-color-scheme:dark) {
+  :root { --bg:#161614; --fg:#ecece6; --muted:#9a9a92; --ok:#6fcf97; --bad:#ff7b6b; --link:#7db3f0; }
+}
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.65 ui-monospace,Consolas,monospace; padding:24px 18px; max-width:920px; }
+a { color:var(--link); }
+li { margin:4px 0; }
+li.ok { color:var(--ok); }
+li.fail { color:var(--bad); font-weight:700; }
+#sum { font-size:16px; font-weight:700; }
+p.desc { color:var(--muted); }
+</style>
+</head>
+<body>
+<p><a href="./">← Eulerian Video Magnification Demo</a> · <a href="../">All projects</a></p>
+<h1>EVM 引擎測試</h1>
+<p class="desc">驗證 NTSC YIQ 轉換、5-tap Burt-Adelson 金字塔（含奇數尺寸無失真重建）、零暫態 Butterworth / 1st-order IIR 帶通、空間波長 λc 衰減，以及端到端 Color / Motion EVM 合成訊號檢出。</p>
+<p id="sum">執行中…</p>
+<ul id="out"></ul>
+<script src="engine.js"></script>
+<script src="tests.js"></script>
+<script>
+var r = runEvmTests(document.getElementById('out'));
+document.getElementById('sum').textContent = r.pass + ' / ' + r.total + ' 通過';
+document.getElementById('sum').style.color = r.pass === r.total ? 'var(--ok)' : 'var(--bad)';
+</script>
+</body>
+</html>
