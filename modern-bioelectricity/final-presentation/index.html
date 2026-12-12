@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ventricular Fibrillation · 期末報告內容稿 · Modern Bioelectricity</title>
+<meta name="description" content="Modern Bioelectricity 期末報告（Arrhythmia）主題 9：Ventricular Fibrillation。七段內容稿、時間分配、示意 ECG 與參考文獻。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<style>
+  main{padding:20px 16px 40px}
+  @media(min-width:700px){main{padding:40px 20px}}
+  h1{font-size:1.55rem;line-height:1.3;margin:.4em 0 .2em}
+  h2.sec{font-size:1.15rem;text-transform:none;letter-spacing:0;color:var(--fg);margin:0 0 .3em;display:flex;align-items:baseline;gap:.5em;flex-wrap:wrap}
+  h2.sec .num{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);color:#fff;font-size:.85rem}
+  h2.sec .time{margin-left:auto;font-size:.8rem;color:var(--muted);font-weight:400}
+  h3{font-size:1rem;margin:1.1em 0 .3em}
+  section.part{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:18px 0;scroll-margin-top:64px}
+  ul{padding-left:1.2em;margin:.4em 0}
+  li{margin:.35em 0}
+  .tag{font-size:.75em;color:var(--muted);white-space:nowrap}
+  .tag a{color:var(--muted)}
+  .note{font-size:.85rem;color:var(--muted)}
+  .chips{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a{flex:none;font-size:.82rem;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);text-decoration:none}
+  .chips a:active{border-color:var(--accent)}
+  .timebar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:10px 0 4px;font-size:.68rem;color:#fff}
+  .timebar span{display:grid;place-items:center;white-space:nowrap;overflow:hidden}
+  .legend{font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px}
+  details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0;background:var(--bg)}
+  details>summary{cursor:pointer;font-weight:500;font-size:.92rem}
+  details[open]>summary{margin-bottom:.4em}
+  .fig{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:#fffdf7;margin:10px 0 4px}
+  .fig img{display:block;height:268px;width:auto;max-width:none}
+  .hint{font-size:.75rem;color:var(--muted);text-align:center}
+  .mm{position:relative;border:1px solid var(--line);border-radius:10px;padding:8px;margin:10px 0;background:var(--card);overflow-x:auto}
+  .mm button{position:absolute;top:6px;right:6px;z-index:2;font:inherit;font-size:.75rem;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+  .mm.fs{position:fixed;inset:0;margin:0;border-radius:0;z-index:50;overflow:auto;padding:44px 12px 12px}
+  .mm.fs pre.mermaid svg{max-width:none!important;min-width:640px}
+  pre.mermaid{margin:0;background:none;text-align:center}
+  table{border-collapse:collapse;width:100%;font-size:.88rem}
+  th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+  .refs li{font-size:.82rem;margin:.5em 0;word-break:break-word}
+  .pill{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .warn{border-left:3px solid #d08a00;padding:6px 10px;background:var(--bg);font-size:.85rem;margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Modern Bioelectricity</a>
+  <p class="pill">期末報告 · 內容確認稿 v0.1 · 2026-12-12</p>
+  <h1>Ventricular Fibrillation（心室顫動）</h1>
+  <p class="lead">Final Presentation（Arrhythmia）主題 9，15 分鐘。照老師規定的七段寫成內容稿，先定內容，再做投影片。每個數字後面的〔REF：n〕對應頁尾參考文獻。</p>
+
+  <div class="timebar" aria-label="15 分鐘時間分配">
+    <span style="flex:1.5;background:#2f6fed">1</span>
+    <span style="flex:1.5;background:#5b8def">2</span>
+    <span style="flex:3;background:#7a5cd6">3 機轉</span>
+    <span style="flex:1.5;background:#b25cc4">4</span>
+    <span style="flex:2.5;background:#d0567a">5 診斷</span>
+    <span style="flex:2.5;background:#d9772f">6 治療</span>
+    <span style="flex:2.5;background:#3c9a6b">7 研究</span>
+  </div>
+  <div class="legend"><span>1 Intro 1:30</span><span>2 Classification 1:30</span><span>3 Mechanism 3:00</span><span>4 Causes 1:30</span><span>5 Diagnosis 2:30</span><span>6 Treatment 2:30</span><span>7 Recent Study 2:30</span></div>
+
+  <nav class="chips" aria-label="章節">
+    <a href="#s1">1 Introduction</a><a href="#s2">2 Classification</a><a href="#s3">3 Mechanism</a><a href="#s4">4 Causes</a><a href="#s5">5 Diagnosis</a><a href="#s6">6 Treatment</a><a href="#s7">7 Recent Study</a><a href="#refs">References</a>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="s1">
+    <h2 class="sec"><span class="num">1</span>Introduction<span class="time">1:30</span></h2>
+    <ul>
+      <li><b>VF 是什麼</b>：心室的電活動變成混亂的 turbulent activity，ECG 上的波在頻率、形狀、振幅上一直變；心室跳得太快、太亂，無法有效打出血液<span class="tag">〔REF：<a href="#r1">1</a>〕</span>。</li>
+      <li><b>為什麼重要</b>：VF 是 sudden cardiac death 最主要的直接原因<span class="tag">〔REF：<a href="#r1">1</a>〕</span>；美國每年心跳停止可達 70 萬人<span class="tag">〔REF：<a href="#r3">3</a>〕</span>。</li>
+      <li><b>時間就是存活</b>：一項 1,667 位 VF 病人的模型中，三種處置都立即給時存活約 67%，完全沒處置時每分鐘下降約 5.5%<span class="tag">〔REF：<a href="#r2">2</a>〕</span>。</li>
+      <li><b>本報告主線</b>：從離子通道與波的傳導（機轉）→ ECG 上看到什麼（診斷）→ 用電把它「重置」（治療），最後看一篇 2022 年改變電擊方式的 RCT。</li>
+    </ul>
+    <details><summary>延伸說明</summary>
+      <p>和本課程的連結：Lecture 13 的 cardiac action potential 解釋單一細胞；VF 是「很多細胞的波在組織中失去秩序」。我們 HW6 做的 ECG bioamp 量的就是這些波的體表投影<span class="tag">〔AI likely：課程脈絡串接，非文獻結論〕</span>。</p>
+      <p>5.5%／分鐘是 Larsen 1993 回歸模型三個係數相加（CPR 2.3%、電擊 1.1%、ACLS 2.1%）<span class="tag">〔REF：<a href="#r2">2</a>〕</span>，不是每個病人的實際機率。</p>
+    </details>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="s2">
+    <h2 class="sec"><span class="num">2</span>Classification<span class="time">1:30</span></h2>
+    <ul>
+      <li><b>急救用的分類：shockable vs non-shockable</b>。AHA 2025 ALS 指引處理的心跳停止心律有 VF、pulseless VT、asystole、PEA 四種<span class="tag">〔REF：<a href="#r4">4</a>〕</span>；其中 VF 與 pVT 用電擊處理<span class="tag">〔AI likely：急救常規，指引全文未讀〕</span>。</li>
+      <li><b>依波形振幅：coarse vs fine VF</b>。
+        <ul>
+          <li>Weaver 1985：初始 VF 振幅平均 0.55 ± 0.25 mV（peak-to-peak），≤ 0.2 mV 稱 fine VF，占 17%；fine VF 存活 6%，較大振幅 36%<span class="tag">〔REF：<a href="#r6">6</a>〕</span>。</li>
+          <li>Nehme 2021：≤ 0.2 mV 為 fine、≤ 0.1 mV 為 very fine；電擊前最後一段（final）振幅每高 0.1 mV，存活出院的 aOR 為 1.26（95% CI 1.14–1.39）<span class="tag">〔REF：<a href="#r8">8</a>〕</span>。</li>
+        </ul>
+      </li>
+      <li><b>依時間與組織程度</b>：
+        <ul>
+          <li>Wiggers 四階段（1930）：spiral wave／figure-8 reentry → multiple wavelets → VF 速率下降 → atonic fibrillation<span class="tag">〔REF：<a href="#rL">L14</a>〕</span>。</li>
+          <li>人體 mapping：VF 開始的前 5.0 ± 3.4 秒仍有組織，之後才變混亂<span class="tag">〔REF：<a href="#r13">13</a>〕</span>。</li>
+          <li>Weisfeldt & Becker 的心跳停止三期模型：electrical → circulatory → metabolic phase<span class="tag">〔REF：<a href="#r11">11</a>〕</span><span class="tag">〔AI likely：三期名稱依常見引用，摘要不可得，未讀原文〕</span>。</li>
+        </ul>
+      </li>
+      <li><b>依臨床情境</b>：idiopathic VF（找不到結構或已知原因）在 ESC 2022 指引有獨立章節<span class="tag">〔REF：<a href="#r5">5</a>〕</span><span class="tag">〔未驗證：ESC 章節結構未讀原文〕</span>；refractory VF（多次電擊仍持續）是第 7 段研究的對象<span class="tag">〔REF：<a href="#r21">21</a>〕</span>。</li>
+    </ul>
+    <details><summary>延伸說明：振幅分級的另一套說法</summary>
+      <p>Cummins 1988 建 AED 測試用心律資料庫時，依平均峰值（mm）把 VF 分 fine 1–&lt;3、medium 3–&lt;7、coarse 7–&lt;12、extra coarse ≥ 12 mm<span class="tag">〔REF：<a href="#r7">7</a>〕</span>。</p>
+      <p>Coarse／fine 的判斷很主觀：32 位急診住院醫師把 50 段波形分成 VT、coarse VF、fine VF、asystole 四類（共 1,440 次判讀），一致性只有 kappa 0.39（fair）<span class="tag">〔REF：<a href="#r9">9</a>〕</span>。</p>
+      <p>Electrical storm（短時間內反覆 VT/VF）也常被列為分類之一<span class="tag">〔REF：<a href="#r5">5</a>〕</span><span class="tag">〔未驗證：ESC 原文定義表未逐字讀到，不列具體次數〕</span>。</p>
+    </details>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="s3">
+    <h2 class="sec"><span class="num">3</span>Mechanism<span class="time">3:00</span></h2>
+    <ul>
+      <li><b>Trigger + Substrate</b>：心律不整的起因分兩類：abnormal impulse initiation（automaticity、triggered activity）與 abnormal conduction（unidirectional block 與 reentry）<span class="tag">〔REF：<a href="#rL">L14</a>〕</span>。</li>
+      <li><b>Reentry → spiral wave</b>：傳導阻斷加上慢傳導，讓波繞著一個核心轉，形成 spiral wave／rotor<span class="tag">〔REF：<a href="#rL">L14</a>〕</span>。</li>
+      <li><b>Spiral breakup：VT 變 VF</b>。一個 rotor 時是規則的 VT；波破裂（wavebreak）後變成混亂的 VF<span class="tag">〔REF：<a href="#rL">L14</a>〕</span>。</li>
+      <li><b>三個主要假說</b>：
+        <ul>
+          <li><b>Restitution hypothesis</b>：APD 與傳導速度的 restitution 特性讓 spiral wave 不穩定而破裂；改變 restitution 可在模擬中防止 breakup<span class="tag">〔REF：<a href="#r12">12</a>〕</span>。</li>
+          <li><b>Mother rotor hypothesis</b>：高度週期性、相對固定的 3D rotor 以極高頻率驅動心室，發出的波在不同距離碎裂成 fibrillatory conduction<span class="tag">〔REF：<a href="#r1">1</a>〕</span>；「mother rotor」是課程用的名稱<span class="tag">〔REF：<a href="#rL">L14</a>〕</span>。</li>
+          <li><b>Neurillation hypothesis</b>：課程中列為第三種假說<span class="tag">〔REF：<a href="#rL">L14</a>〕</span><span class="tag">〔未驗證：未另找原始文獻〕</span>。</li>
+        </ul>
+      </li>
+      <li><b>人體證據（延伸，Haïssaguerre 2022）</b>：54 位病人中，VF 初期 81% 的 driver 來自結構性 substrate；Purkinje 在 43% 的 cardiomyopathy 病人中當 trigger 或 driver；初期 reentry 加速（cycle length 187 → 175 ms）後 driver 擴散，才變成混亂 VF<span class="tag">〔REF：<a href="#r13">13</a>〕</span>。</li>
+    </ul>
+    <div class="mm"><button type="button" onclick="fsToggle(this)">全螢幕</button>
+<pre class="mermaid">
+flowchart TD
+  T["Trigger 觸發&lt;br/&gt;(PVC、Purkinje 放電、胸口撞擊)&lt;br/&gt;在易損期打進一個早期興奮"]
+  S["Substrate 基質&lt;br/&gt;(疤痕、缺血、離子通道異常)&lt;br/&gt;傳導變慢、不應期不一致"]
+  R["Reentry 折返&lt;br/&gt;(單向阻斷 + 慢傳導)&lt;br/&gt;形成 spiral wave／rotor = VT"]
+  B["Wavebreak 波破裂&lt;br/&gt;(restitution 不穩定、mother rotor)&lt;br/&gt;一個 rotor 碎成很多 wavelet"]
+  V["VF&lt;br/&gt;(ECG 頻率、形狀、振幅一直變)&lt;br/&gt;心室無有效收縮、無脈搏"]
+  T --&gt; R
+  S --&gt; R
+  R --&gt; B --&gt; V
+</pre></div>
+    <p class="note">圖：VF 形成的概念流程〔REF：<a href="#rL">L14</a>、<a href="#r12">12</a>、<a href="#r1">1</a>、<a href="#r13">13</a>〕。</p>
+    <details><summary>延伸說明：commotio cordis 是一個乾淨的「機轉示範」</summary>
+      <p>胸口在 repolarization 的狹窄時間窗被球打到時，左心室壓力驟升啟動離子通道，使 repolarization 更不均勻；撞擊本身造成的 PVC 當 trigger，引發 spiral wave，很快破裂成 VF<span class="tag">〔REF：<a href="#r14">14</a>〕</span>。trigger、substrate、spiral breakup 三步都在同一個例子裡出現。</p>
+    </details>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="s4">
+    <h2 class="sec"><span class="num">4</span>Causes (Etiology)<span class="time">1:30</span></h2>
+    <ul>
+      <li><b>缺血（最常見的一群）</b>：430 位到院前 VF 病人中，STEMI 35%、non-STEMI 的急性冠心症 29%、非缺血 37%<span class="tag">〔REF：<a href="#r15">15</a>〕</span>。</li>
+      <li><b>Cardiomyopathies</b>：ischemic、hypertrophic、dilated cardiomyopathy 都是人體 VF mapping 研究的病人群<span class="tag">〔REF：<a href="#r13">13</a>〕</span>；arrhythmogenic cardiomyopathy 與運動相關猝死有關<span class="tag">〔REF：<a href="#r17">17</a>〕</span>。</li>
+      <li><b>Channelopathies（心臟結構正常）</b>：long QT syndrome、CPVT<span class="tag">〔REF：<a href="#r17">17</a>〕</span>、Brugada syndrome<span class="tag">〔REF：<a href="#r13">13</a>〕</span>。年輕運動員猝死的常見原因是 primary cardiomyopathies、ion channelopathies、coronary artery anomalies<span class="tag">〔REF：<a href="#r16">16</a>〕</span>。</li>
+      <li><b>外力：commotio cordis</b>：胸口在 repolarization 的狹窄時間窗受到撞擊（多半是球）就可能引發 VF，是運動場上猝死的重要原因<span class="tag">〔REF：<a href="#r14">14</a>〕</span>。</li>
+      <li><b>特殊情況</b>：hyperkalemia、electrocution、藥物中毒（例如 digoxin、sodium channel blockers）等都列在心跳停止的特殊情況指引中<span class="tag">〔REF：<a href="#r18">18</a>〕</span>。</li>
+      <li><b>Idiopathic VF</b>：檢查後仍找不到原因<span class="tag">〔REF：<a href="#r5">5</a>〕</span><span class="tag">〔未驗證：ESC 原文定義未讀〕</span>。</li>
+    </ul>
+    <details><summary>延伸說明：怎麼把病因接回機轉</summary>
+      <p>缺血與疤痕主要提供 substrate（慢傳導、阻斷）；channelopathies 主要改變 repolarization 與 triggered activity；commotio cordis 則是外力直接給 trigger<span class="tag">〔AI likely：依第 3 段的 trigger + substrate 架構歸納〕</span>。</p>
+    </details>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="s5">
+    <h2 class="sec"><span class="num">5</span>Diagnosis<span class="time">2:30</span></h2>
+    <h3>Key ECG features</h3>
+    <ul>
+      <li>沒有可辨認的固定 QRS：波的頻率、形狀、振幅一直改變<span class="tag">〔REF：<a href="#r1">1</a>〕</span>。</li>
+      <li>心室活化可超過每分鐘 550 次<span class="tag">〔REF：<a href="#r1">1</a>〕</span>；人體 VF 初期的 cycle length 約 175–197 ms<span class="tag">〔REF：<a href="#r13">13</a>〕</span>。</li>
+      <li>越晚開始處置，初始振幅越容易是 fine VF<span class="tag">〔REF：<a href="#r6">6</a>、<a href="#r8">8</a>〕</span>；fine VF 要和 asystole 小心區分<span class="tag">〔REF：<a href="#r9">9</a>〕</span>。</li>
+    </ul>
+    <div class="fig"><img src="ecg-strip.svg" alt="示意 ECG：Sinus 約 75 bpm，接著單形 VT 約 180 bpm，VF 初期週期 197 到 175 毫秒，Coarse VF 約 0.55 mV，數分鐘後 Fine VF 小於 0.2 mV" width="999" height="268"></div>
+    <p class="hint">← 左右滑動看完整波形 →</p>
+    <p class="note">示意 ECG（SIM，非真實病人紀錄）：Sinus 用 ECGSYN 式 Gaussian 波<span class="tag">〔REF：<a href="#r22">22</a>〕</span><span class="tag">〔AI likely：參數依常見 ECGSYN 預設值，原文表格未讀〕</span>；VF 初期週期約 197 ms，轉成混亂前加速到約 175 ms<span class="tag">〔REF：<a href="#r13">13</a>〕</span>，圖中有組織段壓縮成 2 秒；coarse 0.55 mV、fine ≤ 0.2 mV<span class="tag">〔REF：<a href="#r6">6</a>、<a href="#r8">8</a>〕</span>；Sinus 與 VT 的振幅、VT 寬度是繪圖用值<span class="tag">〔AI：示意值〕</span>。振幅比例比標準 ECG 紙放大，讓 fine VF 看得清楚。</p>
+    <h3>Symptoms</h3>
+    <ul>
+      <li>突然倒下、失去意識、摸不到脈搏<span class="tag">〔AI likely：臨床常見描述〕</span>，原因是 VF 時心跳太快太亂、無法有效打出血液<span class="tag">〔REF：<a href="#r1">1</a>〕</span>。</li>
+      <li>倒下前可能有胸痛或心悸，也可能完全沒有前兆<span class="tag">〔AI likely：臨床常見描述，未逐條附文獻〕</span>。</li>
+    </ul>
+    <h3>Diagnostic tools</h3>
+    <ul>
+      <li><b>當下</b>：AED／defibrillator monitor 的自動心律分析。三台 AED 對 VF 測試片段給出電擊建議的比例是 88–93%<span class="tag">〔REF：<a href="#r7">7</a>〕</span>。</li>
+      <li><b>波形量化</b>：振幅、power spectra 與非線性指標都能量化 VF 波形，並預測電擊成功、恢復循環與存活出院<span class="tag">〔REF：<a href="#r10">10</a>〕</span>；amplitude spectrum area（AMSA）是其中一種<span class="tag">〔REF：<a href="#r15">15</a>〕</span>。</li>
+      <li><b>ROSC 之後找原因</b>：post-cardiac arrest care 指引討論診斷檢查與冠狀動脈介入（PCI）的使用<span class="tag">〔REF：<a href="#r3">3</a>〕</span>；ESC 2022 關鍵字包含 cardiac magnetic resonance、genetic testing、risk stratification<span class="tag">〔REF：<a href="#r5">5</a>〕</span>。</li>
+    </ul>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="s6">
+    <h2 class="sec"><span class="num">6</span>Treatment Strategies<span class="time">2:30</span></h2>
+    <ul>
+      <li><b>急性期：CPR + defibrillation</b>。AHA 2025 ALS 指引涵蓋 VF/pVT 的電擊、藥物、double sequential defibrillation<span class="tag">〔REF：<a href="#r4">4</a>〕</span>。</li>
+      <li><b>Epinephrine</b>：8,014 人 RCT，30 天存活 3.2% vs 安慰劑 2.4%，但良好神經預後沒有顯著差異<span class="tag">〔REF：<a href="#r20">20</a>〕</span>。</li>
+      <li><b>Antiarrhythmics（shock-refractory VF）</b>：3,026 人 RCT，存活出院 amiodarone 24.4%、lidocaine 23.7%、placebo 21.0%，整體沒有顯著差異；有人目擊倒下的子群組中藥物組較好<span class="tag">〔REF：<a href="#r19">19</a>〕</span>。</li>
+      <li><b>Refractory VF</b>：改變電極方向（vector change）或兩台去顫器連續電擊（DSED）見第 7 段<span class="tag">〔REF：<a href="#r21">21</a>〕</span>。</li>
+      <li><b>預防再發</b>：
+        <ul>
+          <li>ICD：用在曾心跳停止，或治療後仍有 VT/VF 的病人<span class="tag">〔REF：<a href="#rL">L14</a>〕</span>。</li>
+          <li>Wearable cardioverter-defibrillator（例如 LifeVest）：清醒時病人可自己按住取消電擊<span class="tag">〔REF：<a href="#rL">L14</a>〕</span>。</li>
+          <li>Catheter ablation：針對 Purkinje 與 substrate 消融後，VF 發作中位數由 7 次降到 0 次<span class="tag">〔REF：<a href="#r13">13</a>〕</span>。</li>
+        </ul>
+      </li>
+      <li><b>社區層面</b>：增加 public access AED<span class="tag">〔REF：<a href="#rL">L14</a>〕</span>。</li>
+    </ul>
+    <div class="mm"><button type="button" onclick="fsToggle(this)">全螢幕</button>
+<pre class="mermaid">
+flowchart TD
+  A["發現倒下&lt;br/&gt;(無反應、無正常呼吸)&lt;br/&gt;叫人、拿 AED"]
+  B["CPR&lt;br/&gt;(胸外按壓)&lt;br/&gt;維持腦與冠狀動脈灌流"]
+  C{"AED／monitor 判讀&lt;br/&gt;(是否 shockable)"}
+  D["Defibrillation&lt;br/&gt;(VF / pVT)&lt;br/&gt;電擊後繼續 CPR"]
+  E["Refractory VF&lt;br/&gt;(多次電擊仍是 VF)&lt;br/&gt;藥物；考慮 VC／DSED"]
+  F["ROSC 之後&lt;br/&gt;(找原因、PCI)&lt;br/&gt;預防再發：ICD、ablation"]
+  A --&gt; B --&gt; C
+  C -- 是 --&gt; D --&gt; E --&gt; F
+  C -- 否 --&gt; B
+</pre></div>
+    <div class="warn">流程只是概念。實際的電擊能量、藥物劑量與時機請以 AHA 2025 Part 9 或 ERC 2025 ALS 原文為準：兩份原文全文這次都沒取得（網站擋自動讀取／需訂閱），所以本頁不列劑量<span class="tag">〔未驗證：指引全文〕</span>。</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="s7">
+    <h2 class="sec"><span class="num">7</span>Recent Study：DOSE-VF（NEJM 2022）<span class="time">2:30</span></h2>
+    <p class="note">Cheskes S, et al. <i>Defibrillation Strategies for Refractory Ventricular Fibrillation.</i> N Engl J Med 2022;387:1947–1956<span class="tag">〔REF：<a href="#r21">21</a>〕</span></p>
+    <h3>Research Question</h3>
+    <p>對到院前的 refractory VF，DSED（兩台去顫器快速連續電擊）或 vector change（電極改成前後位置）是否比標準電擊更能讓病人存活出院<span class="tag">〔REF：<a href="#r21">21</a>〕</span>？</p>
+    <h3>Key Methods</h3>
+    <ul>
+      <li>加拿大 6 個救護單位，cluster-randomized trial with crossover；每個單位依分配的策略處置成人 refractory VF<span class="tag">〔REF：<a href="#r21">21</a>〕</span>。</li>
+      <li>主要結果：存活出院；次要：VF 終止、ROSC、良好神經預後（mRS ≤ 2）<span class="tag">〔REF：<a href="#r21">21</a>〕</span>。</li>
+      <li>收 405 人後因 COVID-19 被 DSMB 提前停止：standard 136、VC 144、DSED 125 人<span class="tag">〔REF：<a href="#r21">21</a>〕</span>。</li>
+    </ul>
+    <h3>Major Findings</h3>
+    <table>
+      <tr><th>組別</th><th>存活出院</th><th>vs standard（RR, 95% CI）</th></tr>
+      <tr><td>Standard</td><td>13.3%</td><td>—</td></tr>
+      <tr><td>Vector change</td><td>21.7%</td><td>1.71（1.01–2.88）</td></tr>
+      <tr><td>DSED</td><td>30.4%</td><td>2.21（1.33–3.67）</td></tr>
+    </table>
+    <p>良好神經預後：DSED 顯著較好（RR 2.21, 1.26–3.88），VC 沒有顯著差異（RR 1.48, 0.81–2.71）<span class="tag">〔REF：<a href="#r21">21</a>〕</span>。</p>
+    <h3>Impact</h3>
+    <ul>
+      <li>AHA 2025 ALS 指引涵蓋 double sequential defibrillation 的使用建議<span class="tag">〔REF：<a href="#r4">4</a>〕</span>。</li>
+      <li>限制：樣本因提前停止而偏小、只看 refractory VF<span class="tag">〔REF：<a href="#r21">21</a>〕</span>；建議內容的強度未讀到原文<span class="tag">〔未驗證：AHA 2025 全文〕</span>。</li>
+    </ul>
+    <h3>How it relates to mechanism / diagnosis / treatment</h3>
+    <ul>
+      <li><b>Treatment</b>：不換藥，只改電擊方式就提高存活：VC 只把電極改成前後位置，不需要新設備；DSED 則要第二台去顫器連續電擊<span class="tag">〔REF：<a href="#r21">21</a>〕</span>。</li>
+      <li><b>Mechanism</b>：電擊要讓足夠多的心肌同時被重置，才能中止 rotor 與 wavelet；換電流路徑可能讓原本電場不夠強的區域也被涵蓋<span class="tag">〔AI likely：依第 3 段機轉推論，論文摘要未提出機轉解釋〕</span>。這也接回 Lecture 14 的問題：細胞閾值不到 100 mV，為什麼去顫要幾百伏<span class="tag">〔REF：<a href="#rL">L14</a>〕</span>。</li>
+      <li><b>Diagnosis</b>：「refractory」本身就是一個診斷分類，需要即時判讀電擊後仍是 VF<span class="tag">〔AI likely：依研究收案條件推論〕</span>。</li>
+    </ul>
+    <details><summary>延伸閱讀：Haïssaguerre 2022（Eur Heart J）</summary>
+      <p><b>問題</b>：人體 VF 剛開始時由什麼撐住？<b>方法</b>：54 位病人（ischemic 15、HCM 8、DCM 12、Brugada 19），體表 mapping 找 reentrant／focal driver，加上侵入式 Purkinje mapping；41 人接受 ablation。<b>發現</b>：VF 前約 5 秒有組織，81% driver 來自結構 substrate；ablation 後 VF 發作中位數 7 → 0（追蹤 56 ± 30 個月）<span class="tag">〔REF：<a href="#r13">13</a>〕</span>。<b>關聯</b>：直接支持第 3 段的 trigger + substrate 與 wavebreak 模型，也提供第 6 段的 ablation 選項。</p>
+    </details>
+  </section>
+
+  <section class="part" id="refs">
+    <h2 class="sec">References</h2>
+    <p class="note">PubMed 書目與摘要為主（2026-12-12 查詢）；L14 為課程講義，不公開原檔。</p>
+    <ol class="refs">
+      <li id="r1">Jalife J. Ventricular fibrillation: mechanisms of initiation and maintenance. Annu Rev Physiol 2000;62:25–50. <a href="https://doi.org/10.1146/annurev.physiol.62.1.25">doi</a></li>
+      <li id="r2">Larsen MP, et al. Predicting survival from out-of-hospital cardiac arrest: a graphic model. Ann Emerg Med 1993;22:1652–8. <a href="https://doi.org/10.1016/s0196-0644(05)81302-2">doi</a></li>
+      <li id="r3">Hirsch KG, et al. Part 11: Post-Cardiac Arrest Care: 2025 AHA Guidelines for CPR and ECC. Circulation 2025;152:S673–S718. <a href="https://doi.org/10.1161/CIR.0000000000001375">doi</a></li>
+      <li id="r4">Wigginton JG, et al. Part 9: Adult Advanced Life Support: 2025 AHA Guidelines for CPR and ECC. Circulation 2025;152:S538–S577. <a href="https://doi.org/10.1161/CIR.0000000000001376">doi</a></li>
+      <li id="r5">Zeppenfeld K, et al. 2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death. Eur Heart J 2022;43:3997–4126. <a href="https://doi.org/10.1093/eurheartj/ehac262">doi</a></li>
+      <li id="r6">Weaver WD, et al. Amplitude of ventricular fibrillation waveform and outcome after cardiac arrest. Ann Intern Med 1985;102:53–5. <a href="https://doi.org/10.7326/0003-4819-102-1-53">doi</a></li>
+      <li id="r7">Cummins RO, et al. A new rhythm library for testing automatic external defibrillators: performance of three devices. J Am Coll Cardiol 1988;11:597–602. <a href="https://doi.org/10.1016/0735-1097(88)91537-9">doi</a></li>
+      <li id="r8">Nehme Z, et al. The impact of ventricular fibrillation amplitude on successful cardioversion, resuscitation duration, and survival after out-of-hospital cardiac arrest. Crit Care Resusc 2021;23:202–10. <a href="https://doi.org/10.51893/2021.2.oa7">doi</a></li>
+      <li id="r9">Lightfoot CB, et al. Physician interpretation and quantitative measures of electrocardiographic ventricular fibrillation waveform. Prehosp Emerg Care 2001;5:147–54. <a href="https://doi.org/10.1080/10903120190940029">doi</a></li>
+      <li id="r10">Callaway CW, Menegazzi JJ. Waveform analysis of ventricular fibrillation to predict defibrillation. Curr Opin Crit Care 2005;11:192–9. <a href="https://doi.org/10.1097/01.ccx.0000161725.71211.42">doi</a></li>
+      <li id="r11">Weisfeldt ML, Becker LB. Resuscitation after cardiac arrest: a 3-phase time-sensitive model. JAMA 2002;288:3035–8. <a href="https://doi.org/10.1001/jama.288.23.3035">doi</a></li>
+      <li id="r12">Weiss JN, et al. Chaos and the transition to ventricular fibrillation: a new approach to antiarrhythmic drug evaluation. Circulation 1999;99:2819–26. <a href="https://doi.org/10.1161/01.cir.99.21.2819">doi</a></li>
+      <li id="r13">Haïssaguerre M, et al. Purkinje network and myocardial substrate at the onset of human ventricular fibrillation: implications for catheter ablation. Eur Heart J 2022;43:1234–47. <a href="https://doi.org/10.1093/eurheartj/ehab893">doi</a></li>
+      <li id="r14">Link MS. Pathophysiology, prevention, and treatment of commotio cordis. Curr Cardiol Rep 2014;16:495. <a href="https://doi.org/10.1007/s11886-014-0495-2">doi</a></li>
+      <li id="r15">Hidano D, et al. Ventricular fibrillation waveform measures and the etiology of cardiac arrest. Resuscitation 2016;109:71–5. <a href="https://doi.org/10.1016/j.resuscitation.2016.10.007">doi</a></li>
+      <li id="r16">Finocchiaro G, et al. Sudden Cardiac Death in Young Athletes: JACC State-of-the-Art Review. J Am Coll Cardiol 2024;83:350–370. <a href="https://doi.org/10.1016/j.jacc.2023.10.032">doi</a></li>
+      <li id="r17">Katyal A, et al. The safety of sports in children with inherited arrhythmia substrates. Front Pediatr 2023;11:1151286. <a href="https://doi.org/10.3389/fped.2023.1151286">doi</a></li>
+      <li id="r18">Cao D, et al. Part 10: Adult and Pediatric Special Circumstances of Resuscitation: 2025 AHA Guidelines for CPR and ECC. Circulation 2025;152:S578–S672. <a href="https://doi.org/10.1161/CIR.0000000000001380">doi</a></li>
+      <li id="r19">Kudenchuk PJ, et al. Amiodarone, Lidocaine, or Placebo in Out-of-Hospital Cardiac Arrest. N Engl J Med 2016;374:1711–22. <a href="https://doi.org/10.1056/NEJMoa1514204">doi</a></li>
+      <li id="r20">Perkins GD, et al. A Randomized Trial of Epinephrine in Out-of-Hospital Cardiac Arrest. N Engl J Med 2018;379:711–721. <a href="https://doi.org/10.1056/NEJMoa1806842">doi</a></li>
+      <li id="r21">Cheskes S, et al. Defibrillation Strategies for Refractory Ventricular Fibrillation. N Engl J Med 2022;387:1947–1956. <a href="https://doi.org/10.1056/NEJMoa2207304">doi</a></li>
+      <li id="r22">McSharry PE, et al. A dynamical model for generating synthetic electrocardiogram signals. IEEE Trans Biomed Eng 2003;50:289–94. <a href="https://doi.org/10.1109/TBME.2003.808805">doi</a></li>
+      <li id="rL">[L14] 課程講義 Lecture 14 – Cardiac Action Potential, Arrhythmia and Device（Modern Bioelectricity 2026，不公開）。</li>
+    </ol>
+    <details><summary>這頁怎麼做的、還沒驗證的地方</summary>
+      <ul>
+        <li>每個數字都來自上面文獻的 PubMed 摘要或課程講義文字；標〔AI likely〕的是推論，不是文獻結論。</li>
+        <li>沒取得全文：AHA 2025 Part 9、ERC 2025 ALS（網站擋自動讀取／需訂閱），所以不列劑量與能量；ESC 2022 的定義表只讀到摘要整理，沒有逐字核對；Weisfeldt 2002 沒有摘要。</li>
+        <li>示意 ECG 由程式產生（固定亂數種子），每段參數的來源寫在圖說與產生程式的檔頭。</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer>© 2026 Lucas Sullivan · 內容確認稿，非醫療建議</footer>
+</main>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "default", flowchart: { htmlLabels: true, useMaxWidth: true } });
+  await mermaid.run({ querySelector: "pre.mermaid" });
+  document.documentElement.dataset.mermaid = "done";
+</script>
+<script>
+  function fsToggle(btn) {
+    const box = btn.parentElement;
+    const on = box.classList.toggle("fs");
+    btn.textContent = on ? "關閉全螢幕" : "全螢幕";
+    document.body.style.overflow = on ? "hidden" : "";
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") document.querySelectorAll(".mm.fs button").forEach(fsToggle);
+  });
+</script>
+</body>
+</html>
