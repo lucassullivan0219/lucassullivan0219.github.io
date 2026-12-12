@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 讀論文與簡報製作：20 個開源專案比較（2026-12）</title>
+<meta name="description" content="GitHub 上 AI 讀論文與簡報製作開源專案各 10 個：stars、近 6 個月討論量、授權與優缺點比較。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+main{max-width:980px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:1.2em 0}
+.summary .panel{margin:0}
+.summary h3{margin:0 0 .4em;font-size:1rem}
+.summary ol{margin:.2em 0 0;padding-left:1.2em}
+.tbl{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.8rem}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.grp td{background:var(--bg);color:var(--muted);font-size:.8rem;font-weight:600}
+.tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.local{border-color:#2e9e6b;color:#2e9e6b}
+.tag.mixed{border-color:#c98a12;color:#c98a12}
+.tag.cloud{border-color:#c4473a;color:#c4473a}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+details summary{cursor:pointer;font-weight:500}
+details ul{margin:.5em 0 .2em;padding-left:1.2em}
+.cl{color:var(--muted);font-size:.78rem}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← 回首頁</a>
+<h1>AI 讀論文 × 簡報製作：20 個開源專案比較</h1>
+<p class="lead">兩類各取 10 個：GitHub stars 前 5 名，加上其餘候選中近 6 個月討論量前 5 名；資料於 2026-12-12 查詢〔OBS：Claude 2026-12-12 GitHub REST API <code>repos/{owner}/{repo}</code>、HN Algolia API、GitHub Search API〕。</p>
+
+<div class="summary">
+  <div class="panel">
+    <h3>讀論文：一句話選法</h3>
+    <ol>
+      <li>已經用 AI coding agent（Claude Code、Cursor 等）→ <b>arxiv-mcp-server</b>、<b>zotero-mcp</b>：直接把論文庫接給 agent，論文留在本機〔REF：<a href="https://github.com/blazickjp/arxiv-mcp-server">arxiv-mcp-server README</a>；<a href="https://github.com/54yyyu/zotero-mcp">zotero-mcp README</a>〕。</li>
+      <li>想要一個自架的「NotebookLM」→ <b>open-notebook</b>，近 6 個月討論量最高（319）〔OBS：同上查詢〕。</li>
+      <li>要從網路找資料寫帶引用的報告 → <b>gpt-researcher</b>〔AI likely：仍活躍維護，討論量 103〕。</li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>簡報：一句話選法</h3>
+    <ol>
+      <li>要可編輯的 .pptx、交給 agent 做 → <b>ppt-master</b> 或 <b>PPTAgent</b>（兩者都提供 coding agent 用的 skill）〔REF：<a href="https://github.com/hugohe3/ppt-master">ppt-master README</a>；<a href="https://github.com/icip-cas/PPTAgent">PPTAgent README</a>〕。</li>
+      <li>用 Markdown 寫、輸出網頁簡報 → <b>Slidev</b>（工程師向）或 <b>Marp</b>（最簡單）〔AI likely：兩者都是 MIT、維護中〕。</li>
+      <li>想要像 Gamma 的網頁 App 又要自架 → <b>presenton</b>，可接 Ollama 本機模型〔REF：<a href="https://github.com/presenton/presenton">presenton README</a>〕。</li>
+    </ol>
+  </div>
+</div>
+
+<h2>讀論文 10 個</h2>
+<div class="tbl"><table>
+<thead><tr><th>專案</th><th>做什麼</th><th>Stars</th><th>近 6 月討論</th><th>授權</th><th>最後 push</th><th>資料去向</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="7">Stars 前 5（候選池：讀論文、PDF 對話、文獻管理＋AI、自動文獻回顧／deep research）</td></tr>
+<tr><td><a href="https://github.com/binary-husky/gpt_academic">gpt_academic</a></td><td>論文翻譯、摘要、潤色、LaTeX 的網頁工具箱</td><td class="num">71,772</td><td class="num">10</td><td>GPL-3.0</td><td>2026-01-25</td><td><span class="tag mixed">看你選的模型</span></td></tr>
+<tr><td><a href="https://github.com/lfnovo/open-notebook">open-notebook</a></td><td>開源 NotebookLM：上傳 PDF／網頁後問答、摘要、生成 podcast</td><td class="num">42,759</td><td class="num">319</td><td>MIT</td><td>2026-12-08</td><td><span class="tag mixed">可全本機（Ollama）</span></td></tr>
+<tr><td><a href="https://github.com/stanford-oval/storm">STORM</a></td><td>從網路搜尋自動寫出帶引用的長篇報告</td><td class="num">32,045</td><td class="num">12</td><td>MIT</td><td>2025-09-30</td><td><span class="tag cloud">需 LLM＋搜尋 API</span></td></tr>
+<tr><td><a href="https://github.com/assafelovic/gpt-researcher">gpt-researcher</a></td><td>deep research agent：網路＋本地文件，輸出帶引用報告</td><td class="num">31,151</td><td class="num">103</td><td>Apache-2.0</td><td>2026-11-28</td><td><span class="tag mixed">看你選的模型</span></td></tr>
+<tr><td><a href="https://github.com/Cinnamon/kotaemon">kotaemon</a></td><td>RAG 文件問答介面（含 PDF 引用高亮）</td><td class="num">25,963</td><td class="num">27</td><td>Apache-2.0</td><td>2026-07-14</td><td><span class="tag mixed">可全本機</span></td></tr>
+<tr class="grp"><td colspan="7">其餘候選中，近 6 個月討論量前 5</td></tr>
+<tr><td><a href="https://github.com/54yyyu/zotero-mcp">zotero-mcp</a></td><td>MCP server：讓 Claude、ChatGPT、Cursor 搜尋、閱讀、註記你的 Zotero 文庫</td><td class="num">6,395</td><td class="num">211</td><td>MIT</td><td>2026-12-11</td><td><span class="tag local">本機讀 zotero.sqlite</span></td></tr>
+<tr><td><a href="https://github.com/blazickjp/arxiv-mcp-server">arxiv-mcp-server</a></td><td>MCP server：搜尋 arXiv、逐節讀原始 LaTeX、產生 BibTeX</td><td class="num">3,338</td><td class="num">81</td><td>Apache-2.0</td><td>2026-12-11</td><td><span class="tag local">論文存本機</span></td></tr>
+<tr><td><a href="https://github.com/steven-jianhao-li/zotero-AI-Butler">zotero-AI-Butler</a></td><td>Zotero 外掛：自動精讀論文並寫成筆記</td><td class="num">1,930</td><td class="num">50</td><td>AGPL-3.0</td><td>2026-12-11</td><td><span class="tag cloud">送到你設定的模型商</span></td></tr>
+<tr><td><a href="https://github.com/wdcpclover/ai4paper">ai4paper</a></td><td>Zotero 外掛＋網頁版：全文翻譯、期刊分區、文庫問答、綜述草稿</td><td class="num">5,437</td><td class="num">49</td><td>未附授權檔</td><td>2026-12-11</td><td><span class="tag cloud">帳號制網頁服務</span></td></tr>
+<tr><td><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></td><td>Zotero 外掛：在 Zotero 裡和 GPT 對話、摘要</td><td class="num">7,558</td><td class="num">11</td><td>AGPL-3.0</td><td>2026-11-17</td><td><span class="tag cloud">送到你設定的模型商</span></td></tr>
+</tbody></table></div>
+<p class="cl">Stars、授權、最後 push〔OBS：Claude 2026-12-12 GitHub REST API <code>repos/{owner}/{repo}</code>〕；近 6 月討論＝2026-06-12 起的 HN 貼文＋留言＋該 repo 新開 Issues＋Discussions〔OBS：Claude 2026-12-12 HN Algolia <code>numericFilters=created_at_i&gt;1781222400</code>、GitHub Search <code>repo:X is:issue created:&gt;=2026-06-12</code>、GraphQL <code>type:DISCUSSION</code>〕。</p>
+
+<details><summary>各專案優缺點（讀論文）</summary>
+<ul>
+<li><b>gpt_academic</b>｜優：功能最齊全，中文論文工作流（翻譯、潤色、LaTeX 全文翻譯）一次到位。缺：最後 push 在 2026-01，近 6 個月只有 10 個新 issue〔OBS：同上〕，維護明顯放緩〔AI likely：與 stars 規模相比討論量偏低〕；是一整套網頁 App，難以嵌進其他流程。</li>
+<li><b>open-notebook</b>｜優：可自架、支援 20 多家模型供應商與本機模型（Ollama、LM Studio）〔REF：<a href="https://github.com/lfnovo/open-notebook">README</a>〕，社群最活躍。缺：要跑 Docker＋資料庫；定位是通用筆記，沒有文獻庫、引文格式這些論文專用功能〔AI possible：README 未列 BibTeX／Zotero 整合〕。</li>
+<li><b>STORM</b>｜優：學術團隊出品，產出結構化、帶引用的長文。缺：素材以網路搜尋為主，不是讀你手上的 PDF；最後 push 已超過一年〔OBS：同上〕。</li>
+<li><b>gpt-researcher</b>｜優：網路＋本地文件混合研究，維護活躍，可接 MCP。缺：搜尋 API 有成本；通用研究工具，不專為論文設計。</li>
+<li><b>kotaemon</b>｜優：答案附引用，可在內建 PDF 檢視器裡看到高亮的原文位置〔REF：<a href="https://github.com/Cinnamon/kotaemon">README</a>〕，適合核對來源。缺：最後 push 在 2026-07；通用文件 RAG，不是論文專用。</li>
+<li><b>zotero-mcp</b>｜優：把 Zotero 文庫直接接給 AI agent，本機模式直接讀資料庫，語意搜尋可用本機 embedding〔REF：<a href="https://github.com/54yyyu/zotero-mcp">README</a>〕。缺：前提是你已經用 Zotero 管文獻。</li>
+<li><b>arxiv-mcp-server</b>｜優：<code>uvx</code> 一行安裝、論文存本機、可逐節讀原始 LaTeX〔REF：<a href="https://github.com/blazickjp/arxiv-mcp-server">README</a>〕，引用公式與段落會比從 PDF 抽字準〔AI likely：LaTeX 原始碼沒有排版造成的斷字與公式亂碼〕。缺：只涵蓋 arXiv，多數生醫期刊論文不在上面〔AI likely：生醫期刊多數不強制上傳預印本〕。</li>
+<li><b>zotero-AI-Butler</b>｜優：丟進 Zotero 就自動產生精讀筆記，省掉一篇篇貼給 AI。缺：全文會送到你設定的模型商〔REF：<a href="https://github.com/steven-jianhao-li/zotero-AI-Butler">README 隱私聲明</a>〕；文件以簡體中文為主。</li>
+<li><b>ai4paper</b>｜優：功能面最廣（翻譯、期刊分區、文庫問答、綜述草稿）。缺：repo 沒有授權檔、主要語言標成 HTML〔OBS：同上 API〕，原始碼是否公開不明〔AI likely：以 Releases 發佈 .xpi 安裝檔〕；網頁版需註冊帳號。</li>
+<li><b>zotero-gpt</b>｜優：老牌 Zotero AI 外掛，stars 高。缺：近 6 個月討論量在 Zotero 類外掛裡最低（11）〔OBS：同上〕。</li>
+</ul></details>
+
+<h2>簡報製作 10 個</h2>
+<div class="tbl"><table>
+<thead><tr><th>專案</th><th>做什麼</th><th>Stars</th><th>近 6 月討論</th><th>授權</th><th>最後 push</th><th>輸出</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="7">Stars 前 5（候選池：Markdown／程式碼生簡報、AI 生簡報）</td></tr>
+<tr><td><a href="https://github.com/hugohe3/ppt-master">ppt-master</a></td><td>給 coding agent 用的 skill：文件／主題 → 原生可編輯 PowerPoint</td><td class="num">84,006</td><td class="num">106</td><td>MIT</td><td>2026-12-11</td><td>.pptx</td></tr>
+<tr><td><a href="https://github.com/hakimel/reveal.js">reveal.js</a></td><td>HTML 簡報框架</td><td class="num">72,743</td><td class="num">51</td><td>MIT</td><td>2026-09-30</td><td>網頁</td></tr>
+<tr><td><a href="https://github.com/slidevjs/slidev">Slidev</a></td><td>Markdown＋Vue 寫簡報，給開發者</td><td class="num">49,812</td><td class="num">96</td><td>MIT</td><td>2026-11-29</td><td>網頁／PDF／PPTX</td></tr>
+<tr><td><a href="https://github.com/impress/impress.js">impress.js</a></td><td>Prezi 式 3D 轉場網頁簡報</td><td class="num">38,150</td><td class="num">2</td><td>MIT</td><td>2026-07-23</td><td>網頁</td></tr>
+<tr><td><a href="https://github.com/gnab/remark">remark</a></td><td>瀏覽器內 Markdown 簡報</td><td class="num">12,995</td><td class="num">3</td><td>MIT</td><td>2024-06-19</td><td>網頁</td></tr>
+<tr class="grp"><td colspan="7">其餘候選中，近 6 個月討論量前 5</td></tr>
+<tr><td><a href="https://github.com/presenton/presenton">presenton</a></td><td>開源 Gamma 替代：prompt／文件 → 簡報，可自架、有 API</td><td class="num">12,261</td><td class="num">99</td><td>Apache-2.0</td><td>2026-12-11</td><td>.pptx／PDF</td></tr>
+<tr><td><a href="https://github.com/gitbrent/PptxGenJS">PptxGenJS</a></td><td>用 JavaScript 產生 PowerPoint 的函式庫</td><td class="num">6,465</td><td class="num">29</td><td>MIT</td><td>2025-11-28</td><td>.pptx</td></tr>
+<tr><td><a href="https://github.com/scanny/python-pptx">python-pptx</a></td><td>用 Python 產生／修改 PowerPoint 的函式庫</td><td class="num">3,611</td><td class="num">13</td><td>MIT</td><td>2024-08-07</td><td>.pptx</td></tr>
+<tr><td><a href="https://github.com/marp-team/marp">Marp</a></td><td>Markdown 簡報生態系（CLI、VS Code 外掛）</td><td class="num">12,840</td><td class="num">12</td><td>MIT</td><td>2026-11-07</td><td>網頁／PDF／PPTX</td></tr>
+<tr><td><a href="https://github.com/icip-cas/PPTAgent">PPTAgent</a></td><td>學術團隊的 agentic 簡報生成框架，附 coding agent skill</td><td class="num">5,312</td><td class="num">8</td><td>MIT</td><td>2026-11-23</td><td>.pptx</td></tr>
+</tbody></table></div>
+<p class="cl">查詢方式同上表。Marp 的 issues 分散在子專案（marp-cli、marpit 等），入口 repo 的討論量會被低估〔AI likely：入口 repo 近 6 月新 issue 為 0，但有 5 則 Discussions〕。</p>
+
+<details><summary>各專案優缺點（簡報）</summary>
+<ul>
+<li><b>ppt-master</b>｜優：輸出原生、可編輯的 PowerPoint（母片、原生圖形、資料圖表），流程在本機跑，作者主要在 Claude Code 上開發測試〔REF：<a href="https://github.com/hugohe3/ppt-master">README</a>〕。缺：2025-12 才建立就 8.4 萬 stars〔OBS：同上 API <code>created_at</code>〕，成長異常快，熱度可能被灌大〔AI possible：README 大量贊助與推廣連結〕；README 推薦搭配第三方 API 轉發服務，處理敏感資料時應避開。</li>
+<li><b>reveal.js</b>｜優：最成熟的網頁簡報框架，生態系大，很多工具以它為底層。缺：直接手寫 HTML 較費工。</li>
+<li><b>Slidev</b>｜優：Markdown 撰寫、程式碼高亮、可匯出 PDF／PPTX〔REF：<a href="https://github.com/slidevjs/slidev">README</a>〕，也可建置成靜態網站部署〔REF：<a href="https://sli.dev/guide/hosting">Slidev Hosting 文件</a>〕。缺：需要 Node.js 環境，偏工程師。</li>
+<li><b>impress.js</b>｜優：轉場效果獨特。缺：近 6 個月幾乎沒有討論（2）〔OBS：同上〕，不適合文字密集的學術簡報〔AI likely：以空間轉場為主〕。</li>
+<li><b>remark</b>｜優：一個 HTML 檔就能跑。缺：2024-06 後沒有更新〔OBS：同上〕。</li>
+<li><b>presenton</b>｜優：可自架（Docker／桌面 App），支援 Ollama 等本機模型，可匯出可編輯 PPTX，還有生成 API〔REF：<a href="https://github.com/presenton/presenton">README</a>〕。缺：是獨立 App，要另外維護一套服務。</li>
+<li><b>PptxGenJS</b>｜優：穩定的底層函式庫，許多 AI 簡報工具拿它來輸出 .pptx。缺：只是函式庫，版面要自己設計。</li>
+<li><b>python-pptx</b>｜優：Python 生態最常用的 PowerPoint 函式庫。缺：2024-08 後沒有 push〔OBS：同上〕。</li>
+<li><b>Marp</b>｜優：學習成本最低，VS Code 即時預覽。缺：版面自由度較低。</li>
+<li><b>PPTAgent</b>｜優：有學術論文背書（PPTAgent 為 EMNLP 2025，後續的 DeepPresenter 為 ACL 2026），提供可在 coding agent 裡用的 skill〔REF：<a href="https://github.com/icip-cas/PPTAgent">README</a>〕。缺：建議搭配的視覺審查模型走第三方 token 方案。</li>
+</ul></details>
+
+<details><summary>選法與限制</summary>
+<ul>
+<li>「最多人使用」以 GitHub stars 代替；stars 不等於實際使用人數〔AI likely：有人只收藏不使用，也可能被行銷灌大〕。</li>
+<li>「論壇討論量」原本要算 Hacker News＋Reddit，但 Reddit 對自動查詢回應 HTTP 403〔OBS：Claude 2026-12-12 <code>reddit.com/search.json</code>〕，改用 HN＋GitHub Issues／Discussions。GitHub 討論串偏向使用者回報問題，不完全等於社群熱度。</li>
+<li>候選池排除：純翻譯工具（如 PDFMathTranslate）、純 PDF 解析器（MinerU、docling、marker）、通用文件轉換器（pandoc、Quarto）、通用 AI 助理（khoj、AnythingLLM）。</li>
+<li>中文社群（知乎、小紅書、V2EX）沒有納入，對中文工具（gpt_academic、ai4paper 等）可能低估。</li>
+</ul></details>
+
+<footer>2026-12-12 查詢。數字會隨時間變動，引用前請回各 repo 確認。</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>耳內 EEG 與新型神經介面：三篇論文導讀</title>
+<meta name="description" content="三篇 Nature 系列論文導讀：無線乾電極耳內 EEG 偵測瞌睡、耳內 EEG＋汗液乳酸整合感測、術中顱腦損傷監測的軟性水凝膠神經介面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+main{max-width:920px}
+.tbl{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.8rem}
+.paper{margin-top:22px}
+.paper h3{margin:0 0 .2em;font-size:1.1rem}
+.paper .cite{color:var(--muted);font-size:.85rem;margin:0 0 .7em}
+.paper .one{font-weight:500;margin:.2em 0 .6em}
+details{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:500}
+details ul{margin:.5em 0 .2em;padding-left:1.2em}
+.cl{color:var(--muted);font-size:.78rem}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← 回首頁</a>
+<h1>耳內 EEG 與新型神經介面：三篇論文導讀</h1>
+<p class="lead">三篇都在解決同一件事：讓神經訊號量測更貼身、更不打擾人，從耳道裡的乾電極一路做到手術中直接貼在大腦皮質上的軟性介面〔AI likely：依三篇摘要歸納〕。</p>
+
+<div class="tbl"><table>
+<thead><tr><th></th><th>① 無線耳內 EEG 偵測瞌睡</th><th>② 耳內 EEG＋汗液乳酸</th><th>③ 術中軟性水凝膠神經介面</th></tr></thead>
+<tbody>
+<tr><th>期刊／年份</th><td>Nature Communications, 2024</td><td>Nature Biomedical Engineering, 2023</td><td>Nature Biomedical Engineering, 2026</td></tr>
+<tr><th>量測位置</th><td>耳道（乾電極耳塞）</td><td>耳道（貼在通用耳機上的軟性陣列）</td><td>大腦皮質表面（開顱手術中）</td></tr>
+<tr><th>量什麼</th><td>EEG、EOG、肌電（ExG）</td><td>EEG、EOG、皮膚電活動＋汗液乳酸</td><td>接觸壓力、溫度、SSEP、ECoG</td></tr>
+<tr><th>受試對象</th><td>9 位受試者、35 小時資料</td><td>5 位健康受試者（運動實驗）</td><td>兔子腦腫瘤切除模型</td></tr>
+<tr><th>代表數字</th><td>沒看過的新使用者也有 93.3% 準確率</td><td>運動後立即狀態分類約 88–90%</td><td>壓力超過 80 kPa 造成不可逆損傷</td></tr>
+</tbody></table></div>
+<p class="cl">表內數字出處見下方各篇〔OBS：Claude 2026-12-12 以 PyMuPDF 抽取三篇 PDF 全文並核對頁碼〕。</p>
+
+<section class="paper panel">
+<h3>① Wireless ear EEG to monitor drowsiness</h3>
+<p class="cite">Kaveh R., Schwendeman C., Pu L., Arias A. C., Muller R.（UC Berkeley）· <i>Nature Communications</i> 15:6520 (2024) · <a href="https://doi.org/10.1038/s41467-024-48682-7">doi:10.1038/s41467-024-48682-7</a></p>
+<p class="one">一句話：用不需要塗膠、不必為每個人客製（分大中小號）的乾電極耳塞，加上無線量測板，離線分類瞌睡，準確率和濕電極系統相當〔OBS：PDF p.1 摘要〕。</p>
+<details open><summary>重點</summary>
+<ul>
+<li><b>要解決的問題</b>：駕駛、飛行員等瞌睡會出人命；車內攝影機會被墨鏡擋住，現有穿戴式腦波多半要濕電極、設備笨重〔OBS：PDF p.1〕。</li>
+<li><b>方法</b>：3D 列印耳塞，表面依序鍍銅、鎳、金做成可重複使用的乾電極〔OBS：PDF p.3–4〕；量測板 WANDmini 可錄 64 通道、取樣 1 kSps、整機約 46 mW，一顆 550 mAh 電池約可用 44 小時〔OBS：PDF p.6〕。受試者不清潔皮膚、不加凝膠，模擬日常配戴〔OBS：PDF p.9〕。</li>
+<li><b>資料</b>：9 位受試者共 35 小時，34 次試驗裡記到 65 次瞌睡事件〔OBS：PDF p.1、p.7〕。</li>
+<li><b>結果</b>：SVM 分類器對看過的使用者準確率 93.2%，對完全沒看過的新使用者 93.3%〔OBS：PDF p.1、p.3〕，表示用族群資料訓練、新人戴上就能用是可行的〔AI likely：leave-one-user-out 結果未下降〕。</li>
+<li><b>限制與下一步</b>：分類是離線做的；作者提到下一步要把分類器做進晶片即時運算、並把硬體縮小到一對耳機裡〔OBS：PDF p.8〕。樣本只有 9 人〔AI likely：推廣到更大族群前仍需驗證〕。</li>
+</ul></details>
+</section>
+
+<section class="paper panel">
+<h3>② In-ear integrated sensor array for the continuous monitoring of brain activity and of lactate in sweat</h3>
+<p class="cite">Xu Y., De la Paz E., … Mercier P., Xu S., Wang J., Cauwenberghs G.（UC San Diego）· <i>Nature Biomedical Engineering</i> 7:1307–1320 (2023) · <a href="https://doi.org/10.1038/s41551-023-01095-1">doi:10.1038/s41551-023-01095-1</a></p>
+<p class="one">一句話：在耳機套上貼一圈可拉伸的感測陣列，同時量腦波和耳道汗液裡的乳酸，看運動時「腦」和「身體代謝」怎麼一起變化〔OBS：PDF p.1 摘要〕。</p>
+<details open><summary>重點</summary>
+<ul>
+<li><b>要解決的問題</b>：腦部狀態與代謝指標（如乳酸）通常分開量，難以觀察兩者的即時互動〔OBS：PDF p.1–2〕。</li>
+<li><b>方法</b>：先測耳道內哪裡最會流汗，把電化學（乳酸）電極朝向耳屏一側，電生理電極朝向顳葉一側，降低互相干擾〔OBS：PDF p.2〕。電生理用 3 個耳內可拉伸銀電極，加上耳甲艇的參考電極與耳甲腔的 DRL 電極〔OBS：PDF p.2〕。</li>
+<li><b>訊號品質</b>：4 位受試者閉眼時 alpha 波功率上升，alpha 調變比 2.44 ± 0.66，作者評為與先前乾式耳內 EEG 研究相當（先前為 1.2 與 2.17）〔OBS：PDF p.4〕，數值上略高〔AI likely：2.44 大於兩個對照值〕。</li>
+<li><b>乳酸感測驗證</b>：另外做的感測器驗證中，汗液乳酸讀值和抽血乳酸計比對〔OBS：PDF p.4、p.6 圖說〕。</li>
+<li><b>運動實驗</b>：5 位健康受試者騎 20 分鐘腳踏車，同時量 EEG 與汗液乳酸〔OBS：PDF p.7〕。以 FBCSP 分類，「運動後立即」相對「運動前」平均準確率睜眼 88.02%、閉眼 90.26%，「完全放鬆後」只剩約 63–65%〔OBS：PDF p.8 Table 1〕，表示放鬆後腦波已接近運動前狀態，與作者引用的「運動後約 10 分鐘回到基線」文獻一致〔OBS：PDF p.7〕。</li>
+<li><b>限制</b>：受試者人數少（5 人），屬可行性驗證〔AI likely：未見大樣本或臨床族群〕；作者把長期健康監測、神經退化疾病偵測列為未來應用〔OBS：PDF p.1〕。</li>
+</ul></details>
+</section>
+
+<section class="paper panel">
+<h3>③ A soft bioelectronic system with a responsive hydrogel neural interface for direct force quantification and real-time intraoperative craniocerebral injury monitoring</h3>
+<p class="cite">Pang B., Yang G., … Wu C., Jiang X., Wu H.（華中科技大學、新加坡國立大學等）· <i>Nature Biomedical Engineering</i> (2026，2026-09-11 接受) · <a href="https://doi.org/10.1038/s41551-026-01814-4">doi:10.1038/s41551-026-01814-4</a></p>
+<p class="one">一句話：做一片可以貼在大腦皮質上的軟性感測片（SNIBS），手術中即時量壓力和神經訊號，告訴外科醫師「再壓下去就會造成永久傷害」〔OBS：PDF p.1 摘要〕。</p>
+<details open><summary>重點</summary>
+<ul>
+<li><b>要解決的問題</b>：開顱手術時器械會推壓周圍正常腦組織，目前沒有直接量化這些力量、即時判斷是否造成損傷的方法；常用的棉片只能緩衝，不能量測〔OBS：PDF p.1〕。</li>
+<li><b>關鍵材料</b>：溫度響應水凝膠微球界面（DTMH）——室溫 25 °C 吸水黏附、40 °C 脫水，約 10 秒內完成黏附切換，手術中黏得牢、結束時加熱就能溫和剝離〔OBS：PDF p.3–4〕。</li>
+<li><b>量什麼</b>：接觸壓力、溫度、體感誘發電位（SSEP）、皮質腦電圖（ECoG）〔OBS：PDF p.1〕。</li>
+<li><b>結果</b>：兔子實驗中，壓力超過 80 kPa 時 SSEP 振幅衰減超過 50%、潛時延長超過 10%〔OBS：PDF p.3〕，Evans blue 染色與 MRI 證實為不可逆損傷〔OBS：PDF p.1〕；在兔子腦腫瘤切除模型中完成即時監測〔OBS：PDF p.1〕。</li>
+<li><b>限制</b>：目前只在動物模型驗證〔OBS：PDF p.1 摘要〕；要成為臨床手術安全標準，還需人體試驗與法規驗證〔AI likely：摘要以「有潛力建立安全標準」表述〕。它不是耳內 EEG，而是同屬「新型神經介面」的侵入式案例，可當對照組〔AI likely：量測位置與用途不同〕。</li>
+</ul></details>
+</section>
+
+<h2>三篇放在一起看</h2>
+<details open><summary>可以延伸討論的點</summary>
+<ul>
+<li><b>電極材料取捨</b>：① 用鍍金乾電極換取免保養與耐用；② 用可拉伸銀電極配合耳道形狀；③ 用溫控水凝膠解決「黏得牢又要剝得掉」〔AI likely：三篇材料設計目標不同〕。</li>
+<li><b>從單一訊號到多模態</b>：① 只用 ExG；② 加入汗液化學訊號；③ 同時量力學、溫度與電生理〔AI likely：依三篇量測項目比較〕。</li>
+<li><b>驗證規模都還小</b>：9 人、5 人、動物模型，下一步共同課題是更大樣本與真實場景驗證〔AI likely：依三篇受試對象〕。</li>
+</ul></details>
+
+<footer>本頁為導讀，以自己的話改寫各篇重點，未轉載原文圖表；細節請以原論文為準。</footer>
+</main>
+</body>
+</html>
