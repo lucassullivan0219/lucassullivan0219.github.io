@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="438.48pt" height="286.1875pt" viewBox="0 0 438.48 286.1875" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-22T02:24:28.004393</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 286.1875 
+L 438.48 286.1875 
+L 438.48 0 
+L 0 0 
+L 0 286.1875 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 11.317282 90.02254 
+L 155.422136 90.02254 
+L 155.422136 52.483082 
+L 11.317282 52.483082 
+z
+" clip-path="url(#pae6f5d2d47)" style="fill: #e93d82; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 155.422136 90.02254 
+L 274.823301 90.02254 
+L 274.823301 52.483082 
+L 155.422136 52.483082 
+z
+" clip-path="url(#pae6f5d2d47)" style="fill: #f76b15; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 274.823301 90.02254 
+L 427.162718 90.02254 
+L 427.162718 52.483082 
+L 274.823301 52.483082 
+z
+" clip-path="url(#pae6f5d2d47)" style="fill: #0090ff; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 13.375922 48.312031 
+L 13.375922 39.969929 
+L 272.76466 39.969929 
+L 272.76466 48.312031 
+" clip-path="url(#pae6f5d2d47)" style="fill: none; stroke: #b81b5c; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(70.082756 68.767703)">STEMI</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(74.290959 78.396121)">35%</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(181.318578 68.767703)">Non-STEMI ACS</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(206.043968 78.396121)">29%</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(321.873088 68.822987)">Non-Ischemic</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(341.91426 78.451404)">37%</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9.4px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b81b5c" x="143.070291" y="35.103703" transform="rotate(-0 143.070291 35.103703)">Acute Coronary Ischemia = 64% Combined</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1c2024" x="7.2" y="14.4195" transform="rotate(-0 7.2 14.4195)">Out-of-Hospital VF Etiology (Hidano et al., Resuscitation 2016; n = 430)</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 18.425647 208.684847 
+L 204.688235 208.684847 
+Q 213.003529 208.684847 213.003529 204.104869 
+L 213.003529 151.206131 
+Q 213.003529 146.626153 204.688235 146.626153 
+L 18.425647 146.626153 
+Q 10.110353 146.626153 10.110353 151.206131 
+L 10.110353 204.104869 
+Q 10.110353 208.684847 18.425647 208.684847 
+z
+" clip-path="url(#p7eb0837e68)" style="fill: #fff8fc; stroke: #f5cbdc; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 25.077882 197.005905 
+L 53.765647 197.005905 
+Q 60.002118 197.005905 60.002118 193.570921 
+L 60.002118 161.740079 
+Q 60.002118 158.305095 53.765647 158.305095 
+L 25.077882 158.305095 
+Q 18.841412 158.305095 18.841412 161.740079 
+L 18.841412 193.570921 
+Q 18.841412 197.005905 25.077882 197.005905 
+z
+" clip-path="url(#p7eb0837e68)" style="fill: #ffffff; stroke: #f5cbdc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 39.629647 184.181968 
+C 42.716986 184.181968 45.67829 183.506362 47.861368 182.303946 
+C 50.044446 181.101529 51.271059 179.470473 51.271059 177.769999 
+C 51.271059 176.069526 50.044446 174.43847 47.861368 173.236053 
+C 45.67829 172.033637 42.716986 171.358031 39.629647 171.358031 
+C 36.542309 171.358031 33.581004 172.033637 31.397926 173.236053 
+C 29.214848 174.43847 27.988235 176.069526 27.988235 177.769999 
+C 27.988235 179.470473 29.214848 181.101529 31.397926 182.303946 
+C 33.581004 183.506362 36.542309 184.181968 39.629647 184.181968 
+z
+" clip-path="url(#p7eb0837e68)" style="fill: #e93d82"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 232.544471 208.684847 
+L 418.807059 208.684847 
+Q 427.122353 208.684847 427.122353 204.104869 
+L 427.122353 151.206131 
+Q 427.122353 146.626153 418.807059 146.626153 
+L 232.544471 146.626153 
+Q 224.229176 146.626153 224.229176 151.206131 
+L 224.229176 204.104869 
+Q 224.229176 208.684847 232.544471 208.684847 
+z
+" clip-path="url(#p7eb0837e68)" style="fill: #fff7ed; stroke: #ffc182; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 239.196706 197.005905 
+L 267.884471 197.005905 
+Q 274.120941 197.005905 274.120941 193.570921 
+L 274.120941 161.740079 
+Q 274.120941 158.305095 267.884471 158.305095 
+L 239.196706 158.305095 
+Q 232.960235 158.305095 232.960235 161.740079 
+L 232.960235 193.570921 
+Q 232.960235 197.005905 239.196706 197.005905 
+z
+" clip-path="url(#p7eb0837e68)" style="fill: #ffffff; stroke: #ffc182; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 253.748471 186.013959 
+C 257.717906 186.013959 261.525298 185.145323 264.332112 183.599359 
+C 267.138927 182.053395 268.716 179.956323 268.716 177.769999 
+C 268.716 175.583676 267.138927 173.486604 264.332112 171.94064 
+C 261.525298 170.394676 257.717906 169.52604 253.748471 169.52604 
+C 249.779035 169.52604 245.971644 170.394676 243.164829 171.94064 
+C 240.358014 173.486604 238.780941 175.583676 238.780941 177.769999 
+C 238.780941 179.956323 240.358014 182.053395 243.164829 183.599359 
+C 245.971644 185.145323 249.779035 186.013959 253.748471 186.013959 
+z
+" clip-path="url(#p7eb0837e68)" style="fill: #ffefd6; stroke: #bd4e00; stroke-width: 2.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 257.074588 180.975984 
+C 258.618257 180.975984 260.09891 180.638181 261.190449 180.036973 
+C 262.281988 179.435764 262.895294 178.620236 262.895294 177.769999 
+C 262.895294 176.919762 262.281988 176.104235 261.190449 175.503026 
+C 260.09891 174.901818 258.618257 174.564015 257.074588 174.564015 
+C 255.530919 174.564015 254.050267 174.901818 252.958728 175.503026 
+C 251.867189 176.104235 251.253882 176.919762 251.253882 177.769999 
+C 251.253882 178.620236 251.867189 179.435764 252.958728 180.036973 
+C 254.050267 180.638181 255.530919 180.975984 257.074588 180.975984 
+z
+" clip-path="url(#p7eb0837e68)" style="fill: #ffffff; stroke: #bd4e00; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 18.425647 276.239514 
+L 204.688235 276.239514 
+Q 213.003529 276.239514 213.003529 271.659536 
+L 213.003529 218.760797 
+Q 213.003529 214.18082 204.688235 214.18082 
+L 18.425647 214.18082 
+Q 10.110353 214.18082 10.110353 218.760797 
+L 10.110353 271.659536 
+Q 10.110353 276.239514 18.425647 276.239514 
+z
+" clip-path="url(#p7eb0837e68)" style="fill: #f4faff; stroke: #acd8fc; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 25.077882 264.560571 
+L 53.765647 264.560571 
+Q 60.002118 264.560571 60.002118 261.125588 
+L 60.002118 229.294745 
+Q 60.002118 225.859762 53.765647 225.859762 
+L 25.077882 225.859762 
+Q 18.841412 225.859762 18.841412 229.294745 
+L 18.841412 261.125588 
+Q 18.841412 264.560571 25.077882 264.560571 
+z
+" clip-path="url(#p7eb0837e68)" style="fill: #ffffff; stroke: #acd8fc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 33.808941 255.400616 
+L 44.618824 255.400616 
+L 44.618824 235.248716 
+L 33.808941 235.248716 
+z
+" clip-path="url(#p7eb0837e68)" style="fill: #0090ff"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 232.544471 276.239514 
+L 418.807059 276.239514 
+Q 427.122353 276.239514 427.122353 271.659536 
+L 427.122353 218.760797 
+Q 427.122353 214.18082 418.807059 214.18082 
+L 232.544471 214.18082 
+Q 224.229176 214.18082 224.229176 218.760797 
+L 224.229176 271.659536 
+Q 224.229176 276.239514 232.544471 276.239514 
+z
+" clip-path="url(#p7eb0837e68)" style="fill: #fefbe9; stroke: #f3d768; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 239.196706 264.560571 
+L 267.884471 264.560571 
+Q 274.120941 264.560571 274.120941 261.125588 
+L 274.120941 229.294745 
+Q 274.120941 225.859762 267.884471 225.859762 
+L 239.196706 225.859762 
+Q 232.960235 225.859762 232.960235 229.294745 
+L 232.960235 261.125588 
+Q 232.960235 264.560571 239.196706 264.560571 
+z
+" clip-path="url(#p7eb0837e68)" style="fill: #ffffff; stroke: #f3d768; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 25.909412 167.923048 
+L 52.934118 167.923048 
+" clip-path="url(#p7eb0837e68)" style="fill: none; stroke: #b81b5c; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 25.909412 187.387952 
+L 52.934118 187.387952 
+" clip-path="url(#p7eb0837e68)" style="fill: none; stroke: #b81b5c; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 24.662118 240.057692 
+L 54.181412 240.057692 
+" clip-path="url(#p7eb0837e68)" style="fill: none; stroke: #8b8d98; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 24.662118 250.362641 
+L 54.181412 250.362641 
+" clip-path="url(#p7eb0837e68)" style="fill: none; stroke: #8b8d98; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 238.780941 251.49071 
+L 239.537846 251.475155 
+L 240.294751 251.447374 
+L 241.051656 251.399553 
+L 241.808561 251.320227 
+L 242.565466 251.193487 
+L 243.322371 250.998547 
+L 244.079276 250.710075 
+L 244.836181 250.299693 
+L 245.593086 249.738985 
+L 246.349991 249.004121 
+L 247.106896 248.081766 
+L 247.863801 246.975487 
+L 248.620706 245.711347 
+L 249.377611 244.341113 
+L 250.134516 242.941608 
+L 250.891421 241.60928 
+L 251.648326 240.450078 
+L 252.405231 239.565887 
+L 253.162136 239.039853 
+L 253.919041 238.923509 
+L 254.675946 239.228451 
+L 255.432851 239.924436 
+L 256.189756 240.944323 
+L 256.946661 242.194749 
+L 257.703566 243.570185 
+L 258.460471 244.967446 
+L 259.217376 246.297941 
+L 259.974281 247.495767 
+L 260.731186 248.520921 
+L 261.48809 249.358057 
+L 262.244995 250.012001 
+L 263.0019 250.501607 
+L 263.758805 250.85344 
+L 264.51571 251.096375 
+L 265.272615 251.257693 
+L 266.02952 251.360785 
+L 266.786425 251.424225 
+L 267.54333 251.461834 
+L 268.300235 251.483322 
+" clip-path="url(#p7eb0837e68)" style="fill: none; stroke: #1c2024; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b81b5c" x="67.070118" y="159.221091" transform="rotate(-0 67.070118 159.221091)">1. Ischemia &amp; Scar</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #60646c" x="67.070118" y="169.755039" transform="rotate(-0 67.070118 169.755039)">SUBSTRATE</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.6px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #1c2024" transform="translate(67.070118 185.541392)">Coronary occlusion slows conduction</text>
+    <text style="font-size: 7.6px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #1c2024" transform="translate(67.070118 194.956189)">&amp; creates heterogeneous border zones.</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #bd4e00" x="281.188941" y="159.221091" transform="rotate(-0 281.188941 159.221091)">2. Cardiomyopathies</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #60646c" x="281.188941" y="169.755039" transform="rotate(-0 281.188941 169.755039)">SUBSTRATE</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.6px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #1c2024" transform="translate(281.188941 185.986111)">HCM, DCM, ACM structural fibrosis</text>
+    <text style="font-size: 7.6px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #1c2024" transform="translate(281.188941 194.956189)">&amp; young-athlete sudden death.</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0060df" x="67.070118" y="226.775758" transform="rotate(-0 67.070118 226.775758)">3. Channelopathies</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #60646c" x="67.070118" y="237.309706" transform="rotate(-0 67.070118 237.309706)">TRIGGER + SUBSTRATE</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.6px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #1c2024" transform="translate(67.070118 253.096059)">Structurally normal heart: LQTS,</text>
+    <text style="font-size: 7.6px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #1c2024" transform="translate(67.070118 262.952606)">Brugada, CPVT (Na⁺/K⁺/Ca²⁺).</text>
+   </g>
+   <g id="patch_17">
+    <path d="M 253.748471 231.294013 
+Q 253.748471 233.872629 253.748471 234.438785 
+" style="fill: none; stroke: #e93d82; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 255.748471 230.438785 
+L 253.748471 234.438785 
+L 251.748471 230.438785 
+z
+" style="fill: #e93d82; stroke: #e93d82; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ad6b00" x="281.188941" y="226.775758" transform="rotate(-0 281.188941 226.775758)">4. External &amp; Reversible</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #60646c" x="281.188941" y="237.309706" transform="rotate(-0 281.188941 237.309706)">TRIGGER</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.6px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #1c2024" transform="translate(281.188941 253.116246)">Commotio cordis (T-wave impact),</text>
+    <text style="font-size: 7.6px; font-family: 'IBM Plex Sans', 'Segoe UI', 'Arial', 'DejaVu Sans', sans-serif; fill: #1c2024" transform="translate(281.188941 262.510856)">hyperkalemia, drugs; Idiopathic.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pae6f5d2d47">
+   <rect x="7.2" y="18.4195" width="424.08" height="82.030667"/>
+  </clipPath>
+  <clipPath id="p7eb0837e68">
+   <rect x="7.2" y="143.878167" width="424.08" height="135.109333"/>
+  </clipPath>
+ </defs>
+</svg>

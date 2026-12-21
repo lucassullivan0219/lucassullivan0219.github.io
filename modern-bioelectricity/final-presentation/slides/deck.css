@@ -1,0 +1,816 @@
+/* VF Final Presentation — 7-Layer Accordion Folder Deck (Radix Colors) */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  --slate-1: #fcfcfd;
+  --slate-2: #f9f9fb;
+  --slate-3: #f0f0f3;
+  --slate-4: #e8e8ec;
+  --slate-6: #d9d9e0;
+  --slate-9: #8b8d98;
+  --slate-11: #60646c;
+  --slate-12: #1c2024;
+  --desk: #e5e7ec;
+
+  /* Radix Section Tokens */
+  --sec-crimson-2: #fff8fc; --sec-crimson-3: #fdecf3; --sec-crimson-6: #f5cbdc; --sec-crimson-9: #e93d82; --sec-crimson-11: #b81b5c; --sec-crimson-fg: #ffffff;
+  --sec-orange-2:  #fff7ed; --sec-orange-3:  #ffefd6; --sec-orange-6:  #ffc182; --sec-orange-9:  #f76b15; --sec-orange-11:  #bd4e00; --sec-orange-fg:  #ffffff;
+  --sec-iris-2:    #f7f7fe; --sec-iris-3:    #edeeff; --sec-iris-6:    #d3d6fd; --sec-iris-9:    #5b5fe3; --sec-iris-11:    #4b4fd8; --sec-iris-fg:    #ffffff;
+  --sec-amber-2:   #fefbe9; --sec-amber-3:   #fff7c2; --sec-amber-6:   #f3d768; --sec-amber-9:   #ffc53d; --sec-amber-11:   #ad6b00; --sec-amber-fg:   #21201c;
+  --sec-blue-2:    #f4faff; --sec-blue-3:    #e6f4fe; --sec-blue-6:    #acd8fc; --sec-blue-9:    #0090ff; --sec-blue-11:    #0060df; --sec-blue-fg:    #ffffff;
+  --sec-teal-2:    #f3fbf9; --sec-teal-3:    #e0f8f3; --sec-teal-6:    #a1ded2; --sec-teal-9:    #12a594; --sec-teal-11:    #008573; --sec-teal-fg:    #ffffff;
+  --sec-grass-2:   #f4fcf4; --sec-grass-3:   #e6f8e7; --sec-grass-6:   #b7eac0; --sec-grass-9:   #46a758; --sec-grass-11:   #298238; --sec-grass-fg:   #ffffff;
+
+  --slide-w: 1600px;
+  --slide-h: 900px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--desk);
+  color: var(--slate-12);
+  font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-wrap {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.deck-viewport {
+  width: var(--slide-w);
+  height: var(--slide-h);
+  position: relative;
+  transform-origin: center center;
+  box-shadow: 0 22px 60px rgba(28, 32, 36, 0.16), 0 4px 14px rgba(28, 32, 36, 0.08);
+  border-radius: 14px;
+  background: #d8dce3;
+  overflow: hidden;
+}
+
+/* Individual Slides */
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  flex-direction: column;
+  background: #dfe3ea;
+  padding: 16px 20px 18px 20px;
+}
+.slide.active { display: flex; }
+
+/* ---------------- Accordion Multi-Layer Folder Binder ---------------- */
+.folder-rail {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  height: 54px;
+  padding: 0 12px;
+  align-items: end;
+  position: relative;
+  z-index: 5;
+}
+
+/* Subtle accordion sleeve stack edges behind the active tab */
+.folder-rail::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+  height: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.85));
+  border-radius: 10px 10px 0 0;
+  border: 1px solid rgba(28,32,36,0.08);
+  border-bottom: none;
+  z-index: 0;
+}
+
+.folder-tab {
+  position: relative;
+  z-index: 2;
+  height: 40px;
+  border-radius: 10px 10px 0 0;
+  border: 1.5px solid var(--tab-border);
+  border-bottom: none;
+  background: var(--tab-paper);
+  color: var(--slate-11);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 13px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 -2px 6px rgba(28, 32, 36, 0.05);
+  transition: transform 0.14s ease, height 0.14s ease, box-shadow 0.14s ease;
+  overflow: hidden;
+}
+
+/* Top color index stripe (like physical colored index stickers on accordion sleeves) */
+.folder-tab::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: var(--tab-accent);
+}
+
+.folder-tab:hover {
+  transform: translateY(-2px);
+}
+
+.folder-tab.is-past {
+  opacity: 0.78;
+}
+
+.folder-tab.is-active {
+  z-index: 20;
+  height: 50px;
+  background: var(--tab-accent);
+  color: var(--tab-fg);
+  border-color: var(--tab-accent);
+  box-shadow: 0 -4px 14px rgba(28, 32, 36, 0.14);
+  margin-bottom: -2px;
+  padding-top: 2px;
+}
+
+.folder-tab.is-active::before {
+  height: 0;
+}
+
+.tab-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.tab-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.tab-pips {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.tab-pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.32;
+}
+.tab-pip.on {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* Active Folder Sleeve Sheet */
+.folder-sheet {
+  flex: 1;
+  position: relative;
+  z-index: 10;
+  background: var(--sheet-bg, #ffffff);
+  border: 1.8px solid var(--sheet-border, var(--slate-6));
+  border-top: 4px solid var(--sheet-accent, var(--slate-12));
+  border-radius: 10px 10px 12px 12px;
+  box-shadow: 0 10px 26px rgba(28, 32, 36, 0.08), inset 0 1px 0 rgba(255,255,255,0.85);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 40px 20px 40px;
+  overflow: hidden;
+}
+
+/* Header inside Folder Sheet */
+.slide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1.2px solid var(--sheet-border, var(--slate-6));
+  margin-bottom: 22px;
+}
+
+.slide-title {
+  font-size: 27.5px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--slate-12);
+  letter-spacing: -0.018em;
+  max-width: 1250px;
+}
+
+.slide-kicker {
+  flex: none;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sheet-ink, var(--slate-11));
+  background: var(--sheet-tint, var(--slate-3));
+  border: 1px solid var(--sheet-border, var(--slate-6));
+  padding: 6px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  margin-top: 3px;
+}
+
+/* Body Layouts (All Guarantee >= 45-58% Meaningful Visual Area) */
+.slide-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.layout-split {
+  grid-template-columns: 0.84fr 1.16fr;
+}
+
+.layout-split-wide-visual {
+  grid-template-columns: 0.78fr 1.22fr;
+}
+
+.layout-video-plus-chart {
+  grid-template-columns: 0.88fr 1.12fr;
+}
+
+.layout-top-bottom-ecg {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 18px;
+}
+
+/* Text Column */
+.text-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.lead-line {
+  font-size: 17.5px;
+  line-height: 1.45;
+  color: var(--sheet-ink, var(--slate-11));
+  font-weight: 500;
+  padding-left: 14px;
+  border-left: 3px solid var(--sheet-accent, var(--slate-9));
+  margin-bottom: 4px;
+}
+
+.points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.points li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 18px;
+  line-height: 1.42;
+  color: var(--slate-12);
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--sheet-accent, var(--slate-12));
+}
+
+.pt-head {
+  font-weight: 700;
+  color: var(--slate-12);
+}
+
+.pt-body {
+  color: #2f343b;
+}
+
+/* Horizontal 3-column summary row for Top-Bottom ECG slide */
+.points-row {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.points-row li {
+  background: #ffffff;
+  border: 1.2px solid var(--sheet-border);
+  border-top: 3px solid var(--sheet-accent);
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-size: 16.5px;
+  line-height: 1.4;
+}
+
+.points-row .pt-head {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--sheet-ink);
+  font-size: 16.5px;
+}
+
+/* Visual Column */
+.visual-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px;
+  min-height: 0;
+}
+
+.figure-frame {
+  flex: 1;
+  min-height: 0;
+  background: #ffffff;
+  border: 1.2px solid var(--sheet-border, var(--slate-6));
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(28, 32, 36, 0.04);
+}
+
+.figure-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.layout-top-bottom-ecg .figure-frame {
+  padding: 12px 16px;
+}
+
+.layout-top-bottom-ecg .figure-frame img {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+
+/* Intro Video + Decay Curve Stack */
+.video-box {
+  background: #14171c;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--sheet-border);
+  position: relative;
+  flex: 1.18;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-box video {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  background: #0d0f12;
+}
+
+.video-cap {
+  background: rgba(20, 23, 28, 0.92);
+  color: #e4e7ec;
+  font-size: 12.5px;
+  padding: 6px 12px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.chart-compact {
+  flex: 0.92;
+  min-height: 0;
+  background: #ffffff;
+  border: 1.2px solid var(--sheet-border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-compact img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Footer */
+.slide-foot {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(28, 32, 36, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--slate-11);
+}
+
+.slide-source {
+  font-family: 'IBM Plex Sans', sans-serif;
+  max-width: 1320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slide-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  color: var(--sheet-ink, var(--slate-11));
+}
+
+/* ---------------- Cover Slide ---------------- */
+.slide-cover {
+  background: #f5f6f9;
+  padding: 28px 34px;
+}
+
+.cover-binder {
+  flex: 1;
+  background: #ffffff;
+  border: 1.8px solid var(--slate-6);
+  border-radius: 14px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(28, 32, 36, 0.08);
+}
+
+.cover-tabs-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  padding: 20px 36px 0 36px;
+  background: #eef0f5;
+  border-bottom: 1.5px solid var(--slate-6);
+}
+
+.cover-tab {
+  height: 44px;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 -2px 8px rgba(28, 32, 36, 0.07);
+}
+
+.cover-main {
+  padding: 54px 68px 24px 68px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.cover-course {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--sec-crimson-11);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.cover-title {
+  font-size: 62px;
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--slate-12);
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+}
+
+.cover-sub {
+  font-size: 24px;
+  line-height: 1.38;
+  color: var(--slate-11);
+  max-width: 720px;
+  margin-bottom: 42px;
+}
+
+.cover-author {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--slate-12);
+  padding-top: 20px;
+  border-top: 2px solid var(--slate-12);
+  display: inline-block;
+}
+
+.cover-index-card {
+  background: var(--slate-2);
+  border: 1.5px solid var(--slate-6);
+  border-radius: 12px;
+  padding: 24px 28px;
+}
+
+.cover-index-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--slate-11);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+.cover-index-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cover-index-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--slate-12);
+}
+
+.cover-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex: none;
+}
+
+.cover-index-time {
+  margin-left: auto;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13.5px;
+  color: var(--slate-11);
+  font-weight: 500;
+}
+
+.cover-ecg-band {
+  height: 112px;
+  background: #fffdf9;
+  border-top: 1.2px solid var(--slate-6);
+  padding: 8px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-ecg-band img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0.94;
+}
+
+/* ---------------- References Slide ---------------- */
+.refs-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 34px;
+  align-content: start;
+  overflow: hidden;
+}
+
+.refs-col {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.refs-col li {
+  font-size: 12.2px;
+  line-height: 1.36;
+  color: var(--slate-12);
+  padding-left: 4px;
+}
+
+/* ---------------- Floating Controls & Presenter Drawer ---------------- */
+.hud-bar {
+  position: fixed;
+  right: 18px;
+  bottom: 14px;
+  z-index: 200;
+  display: flex;
+  gap: 6px;
+  opacity: 0.25;
+  transition: opacity 0.18s ease;
+}
+.hud-bar:hover { opacity: 1; }
+
+.hud-btn {
+  background: rgba(28, 32, 36, 0.86);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  cursor: pointer;
+}
+.hud-btn:hover { background: #1c2024; }
+
+.presenter-drawer {
+  position: fixed;
+  right: 18px;
+  bottom: 54px;
+  width: 460px;
+  max-height: 62vh;
+  background: rgba(20, 23, 28, 0.95);
+  color: #f0f2f5;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 12px;
+  padding: 16px 18px;
+  z-index: 220;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 18px 44px rgba(0,0,0,0.35);
+}
+.presenter-drawer.open { display: flex; }
+
+.pd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  padding-bottom: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+}
+
+.pd-timer {
+  font-size: 18px;
+  font-weight: 700;
+  color: #7ee2b8;
+}
+
+.pd-controls {
+  display: flex;
+  gap: 6px;
+}
+.pd-controls button {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.pd-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: #9ea6b2;
+}
+
+.pd-script {
+  overflow-y: auto;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #edf0f5;
+  white-space: pre-wrap;
+}
+
+/* Overview Grid Modal (G key) */
+.grid-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 23, 28, 0.92);
+  z-index: 300;
+  display: none;
+  flex-direction: column;
+  padding: 28px 36px;
+  overflow-y: auto;
+}
+.grid-modal.open { display: flex; }
+
+.grid-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  margin-bottom: 18px;
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.grid-card {
+  background: #232830;
+  border: 1.5px solid #39404d;
+  border-top: 5px solid var(--card-accent, #8b8d98);
+  border-radius: 10px;
+  padding: 14px;
+  color: #eef1f5;
+  cursor: pointer;
+  text-align: left;
+}
+.grid-card:hover { border-color: #ffffff; }
+.grid-card.cur { outline: 2px solid #ffffff; }
+.gc-idx { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #9ea6b2; margin-bottom: 6px; }
+.gc-title { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.gc-badge { margin-top: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7ee2b8; }
+
+/* ---------------- Blind Visual QA Mode (?blind=1) ---------------- */
+body.blind-mode .slide-title,
+body.blind-mode .slide-kicker,
+body.blind-mode .text-col,
+body.blind-mode .points-row,
+body.blind-mode .slide-foot,
+body.blind-mode .tab-label,
+body.blind-mode .video-cap,
+body.blind-mode .hud-bar {
+  visibility: hidden !important;
+}
+
+/* ---------------- Print / 16:9 PDF Export ---------------- */
+@media print {
+  @page {
+    size: 16in 9in;
+    margin: 0;
+  }
+  html, body {
+    width: 1600px !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  .stage-wrap {
+    position: static !important;
+    display: block !important;
+  }
+  .deck-viewport {
+    width: 1600px !important;
+    height: auto !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+  .slide {
+    position: relative !important;
+    display: flex !important;
+    width: 1600px !important;
+    height: 900px !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .slide:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  .hud-bar, .presenter-drawer, .grid-modal {
+    display: none !important;
+  }
+}
