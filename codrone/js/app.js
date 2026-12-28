@@ -1,6 +1,6 @@
 /* CoDrone site: tab routing, shared connection button, Probe tab, Fly tab, flow-diagram zoom, photo lightbox.
    Fly tab starts in DRY (nothing is sent to the drone except read-only Requests). WET needs a connection and a
-   confirmation, and goes back to DRY on every page load and every connection loss (PGD-0038, PGD-0085). */
+   confirmation, and goes back to DRY on every page load and every connection loss. */
 (function () {
   'use strict';
   var P = window.CDPacket, L = window.CDLink;
@@ -155,7 +155,7 @@
       $('f-state').textContent = s.airborne ? (s.flight === '-' ? 'AIRBORNE' : s.flight) : (s.flight === '-' ? 'GROUND' : s.flight);
       $('f-lim').textContent = s.limit + '%';
       $('btn-takeoff').disabled = s.airborne; $('btn-land').disabled = !s.airborne;
-      $('f-mode-dry').disabled = false; $('f-mode-wet').disabled = s.airborne && s.mode === 'WET';
+      $('f-mode-dry').disabled = $('f-mode-wet').disabled = s.airborne;   // no DRY/WET switch in flight: LAND first
     }
 
     /* ---- sending ---- */
@@ -200,15 +200,15 @@
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { stopBtn.addEventListener(ev, stopCancel); });
 
     /* ---- DRY / WET ---- */
-    $('f-mode-dry').addEventListener('click', function () { if (s.mode !== 'DRY') { s.mode = 'DRY'; ui(); } });
+    $('f-mode-dry').addEventListener('click', function () { if (!s.airborne && s.mode !== 'DRY') { s.mode = 'DRY'; ui(); } });
     $('f-mode-wet').addEventListener('click', function () {
-      if (s.mode === 'WET') return;
+      if (s.airborne || s.mode === 'WET') return;
       if (!L.connected) { out.textContent = 'WET needs a linked controller. Press CONNECT first.'; return; }
       $('wetmodal').classList.add('show');
     });
     $('wet-no').addEventListener('click', function () { $('wetmodal').classList.remove('show'); });
     $('wet-yes').addEventListener('click', function () {
-      $('wetmodal').classList.remove('show'); if (!L.connected) return; s.mode = 'WET'; ui(); out.textContent = 'WET: packets go to the drone.';
+      $('wetmodal').classList.remove('show'); if (!L.connected || s.airborne) return; s.mode = 'WET'; ui(); out.textContent = 'WET: packets go to the drone.';
     });
     $('f-limit').addEventListener('input', function () {
       var v = Math.round(+this.value / 10) * 10; v = Math.max(LIM_MIN, Math.min(LIM_MAX, v));

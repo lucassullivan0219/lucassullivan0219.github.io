@@ -20,20 +20,18 @@
     if (/✗|沒有回覆|沒有回應/.test(x)) t.push('沒回覆');
     if (/PAIR|無線參數|HW2000|nRF24/.test(x)) t.push('無線電');
     if (/OTG|庫存|100Y/.test(x)) t.push('採買');
-    if (e.card) t.push('有卡片');
     return t;
   }
   function logRow(e, i) {
     var d = document.createElement('div'); d.className = 'log-row'; d.dataset.st = rowSt(e); d.id = 'log-' + i;
     var tg = '<div class="rtags">' + logTags(e).map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>';
-    var card = e.card ? '<div class="small muted">卡片 ' + e.card + '（在私人 repo pentadrone）</div>' : '';
-    d.innerHTML = '<time>' + when(e.t) + '</time><span class="mark"></span><div><b>' + e.title + '</b>：' + e.body + ' <span class="t obs" title="' + e.src.replace(/"/g, '&quot;') + '">OBS</span>' + tg + card + '</div>';
+    d.innerHTML = '<time>' + when(e.t) + '</time><span class="mark"></span><div><b>' + e.title + '</b>：' + e.body + ' <span class="t obs" title="' + e.src.replace(/"/g, '&quot;') + '">OBS</span>' + tg + '</div>';
     return d;
   }
   var rl = $('#runlog-list'), rows = [];
   LOG.map(function (e, i) { return [e, i]; }).reverse().forEach(function (p) {
     var e = p[0], r = logRow(e, p[1]); rl.appendChild(r);
-    rows.push({ el: r, date: when(e.t).split(' ')[0], tags: logTags(e), text: (e.t + ' ' + e.title + ' ' + e.body + ' ' + e.src + ' ' + (e.card || '')).replace(/<[^>]+>/g, '').toLowerCase() });
+    rows.push({ el: r, date: when(e.t).split(' ')[0], tags: logTags(e), text: (e.t + ' ' + e.title + ' ' + e.body + ' ' + e.src).replace(/<[^>]+>/g, '').toLowerCase() });
   });
   if (LOG.length) $('#log-hint').textContent = LOG.length + ' 筆，最新 ' + when(LOG[LOG.length - 1].t);
   function tagBar(box, list, onchange) {
@@ -98,12 +96,12 @@
 
   /* ---------- claim tags: classify by text, link to the source ---------- */
   var KIND = { REF: 'ref', OBS: 'obs', SIM: 'sim', MINE: 'mine', AI: 'ai', AGREED: 'agreed', OPEN: 'open' };
-  var LOGKEY = [[/PROBE|探測|PAIR/, 'PGD-0095'], [/WebSearch/, 'PGD-0088'], [/pdftotext|metadata|套件|gh api/, 'PGD-0097'], [/開箱|拍攝|照片/, 'PGD-0086'], [/test\.html/, 'PGD-0092']];
+  var LOGKEY = [[/PROBE|探測|PAIR/, 'n95'], [/WebSearch/, 'n88'], [/pdftotext|metadata|套件|gh api/, 'n97'], [/開箱|拍攝|照片/, 'n86'], [/test\.html/, 'n92']];
   function cardLog(t) {
-    var m = /PGD-\d{4}/.exec(t), card = m && m[0];
-    if (!card) for (var k = 0; k < LOGKEY.length; k++) if (LOGKEY[k][0].test(t)) { card = LOGKEY[k][1]; break; }
+    var card = null;
+    for (var k = 0; k < LOGKEY.length; k++) if (LOGKEY[k][0].test(t)) { card = LOGKEY[k][1]; break; }
     if (!card) return null;
-    for (var i = 0; i < LOG.length; i++) if (LOG[i].card === card) return 'log-' + i; return null;
+    for (var i = 0; i < LOG.length; i++) if (LOG[i].key === card) return 'log-' + i; return null;
   }
   function linkTags(root) {
     $$('.t', root).forEach(function (t) {
