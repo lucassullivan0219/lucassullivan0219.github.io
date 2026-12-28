@@ -11,6 +11,8 @@
   function emit(ev, a) { (listeners[ev] || []).forEach(function (f) { try { f(a); } catch (e) { console.error(e); } }); }
 
   function support() {
+    // Android Chrome's own Web Serial may list only Bluetooth ports, so the USB controller would never show up there
+    if (/Android/i.test(navigator.userAgent) && 'usb' in navigator) return { ok: true, how: 'webusb', text: 'WebUSB + polyfill' };
     if ('serial' in navigator) return { ok: true, how: 'web-serial', text: 'Web Serial (native)' };
     if ('usb' in navigator) return { ok: true, how: 'webusb', text: 'WebUSB + polyfill' };
     return { ok: false, how: 'none', text: 'No Web Serial / WebUSB in this browser (use desktop or Android Chrome; iPhone cannot)' };

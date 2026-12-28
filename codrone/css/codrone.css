@@ -43,7 +43,7 @@ code,.mono{font-family:var(--font-mono);font-size:.88em}
 .chip[data-st=done]::before{content:"完";width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;font:700 10px/1 var(--font-body);color:var(--red-text);box-shadow:inset 0 0 0 1.5px var(--red)}
 .chip[data-st=now]{background:var(--lacq-red);box-shadow:inset 0 0 0 1px var(--red)}
 .chip[data-st=now]::before{content:"";width:6px;height:6px;background:var(--red);box-shadow:0 0 6px var(--red);animation:pulse 1.6s ease-in-out infinite}
-.chip[data-st=todo]{color:var(--muted);background:#060607;box-shadow:inset 0 2px 4px rgba(0,0,0,.9),inset 0 -1px 0 rgba(255,255,255,.07)}
+.chip[data-st=todo],.chip[data-st=parked]{color:var(--muted);background:#060607;box-shadow:inset 0 2px 4px rgba(0,0,0,.9),inset 0 -1px 0 rgba(255,255,255,.07)}
 .chip[data-st=open]{color:var(--paper);background-image:radial-gradient(rgba(236,232,225,.2) 1px,transparent 1.4px);background-size:5px 5px;outline:1px dashed var(--muted);outline-offset:-1px;clip-path:none}
 @keyframes pulse{50%{opacity:.35}}
 /* top-level blocks */
@@ -74,10 +74,11 @@ details.step>summary:hover{background:rgba(236,232,225,.03)}
 .step[data-st=done] .mark{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--red)}
 .step[data-st=done] .mark::after{content:"完";position:absolute;inset:0;display:grid;place-items:center;font:700 9.5px/1 var(--font-body);color:var(--red-text)}
 .step[data-st=now] .mark{background:var(--red);animation:breathe 1.8s ease-in-out infinite}
-.step[data-st=todo] .mark{width:14px;height:14px;background:#060607;box-shadow:inset 0 2px 3px rgba(0,0,0,.9),inset 0 -1px 0 rgba(255,255,255,.08)}
+.step[data-st=todo] .mark,.step[data-st=parked] .mark{width:14px;height:14px;background:#060607;box-shadow:inset 0 2px 3px rgba(0,0,0,.9),inset 0 -1px 0 rgba(255,255,255,.08)}
 .step[data-st=open] .mark{outline:1.5px dashed var(--muted);outline-offset:-2px}
 .step[data-st=now]{background:linear-gradient(90deg,rgba(42,11,17,.9),rgba(42,11,17,.25) 70%,transparent)}
 @keyframes breathe{0%,100%{opacity:1;box-shadow:0 0 10px var(--red)}50%{opacity:.35;box-shadow:0 0 2px var(--red)}}
+.step[data-st=parked] .ttl b{color:var(--muted)}
 .step .n{font:500 12px var(--font-body);color:var(--muted)}
 .step .ttl{min-width:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .step .ttl b{font-weight:500}

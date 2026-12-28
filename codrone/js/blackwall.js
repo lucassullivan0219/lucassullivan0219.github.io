@@ -1,6 +1,6 @@
 /* Copied from the PDK lab guide (button-preview/blackwall.js, v8) 2026-11-27; the only change: the 2D loop and its resize listener stop when the canvas is removed from the page (hover use).
    Blackwall effects, v6 cloth (2026-11-27: bigger softer points, less white, jittering blue-violet misregistration); v5 (2026-11-26 23:57; v4 2026-11-26 23:40), after Lucas's description, his 6 screenshots
-   (zettelkasten/media/BCI-20261126-2255-blackwall-ref-*.png) and his notes on v3:
+   and his notes on v3:
    - cyberspace (cloth, wall, floor): a warped cloth of light points on a grid that only jitters,
      plus a second, irregular group (2x the grid of v4) riding one shared flow field, arcing out along the
      surface normal with short motion streaks.
