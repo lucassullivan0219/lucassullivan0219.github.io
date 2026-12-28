@@ -146,6 +146,9 @@
     window.addEventListener('keydown', function (e) { if (!s.tabOn) return; var k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (/^(w|a|s|d|ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(k)) { s.keys[k] = true; e.preventDefault(); } });
     window.addEventListener('keyup', function (e) { var k = e.key.length === 1 ? e.key.toLowerCase() : e.key; delete s.keys[k]; });
 
+    /* In WET the drone's own State decides too: after LAND it is still in the air for a while, or the packet got lost. */
+    function flying() { return s.airborne || (s.mode === 'WET' && /^(START|TAKEOFF|FLIGHT|LANDING|FLIP|REVERSE)$/.test(s.flight)); }
+
     /* ---- status band ---- */
     function ui() {
       $('f-mode-dry').setAttribute('aria-pressed', s.mode === 'DRY'); $('f-mode-wet').setAttribute('aria-pressed', s.mode === 'WET');
@@ -154,8 +157,8 @@
       $('f-alt').textContent = s.alt === null ? '--' : s.alt + ' cm';
       $('f-state').textContent = s.airborne ? (s.flight === '-' ? 'AIRBORNE' : s.flight) : (s.flight === '-' ? 'GROUND' : s.flight);
       $('f-lim').textContent = s.limit + '%';
-      $('btn-takeoff').disabled = s.airborne; $('btn-land').disabled = !s.airborne;
-      $('f-mode-dry').disabled = $('f-mode-wet').disabled = s.airborne;   // no DRY/WET switch in flight: LAND first
+      $('btn-takeoff').disabled = flying(); $('btn-land').disabled = !(s.airborne || s.mode === 'WET');   // in WET, LAND can always be sent again
+      $('f-mode-dry').disabled = $('f-mode-wet').disabled = flying();   // no DRY/WET switch in flight: LAND first
     }
 
     /* ---- sending ---- */
@@ -177,11 +180,11 @@
     }, 700);
 
     $('btn-takeoff').addEventListener('click', function () {
-      if (s.airborne) return;
+      if (flying()) return;
       s.airborne = true; zero(); emitPacket(P.takeoff(), 'TAKE OFF'); ui();
     });
     $('btn-land').addEventListener('click', function () {
-      if (!s.airborne) return;
+      if (!s.airborne && s.mode !== 'WET') return;
       s.airborne = false; zero(); emitPacket(P.landing(), 'LAND'); ui();
     });
     // HOLD TO STOP: 0.6 s press
@@ -200,7 +203,7 @@
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { stopBtn.addEventListener(ev, stopCancel); });
 
     /* ---- DRY / WET ---- */
-    $('f-mode-dry').addEventListener('click', function () { if (!s.airborne && s.mode !== 'DRY') { s.mode = 'DRY'; ui(); } });
+    $('f-mode-dry').addEventListener('click', function () { if (!flying() && s.mode !== 'DRY') { s.mode = 'DRY'; ui(); } });
     $('f-mode-wet').addEventListener('click', function () {
       if (s.airborne || s.mode === 'WET') return;
       if (!L.connected) { out.textContent = 'WET needs a linked controller. Press CONNECT first.'; return; }

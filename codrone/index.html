@@ -83,9 +83,9 @@
       <tr><th>項目</th><th>規格</th></tr>
       <tr><td>版面</td><td>橫放。左搖桿 THROTTLE · YAW，右搖桿 PITCH · ROLL（Mode 2）。上方紅漆狀態帶：DRY/WET、LINK、BAT、ALT、STATE、LIMIT。中間欄：HOLD TO STOP、TAKE OFF、LAND、封包顯示（和原規格「右上停止」不同，第一版先放中間，手指不會被搖桿擋到）。</td></tr>
       <tr><td>美編</td><td>黑漆肋紋底、全英文、紅色只給停止、警告和狀態帶。</td></tr>
-      <tr><td>DRY / WET</td><td>每次打開是 DRY，只顯示要送的封包；切 WET 要連上遙控器，並按確認清單。飛行中不能切回 DRY，要先 LAND。</td></tr>
+      <tr><td>DRY / WET</td><td>每次打開是 DRY，只顯示要送的封包；切 WET 要連上遙控器，並按確認清單。飛行中不能切回 DRY，要先 LAND，等無人機回報已落地才解鎖。</td></tr>
       <tr><td>起飛前</td><td>沒按 TAKE OFF 之前，搖桿不送任何控制封包，避免在地上誤推油門。</td></tr>
-      <tr><td>安全</td><td>放開搖桿＝送中立值（原地懸停）；LAND 按一下；HOLD TO STOP 長按 0.6 秒，送「停止事件」加「停止指令」；網頁切到背景或離開 FLY 分頁＝送降落；USB 斷線＝全螢幕紅色警告。</td></tr>
+      <tr><td>安全</td><td>放開搖桿＝送中立值（原地懸停）；LAND 按一下，WET 時可以重複按；HOLD TO STOP 長按 0.6 秒，送「停止事件」加「停止指令」；網頁切到背景或離開 FLY 分頁＝送降落；USB 斷線＝全螢幕紅色警告。</td></tr>
       <tr><td>速度上限</td><td>20%–100%，一格 10%，預設 50%；飛行中只能調低。搖桿推到底送「上限 × 100」，因為廠商 API 範圍是 −100 到 100。<span class="t ref" title="TI 的 CoDrone EDU 入門文件">REF</span> 原定案寫「上限 × 127」，我改成 100 以免超出廠商範圍，待你確認。<span class="t">OPEN</span></td></tr>
       <tr><td>其他</td><td>連線期間螢幕常亮（Wake Lock）；每 0.7 秒唯讀詢問電量和高度。</td></tr>
     </table></div>
@@ -467,12 +467,12 @@ flowchart LR
 <div class="lb" id="lb" hidden><img id="lbimg" alt=""><button type="button" id="lbclose">關閉 Esc</button></div>
 <script src="js/packet.js?v=4f5dd7de"></script>
 <script src="js/link.js?v=6d58efd6"></script>
-<script src="js/data.js?v=5d50d752"></script>
+<script src="js/data.js?v=a7a03faa"></script>
 <script src="js/status.js?v=d62ffbd8"></script>
 <script src="js/derive.js?v=1f399de9"></script>
 <script src="js/neon.js?v=47c6fdff"></script>
 <script src="js/blackwall.js?v=c8aed36f"></script>
 <script src="js/site.js?v=86a9fb93"></script>
-<script src="js/app.js?v=c07f8f51"></script>
+<script src="js/app.js?v=b0a82ce2"></script>
 </body>
 </html>
