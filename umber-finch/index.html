@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Anthropic Umber Finch 事件深度調查檔案（2026-12）</title>
+  <meta name="description" content="Anthropic Umber Finch 事件（2026-12）一手深度調查：一頁圖文全貌、最早首發與 X 爆文及官方回應逐字原文與台灣繁中翻譯、異同比對、62 個可點開英文專有名詞卡與段落直連知識地圖。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Anthropic Umber Finch 事件深度調查檔案（2026-12）" />
+  <meta property="og:description" content="完整收錄三大一手逐字原文與台灣繁中翻譯、數字迷霧拆解、62 個英文專有名詞點擊解釋卡，以及每則資訊直連原文段落的完整地圖。" />
+  <meta property="og:url" content="https://lucassullivan0219.github.io/umber-finch/" />
+  <meta property="og:image" content="https://lucassullivan0219.github.io/umber-finch/umber-finch-card-9x16.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --content: #f1f5f9;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --muted-foreground: #475569;
+      --link: #0284c7;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --background: #0b0c10;
+        --foreground: #f1f5f9;
+        --card: #12151f;
+        --card-border: #202636;
+        --content: #181c28;
+        --border: #2c3448;
+        --primary: #60a5fa;
+        --primary-foreground: #0b0f19;
+        --muted-foreground: #94a3b8;
+        --link: #38bdf8;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+      }
+    }
+    :root[data-theme="dark"] {
+      --background: #0b0c10;
+      --foreground: #f1f5f9;
+      --card: #12151f;
+      --card-border: #202636;
+      --content: #181c28;
+      --border: #2c3448;
+      --primary: #60a5fa;
+      --primary-foreground: #0b0f19;
+      --muted-foreground: #94a3b8;
+      --link: #38bdf8;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 108px;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      overflow-x: hidden;
+      line-height: 1.68;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Interactive English technical term chip */
+    button.term-btn {
+      display: inline;
+      padding: 0 3px;
+      margin: 0 1px;
+      border: none;
+      border-bottom: 1.5px dashed color-mix(in srgb, var(--primary) 75%, transparent);
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+      color: var(--foreground);
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      font-weight: 500;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      text-align: left;
+      vertical-align: baseline;
+    }
+    button.term-btn:hover,
+    button.term-btn:focus-visible {
+      background: color-mix(in srgb, var(--primary) 24%, transparent);
+      border-bottom-style: solid;
+      outline: none;
+    }
+    button.term-btn::after {
+      content: "ⓘ";
+      font-size: 0.72em;
+      margin-left: 2px;
+      color: var(--primary);
+      opacity: 0.85;
+      vertical-align: super;
+    }
+
+    /* Citation jump pill */
+    button.cite-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      border: 1px solid color-mix(in srgb, var(--link) 45%, var(--border));
+      background: color-mix(in srgb, var(--link) 11%, transparent);
+      color: var(--link);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      min-height: 30px;
+    }
+    button.cite-pill:hover,
+    button.cite-pill:active {
+      background: color-mix(in srgb, var(--link) 22%, transparent);
+      transform: translateY(-1px);
+    }
+
+    /* Paragraph target highlight pulse */
+    @keyframes targetFlash {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 65%, transparent); background: color-mix(in srgb, var(--primary) 22%, var(--card)); }
+      55% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 15%, transparent); background: color-mix(in srgb, var(--primary) 14%, var(--card)); }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+    .para-highlight {
+      animation: targetFlash 2.6s ease-out;
+      border-color: var(--primary) !important;
+    }
+
+    /* Term card & glossary modal (rock-solid across mobile WebViews, browsers, and auto-height iframes) */
+    .sheet-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.62);
+      padding: 40px 12px 48px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
+    }
+    .sheet-backdrop.open {
+      display: block;
+    }
+    .sheet-backdrop.anchored-mode {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0 12px;
+      overflow: visible;
+    }
+    .sheet-panel {
+      display: block;
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      max-height: none;
+      margin: 0 auto;
+      border-radius: 16px;
+      box-sizing: border-box;
+      animation: cardPopIn 0.16s ease-out;
+    }
+    #glossary-modal-panel {
+      max-width: 640px;
+    }
+    #glossary-list {
+      max-height: 460px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    @keyframes cardPopIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Soft tinted callout helpers */
+    .tint-primary { background: color-mix(in srgb, var(--primary) 10%, var(--card)); border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
+    .tint-warning { background: color-mix(in srgb, var(--warning) 12%, var(--card)); border-color: color-mix(in srgb, var(--warning) 40%, var(--border)); }
+    .tint-error   { background: color-mix(in srgb, var(--error) 10%, var(--card)); border-color: color-mix(in srgb, var(--error) 35%, var(--border)); }
+    .tint-success { background: color-mix(in srgb, var(--success) 10%, var(--card)); border-color: color-mix(in srgb, var(--success) 35%, var(--border)); }
+    .tint-link    { background: color-mix(in srgb, var(--link) 10%, var(--card)); border-color: color-mix(in srgb, var(--link) 35%, var(--border)); }
+
+    .badge-doc {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Interactive SVG node hover */
+    .map-svg-node { cursor: pointer; transition: opacity 0.15s ease, filter 0.15s ease; }
+    .map-svg-node:hover { filter: brightness(1.06); }
+    .map-svg-node.dimmed { opacity: 0.25; }
+    .map-card.dimmed { opacity: 0.35; }
+    .map-card.focused { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 30%, transparent); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- Sticky Mobile-First Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 pt-2.5 pb-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-[var(--error)] shrink-0"></span>
+            <h1 class="text-sm sm:text-base font-bold truncate">Anthropic Umber Finch 事件調查檔案</h1>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">截稿時間：2026-12-28 15:03 台灣時間（07:03 UTC）</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-theme-toggle" type="button" aria-label="切換淺色／深色模式" title="切換淺色／深色模式" class="px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--primary)] min-h-[34px]">🌓</button>
+          <button id="btn-lang-mode" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--primary)] min-h-[34px]">
+            對照模式
+          </button>
+          <button id="btn-open-glossary" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold min-h-[34px]">
+            詞彙表 <span id="glossary-count-badge" class="opacity-85"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontally Scrollable Nav Pills -->
+      <nav aria-label="章節導覽" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 pb-0.5 -mx-1 px-1">
+        <a href="../" class="shrink-0 px-2.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:border-[var(--primary)]">← 主頁</a>
+        <a href="#sec-overview" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">一頁圖文全貌</a>
+        <a href="#sec-first" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">最早首發</a>
+        <a href="#sec-viral" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">迴響最大</a>
+        <a href="#sec-official" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">官方回應</a>
+        <a href="#sec-compare" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">異同比對</a>
+        <a href="#sec-map" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--primary)] text-[var(--primary)] bg-[var(--card)]">完整地圖</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-5 pt-4 pb-24 space-y-8 min-w-0">
+
+    <!-- Tip banner for interactive terms -->
+    <div class="rounded-xl border p-3 tint-primary text-xs flex items-start gap-2.5">
+      <span class="text-base leading-none shrink-0 mt-0.5">💡</span>
+      <div class="min-w-0 space-y-1">
+        <p class="font-semibold text-[var(--foreground)]">閱讀提示：本頁專有名詞皆可點擊展開解釋卡片</p>
+        <p class="text-[var(--muted-foreground)]">凡帶有虛線底線與 <span class="text-[var(--primary)] font-bold">ⓘ</span> 標記的英文名詞（如 <span data-inline-term="umber-finch"></span>、<span data-inline-term="aes-256-gcm"></span>、<span data-inline-term="wasm"></span>），點一下就能彈出中英翻譯與白話說明；最底部的「完整地圖」每一則資訊都附帶段落連結，點了可直接跳轉到原文段落並一鍵返回。</p>
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 0: ONE-PAGE VISUAL OVERVIEW & TIMELINE                   -->
+    <!-- ================================================================ -->
+    <section id="sec-overview" class="space-y-4">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-5">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge-doc tint-error text-[var(--error)]">BREAKING · 進行中</span>
+              <span class="badge-doc tint-link text-[var(--link)]">2026-12-15 ～ 12-28</span>
+            </div>
+            <a href="umber-finch-card-9x16.png" download="anthropic-umber-finch-9x16.png" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--primary)] bg-[var(--content)] text-[var(--primary)] text-xs font-bold hover:opacity-90">
+              📥 下載 9:16 分享圖卡
+            </a>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+            一頁看懂 Anthropic Umber Finch 事件全貌
+          </h2>
+          <p class="text-sm text-[var(--muted-foreground)]" id="overview-lead-text"></p>
+        </div>
+
+        <!-- 4 Core Stat Cards (Clarifying the 4 Confused Numbers) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">加密模組體積</div>
+            <div class="text-lg sm:text-xl font-extrabold font-mono tabular-nums mt-0.5 text-[var(--primary)]">255.6 KB</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Windows v20.3155.1 的 <code>umber-finch.bin</code></div>
+          </div>
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">實抓伺服器點名</div>
+            <div class="text-lg sm:text-xl font-extrabold font-mono tabular-nums mt-0.5 text-[var(--success)]">26 項</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">單次真實抓包回傳 20 項明文 + 8,291 B 密文</div>
+          </div>
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">離線測試查詢／欄位</div>
+            <div class="text-lg sm:text-xl font-extrabold font-mono tabular-nums mt-0.5 text-[var(--warning)]">153 / 136</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">離線環境可問範圍，<strong>不等於</strong>人人實傳量</div>
+          </div>
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">官方直接回應</div>
+            <div class="text-lg sm:text-xl font-extrabold font-mono tabular-nums mt-0.5 text-[var(--error)]">僅 1 則</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Addy Osmani 於 X 回覆：為反濫用測試、已關閉</div>
+          </div>
+        </div>
+
+        <!-- Visual Infographic SVG: How Umber Finch Actually Works -->
+        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 sm:p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">圖解：Umber Finch 加密檢查模組運作鏈路</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">可左右滑動</span>
+          </div>
+          <div class="w-full overflow-x-auto pb-1">
+            <svg viewBox="0 0 680 390" class="w-full min-w-[540px] h-auto block" role="img" aria-label="Umber Finch 運作流程圖">
+              <defs>
+                <marker id="arr-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+                </marker>
+                <marker id="arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warning)" />
+                </marker>
+                <marker id="arr-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+                </marker>
+              </defs>
+
+              <!-- Step 1: Trigger Gate -->
+              <rect x="14" y="14" width="200" height="92" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <text x="28" y="36" fill="var(--primary)" font-size="12" font-weight="700">STEP 1 · 觸發門檻</text>
+              <text x="28" y="56" fill="var(--foreground)" font-size="12" font-weight="600">僅 1P 帳號登入後 ~30 秒</text>
+              <text x="28" y="74" fill="var(--muted-foreground)" font-size="12">遠端 Gate 4002574122 開啟</text>
+              <text x="28" y="92" fill="var(--muted-foreground)" font-size="12">排除 3P / HIPAA / 企業鎖定</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="214" y1="60" x2="246" y2="60" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-primary)" />
+
+              <!-- Step 2: Server Grant -->
+              <rect x="252" y="14" width="204" height="92" rx="12" fill="var(--card)" stroke="var(--warning)" stroke-width="1.5" />
+              <text x="266" y="36" fill="var(--warning)" font-size="12" font-weight="700">STEP 2 · 伺服器下發鑰匙</text>
+              <text x="266" y="56" fill="var(--foreground)" font-size="12" font-weight="600">POST /device_check_token</text>
+              <text x="266" y="74" fill="var(--muted-foreground)" font-size="12">回傳 challenge + 26 項名單</text>
+              <text x="266" y="92" fill="var(--muted-foreground)" font-size="12">+ grant[0:32] AES-256 金鑰</text>
+
+              <!-- Arrow 2->3 -->
+              <line x1="456" y1="60" x2="488" y2="60" stroke="var(--warning)" stroke-width="2" marker-end="url(#arr-warn)" />
+
+              <!-- Step 3: Decrypt Binary -->
+              <rect x="494" y="14" width="172" height="92" rx="12" fill="var(--card)" stroke="var(--error)" stroke-width="1.5" />
+              <text x="508" y="36" fill="var(--error)" font-size="12" font-weight="700">STEP 3 · 現場解密</text>
+              <text x="508" y="56" fill="var(--foreground)" font-size="12" font-weight="600">umber-finch.bin</text>
+              <text x="508" y="74" fill="var(--muted-foreground)" font-size="12">4 互斥塊解開第 1 塊</text>
+              <text x="508" y="92" fill="var(--muted-foreground)" font-size="12">得 61.7 KB WASM VM</text>
+
+              <!-- Down arrow from Step 3 to Step 4 -->
+              <line x1="580" y1="106" x2="580" y2="146" stroke="var(--error)" stroke-width="2" marker-end="url(#arr-err)" />
+
+              <!-- Step 4: Dual Layer Collection (Wide Box) -->
+              <rect x="14" y="152" width="652" height="106" rx="12" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="28" y="175" fill="var(--primary)" font-size="12" font-weight="700">STEP 4 · 雙層本機探測（User-level 權限，無 Kernel Driver，未見讀取聊天正文）</text>
+
+              <!-- Sub-box Left: Outer Wrapper -->
+              <rect x="28" y="186" width="294" height="60" rx="8" fill="var(--content)" stroke="var(--card-border)" stroke-width="1" />
+              <text x="40" y="206" fill="var(--foreground)" font-size="12" font-weight="700">外層 wrapper.js（約 38 項白名單）</text>
+              <text x="40" y="224" fill="var(--muted-foreground)" font-size="12">OS/CPU/GPU/多螢幕/時區/語言/代理</text>
+              <text x="40" y="240" fill="var(--muted-foreground)" font-size="12">5 秒鍵鼠次數(不含按鍵字) · d39 硬體簽章</text>
+
+              <!-- Sub-box Right: Inner WASM -->
+              <rect x="336" y="186" width="316" height="60" rx="8" fill="var(--content)" stroke="var(--card-border)" stroke-width="1" />
+              <text x="348" y="206" fill="var(--foreground)" font-size="12" font-weight="700">內層 WASM → umberFinchAsk（離線 153 查）</text>
+              <text x="348" y="224" fill="var(--muted-foreground)" font-size="12">MachineGuid / TPM / Defender / BitLocker</text>
+              <text x="348" y="240" fill="var(--muted-foreground)" font-size="12">DLL 注入(Frida)/VM/hosts/7890(Clash)</text>
+
+              <!-- Down arrow from Step 4 to Step 5 -->
+              <line x1="340" y1="258" x2="340" y2="288" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-primary)" />
+
+              <!-- Step 5: Encrypted Exfil & Blackbox -->
+              <rect x="14" y="294" width="312" height="82" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <text x="28" y="316" fill="var(--foreground)" font-size="12" font-weight="700">STEP 5 · 固定長度加密回傳（HTTP 204）</text>
+              <text x="28" y="335" fill="var(--muted-foreground)" font-size="12">P-256 ECDH + AES-256-CTR → 固定 8,291 B</text>
+              <text x="28" y="353" fill="var(--muted-foreground)" font-size="12">本機無法解密回傳封包，用戶無個人關閉開關</text>
+              <text x="28" y="369" fill="var(--muted-foreground)" font-size="12">僅企業可設 disableEssentialTelemetry</text>
+
+              <!-- Arrow 5->6 -->
+              <line x1="326" y1="335" x2="354" y2="335" stroke="var(--error)" stroke-width="2" marker-end="url(#arr-err)" />
+
+              <!-- Step 6: Current Status -->
+              <rect x="360" y="294" width="306" height="82" rx="12" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" />
+              <text x="374" y="316" fill="var(--success)" font-size="12" font-weight="700">目前狀態（2026-12-28）</text>
+              <text x="374" y="335" fill="var(--foreground)" font-size="12" font-weight="600">Addy Osmani：已關閉測試、未讀聊天</text>
+              <text x="374" y="353" fill="var(--muted-foreground)" font-size="12">未交代：受影響人數、實傳欄位、資料留存</text>
+              <text x="374" y="369" fill="var(--muted-foreground)" font-size="12">二進位檔仍留在最新版內，官方未排除重啟</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Complete Chronological Timeline -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold">事件重要節點時間軸（2026 年 12 月）</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">皆換算為台灣時間 UTC+8</span>
+          </div>
+          <ol id="timeline-list" class="relative border-l-2 border-[var(--border)] ml-2.5 pl-4 space-y-3.5"></ol>
+        </div>
+
+        <!-- Current State Summary Box -->
+        <div class="rounded-xl border p-3.5 tint-warning space-y-1.5 text-xs sm:text-sm">
+          <div class="font-bold text-[var(--foreground)]">目前為止的真相定調（已證實 vs 未證實）</div>
+          <div id="overview-verdict-body" class="space-y-1.5 text-[var(--muted-foreground)]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 1: FIRST PUBLIC DISCLOSURES                              -->
+    <!-- ================================================================ -->
+    <section id="sec-first" class="space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="badge-doc tint-primary text-[var(--primary)]">PART 1</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">第一個提出的文章（最早源頭）</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]" id="sec-first-intro"></p>
+      <div id="docs-first-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 2: HIGHEST-IMPACT VIRAL POST                             -->
+    <!-- ================================================================ -->
+    <section id="sec-viral" class="space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="badge-doc tint-error text-[var(--error)]">PART 2</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">迴響最大的一篇文章（全網引爆點）</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]" id="sec-viral-intro"></p>
+      <div id="docs-viral-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 3: ALL OFFICIAL ANTHROPIC RESPONSES & TEXTS              -->
+    <!-- ================================================================ -->
+    <section id="sec-official" class="space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="badge-doc tint-success text-[var(--success)]">PART 3</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">官方對這件事的每一則回應與一手文件</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]" id="sec-official-intro"></p>
+      <div id="docs-official-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 4: CROSS-COMPARISON & DISCREPANCY ANALYSIS               -->
+    <!-- ================================================================ -->
+    <section id="sec-compare" class="space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="badge-doc tint-warning text-[var(--warning)]">PART 4</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">跨來源比對與異同拼圖</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]" id="sec-compare-intro"></p>
+      <div id="compare-container" class="space-y-3.5"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 5: COMPLETE INTERACTIVE KNOWLEDGE MAP                    -->
+    <!-- ================================================================ -->
+    <section id="sec-map" class="space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="badge-doc tint-link text-[var(--link)]">PART 5</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">事件完整知識地圖（每則資訊直連原文段落）</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]" id="sec-map-intro"></p>
+
+      <!-- Source Filter Bar for the Map -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold">依來源文件篩選地圖節點：</span>
+          <span id="map-filter-status" class="text-xs text-[var(--muted-foreground)]">顯示全部來源</span>
+        </div>
+        <div id="map-filter-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <!-- Interactive Visual Topology SVG Map -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">視覺化事件關聯拓撲圖（點節點聚焦下方證據卡）</h3>
+          <button id="btn-reset-map-focus" type="button" class="text-xs text-[var(--link)] font-semibold hidden">顯示全部</button>
+        </div>
+        <div class="w-full overflow-x-auto pb-1">
+          <svg id="knowledge-map-svg" viewBox="0 0 760 420" class="w-full min-w-[600px] h-auto block" role="img" aria-label="Anthropic Umber Finch 完整事件關聯地圖"></svg>
+        </div>
+      </div>
+
+      <!-- Detailed Linked Map Cards -->
+      <div id="map-cards-container" class="space-y-3.5"></div>
+    </section>
+
+    <footer class="pt-4 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-1">
+      <p>本調查報告依據 2026-12-28 07:03 UTC（台灣時間 15:03）前之公開一手 Git 紀錄、加密證據檔案、X（Twitter）公開貼文、Anthropic 官方隱私政策文件及多方獨立審計報告整理，所有原文皆採逐字引錄，未獲逐字原文之次級來源均已明確標註。</p>
+    </footer>
+  </main>
+
+  <!-- Floating Back-to-Map Button (Appears after clicking a map citation link) -->
+  <button id="btn-back-to-map" type="button" class="fixed bottom-5 right-4 z-40 hidden items-center gap-1.5 px-4 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shadow-lg border border-[var(--border)]">
+    ↩ 返回完整地圖
+  </button>
+
+  <!-- Term Detail Card Modal -->
+  <div id="term-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="term-sheet-en">
+    <div id="term-sheet-panel" class="sheet-panel sm:max-w-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] p-4 sm:p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <span id="term-sheet-cat" class="badge-doc tint-primary text-[var(--primary)]"></span>
+          <h3 id="term-sheet-en" class="text-lg font-extrabold mt-1.5 break-words"></h3>
+          <p id="term-sheet-zh" class="text-sm font-semibold text-[var(--muted-foreground)] mt-0.5"></p>
+        </div>
+        <button id="term-sheet-close" type="button" aria-label="關閉卡片" class="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--content)] flex items-center justify-center text-sm font-bold shrink-0">✕</button>
+      </div>
+      <div class="space-y-2.5 text-sm">
+        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-1">
+          <div class="text-xs font-bold text-[var(--muted-foreground)]">白話解釋</div>
+          <p id="term-sheet-desc" class="text-sm leading-relaxed"></p>
+        </div>
+        <div class="rounded-xl border p-3 tint-link space-y-1">
+          <div class="text-xs font-bold text-[var(--link)]">在 Umber Finch 事件中的角色</div>
+          <p id="term-sheet-role" class="text-sm leading-relaxed"></p>
+        </div>
+      </div>
+      <div id="term-sheet-related-wrap" class="space-y-1.5 hidden">
+        <div class="text-xs font-bold text-[var(--muted-foreground)]">相關專有名詞</div>
+        <div id="term-sheet-related" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Glossary Drawer / Modal -->
+  <div id="glossary-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
+    <div id="glossary-modal-panel" class="sheet-panel border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-[var(--border)] space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="glossary-modal-title" class="text-base font-extrabold">專有名詞互動詞彙表</h3>
+          <button id="glossary-modal-close" type="button" aria-label="關閉詞彙表" class="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--content)] flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+        <input id="glossary-search" type="search" placeholder="搜尋英文或中文關鍵字（例如 TPM、WASM、grant、GDPR）..." class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+        <div id="glossary-cat-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+      </div>
+      <div id="glossary-list" class="p-3 sm:p-4 space-y-2"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPREHENSIVE TECHNICAL GLOSSARY (52 Terms — Clickable Everywhere!)
+    // =========================================================================
+    const GLOSSARY = {
+      "umber-finch": {
+        en: "Umber Finch (umber-finch)",
+        zh: "褐雀（Anthropic 桌面端裝置檢查模組代號）",
+        cat: "事件核心",
+        desc: "Anthropic 內建於 Claude Desktop 資源資料夾中的加密裝置檢查元件（resources/umber-finch.bin），檔名與程式內部識別皆以鳥類代號命名。",
+        role: "本事件核心主角。平常以 AES-256-GCM 密文狀態休眠於本機，僅在伺服器下發 grant 金鑰後才會現場解密並執行系統探測。",
+        related: ["aes-256-gcm", "grant", "wasm", "device-check-token"]
+      },
+      "claude-desktop": {
+        en: "Claude Desktop",
+        zh: "Claude 桌面端應用程式",
+        cat: "平台與遙測",
+        desc: "Anthropic 推出的電腦版桌面應用程式（支援 Windows、macOS、Linux），底層採 Electron 框架打造，可存取本機作業系統與原生模組。",
+        role: "Umber Finch 模組的宿主軟體。相較網頁版受瀏覽器沙箱限制，桌面端能透過 Node.js 原生外掛讀取硬體識別碼、TPM 與連接埠等底層資訊。",
+        related: ["electron", "app-asar", "claude-code-cli", "native-binding"]
+      },
+      "claude-code-cli": {
+        en: "Claude Code CLI",
+        zh: "Claude Code 命令列工具",
+        cat: "平台與遙測",
+        desc: "Anthropic 面向開發者的終端機 AI 寫程式代理工具（Command-Line Interface），以 Bun standalone 執行檔打包。",
+        role: "逆向報告確認 CLI 中並無 Umber Finch 加密模組，但另有獨立遙測（event_logging/v2/batch 與 tengu_init）且每次模型請求皆附帶工作目錄與 Git 狀態。",
+        related: ["telemetry", "tengu-init", "anthropic-base-url", "claude-desktop"]
+      },
+      "electron": {
+        en: "Electron",
+        zh: "Electron 跨平台桌面應用框架",
+        cat: "平台與遙測",
+        desc: "結合 Chromium 瀏覽器引擎與 Node.js 執行環境的開源框架，讓開發者用網頁技術開發可存取本機系統權限的桌面軟體。",
+        role: "Claude Desktop 的底層架構。正因使用 Electron，主行程可呼叫原生 C++/Rust 模組讀取系統底層，同時也讓社群能用 LiteLoaderCC 進行 app.asar 拆包與注入。",
+        related: ["app-asar", "native-binding", "liteloadercc", "user-level"]
+      },
+      "app-asar": {
+        en: "app.asar",
+        zh: "Electron ASAR 應用程式封裝檔",
+        cat: "逆向與反篡改",
+        desc: "Electron 使用的一種無壓縮歸檔格式（Atom Shell Archive），將前端與主行程的 JavaScript 程式碼打包成單一檔案。",
+        role: "LiteLoaderCC 透過解包 app.asar 發現了 wrapper.js 與 heavyWorkWorker.js 的觸發鏈路，並藉修改 app.asar 實現外掛載入。",
+        related: ["electron", "reverse-engineering", "liteloadercc"]
+      },
+      "liteloadercc": {
+        en: "LiteLoaderCC",
+        zh: "LiteLoader for Claude Code（非官方外掛框架）",
+        cat: "事件核心",
+        desc: "由中國開發者 WJZ_P 與 knowen 於 2026 年 12 月 23 日建立的開源 Claude Desktop 第三方外掛框架，內建 Anti Check 與 Network Inspector 外掛。",
+        role: "最早逆向並公開揭露 Umber Finch 全流程與離線驗證材料（umber-finch.bin、key.hex、decrypt.mjs）的專案；本身與 Anthropic 有明顯立場衝突，但其技術證據可獨立離線驗證。",
+        related: ["reverse-engineering", "packet-capture", "offline-harness"]
+      },
+      "1p-3p": {
+        en: "1P / 3P (First-Party / Third-Party Mode)",
+        zh: "第一方帳號模式／第三方推理模式",
+        cat: "平台與遙測",
+        desc: "1P 指直接登入 Anthropic 官方帳號（claude.ai 訂閱/OAuth）；3P 指透過第三方 API 中轉、AWS Bedrock、Google Vertex AI 或自訂 BYOK 金鑰接入。",
+        role: "程式碼明確限制 Umber Finch 只在 1P 模式觸發（MOn().type === \"1p\"），3P 模式完全不會發送 device_check_token。",
+        related: ["oauth", "feature-gate", "anthropic-base-url"]
+      },
+      "feature-gate": {
+        en: "Feature Gate (GrowthBook Gate 4002574122)",
+        zh: "遠端功能開關（Feature Flag）",
+        cat: "平台與遙測",
+        desc: "軟體團隊透過 GrowthBook 等實驗平台在伺服器端動態控制某項功能是否對特定用戶群開啟的機制，不需更新客戶端即可開關。",
+        role: "Umber Finch 受遠端 gate 4002574122 控制，本地預設關閉；Addy Osmani 所稱「已關閉測試」在技術上即是將此類伺服器端開關切斷，但二進位檔仍留在本機。",
+        related: ["growthbook", "1p-3p", "umber-finch"]
+      },
+      "growthbook": {
+        en: "GrowthBook",
+        zh: "GrowthBook 功能開關與 A/B 測試平台",
+        cat: "平台與遙測",
+        desc: "常見的開源 Feature Flag 與實驗管理服務，應用程式會定期向伺服器拉取設定決定要啟用哪些實驗功能。",
+        role: "Claude Desktop 透過 /api/desktop/features 拉取 GrowthBook 設定並快取於 fcache，用以決定是否啟用 Umber Finch 等功能。",
+        related: ["feature-gate", "telemetry"]
+      },
+      "device-check-token": {
+        en: "POST /api/organizations/{org}/device_check_token",
+        zh: "裝置檢查權杖 API 端點",
+        cat: "事件核心",
+        desc: "Anthropic 伺服器端負責派發裝置檢查任務與接收加密回報的 HTTPS 介面。",
+        role: "Claude Desktop（登入約 30 秒後）與 Android 端皆呼叫此路徑。首次回應 HTTP 200 帶回 challenge、點名清單 v 與 grant 金鑰；最終提交回傳 HTTP 204。",
+        related: ["grant", "challenge", "umber-finch", "opaque-payload"]
+      },
+      "grant": {
+        en: "Grant (Server-Issued Key Payload)",
+        zh: "伺服器動態下發授權載荷（含解密金鑰）",
+        cat: "密碼學與加密",
+        desc: "由伺服器在驗證流程中即時產生的 670 bytes（894 字元 base64url）授權資料，只存於記憶體中、不寫入硬碟。",
+        role: "grant 解碼後的前 32 bytes 即為解開 umber-finch.bin 的 AES-256-GCM 金鑰，且同一把金鑰可跨 19.39161.4 與 20.3155.1 兩個版本解開索引 1 候選塊。",
+        related: ["aes-256-gcm", "base64url", "device-check-token", "challenge"]
+      },
+      "challenge": {
+        en: "Challenge (Cryptographic Nonce)",
+        zh: "一次性挑戰值（防重放驗證碼）",
+        cat: "密碼學與加密",
+        desc: "伺服器隨機產生的 64 字元一次性字串，要求客戶端將其納入簽章或加密計算，以防攻擊者把舊的合法回應重複送出（Replay Attack）。",
+        role: "隨 device_check_token 首次回應的 c 欄位下發，同時被傳入 WASM 模組與硬體金鑰簽章流程中。",
+        related: ["grant", "device-check-token", "hardware-attestation"]
+      },
+      "base64url": {
+        en: "base64url",
+        zh: "網址安全 Base64 編碼",
+        cat: "密碼學與加密",
+        desc: "將二進位位元組轉為純文字的編碼方式，將標準 Base64 中的 + 與 / 替換為 - 與 _，以便安全放入 JSON 或 URL 傳輸。",
+        role: "grant（894 字元 → 670 bytes）與 worker 加密輸出 n（11,055 字元 → 8,291 bytes）皆以 base64url 格式傳輸。",
+        related: ["grant", "opaque-payload"]
+      },
+      "aes-256-gcm": {
+        en: "AES-256-GCM",
+        zh: "進階加密標準 256 位元 Galois/計數器模式",
+        cat: "密碼學與加密",
+        desc: "結合高速加密與完整性認證（Authenticated Encryption）的現代對稱加密演算法，除了密文還包含 nonce 與 16-byte 認證標籤（tag），金鑰不對就無法通過驗證。",
+        role: "umber-finch.bin 內部由多個互斥的 AES-256-GCM 候選塊組成，唯有匹配伺服器 grant[0:32] 金鑰的那一塊能通過 GCM 認證解出明文。",
+        related: ["grant", "aes-256-ctr", "umber-finch"]
+      },
+      "aes-256-ctr": {
+        en: "AES-256-CTR",
+        zh: "進階加密標準 256 位元計數器模式",
+        cat: "密碼學與加密",
+        desc: "一種將區塊加密轉為串流密鑰（keystream）的對稱加密模式，需要 32-byte 金鑰與隨機 16-byte 初始向量（IV）。",
+        role: "內層 WASM 產生 136 欄位 JSON 報告後，用 ECDH 協商出的共享金鑰搭配 AES-256-CTR 將其加密為固定 8,192 bytes 密文區塊回傳給 Anthropic。",
+        related: ["ecdh", "aes-256-gcm", "opaque-payload"]
+      },
+      "ecdh": {
+        en: "P-256 ECDH (Elliptic-Curve Diffie-Hellman)",
+        zh: "P-256 橢圓曲線金鑰交換協議",
+        cat: "密碼學與加密",
+        desc: "一種非對稱密碼學協議，讓雙方各自以公私鑰推導出相同的共享對稱金鑰，即使通訊內容被截獲，沒有伺服器私鑰也無法還原共享金鑰。",
+        role: "WASM 模組每次執行都會產生一把 65-byte 臨時 P-256 公鑰與伺服器公鑰做 ECDH，使最終 8,291-byte 報告「只有 Anthropic 伺服器解得開、用戶本機解不開」。",
+        related: ["aes-256-ctr", "opaque-payload", "sha-256"]
+      },
+      "sha-256": {
+        en: "SHA-256",
+        zh: "安全雜湊演算法 256 位元",
+        cat: "密碼學與加密",
+        desc: "單向密碼學雜湊函數，將任意資料壓縮為固定 64 位十六進位「數位指紋」，只要檔案改動 1 個位元，雜湊值就會完全不同。",
+        role: "用來驗證 Windows 與 macOS 的 umber-finch.bin 逐位元組完全一致、驗證兩版本解出的 descriptor 相同，亦用於雜湊帳號 UUID 與 Android ID。",
+        related: ["umber-finch", "json-descriptor"]
+      },
+      "wasm": {
+        en: "WebAssembly (WASM / WAT)",
+        zh: "網頁組譯二進位格式（與文字反組譯格式 WAT）",
+        cat: "逆向與反篡改",
+        desc: "一種可攜式低階二進位指令格式，原本設計給瀏覽器高速執行，因編譯後難以直接閱讀常被用於封裝核心演算法；WAT（WebAssembly Text）則是其可讀反組譯文字檔。",
+        role: "umber-finch.bin 解密後核心就是 61,712 bytes 的 program.wasm，在受限 VM 中執行並透過 host bridge 呼叫原生系統查詢。",
+        related: ["json-descriptor", "native-binding", "offline-harness"]
+      },
+      "json-descriptor": {
+        en: "JSON Descriptor",
+        zh: "描述子中繼資料 JSON",
+        cat: "逆向與反篡改",
+        desc: "附在解密明文開頭的 814-byte JSON 設定檔，定義 WASM 虛擬機的類型（kind: wasm）、宿主動作碼表（c）與匯入／匯出介面名稱（n）。",
+        role: "Windows 19.39161.4 與 20.3155.1 兩個版本解密出的 descriptor SHA-256 完全一致，顯示外層介面設計保持穩定。",
+        related: ["wasm", "sha-256", "native-binding"]
+      },
+      "native-binding": {
+        en: "Node.js Native Addon (claude-native-binding.node)",
+        zh: "Node.js 原生系統介面外掛模組",
+        cat: "系統與硬體識別",
+        desc: "以 C++ 或 Rust 編譯成的 .node 二進位動態連結庫，讓 JavaScript / Electron 程式能直接呼叫 Windows API 或 macOS 系統框架。",
+        role: "內層 WASM 自身沒有 Node 檔案／網路入口，但透過 host bridge 呼叫 claude-native-binding.node 裡的 umberFinchAsk 函式，完成了 153 次原生系統查詢。",
+        related: ["electron", "wasm", "user-level"]
+      },
+      "offline-harness": {
+        en: "Offline Harness",
+        zh: "離線測試執行架（沙箱重現環境）",
+        cat: "逆向與反篡改",
+        desc: "安全研究人員在斷網環境下自行搭建的模擬宿主程式，用來載入並觀察可疑程式的行為，同時避免真實帳號資料外洩。",
+        role: "LiteLoaderCC 用普通 node.exe 搭配真實 claude-native-binding.node 搭建離線 harness，跑出 153 次查詢與 136 欄位報告；但該報告反映測試程序而非真實 Claude 上報內容。",
+        related: ["native-binding", "wasm", "packet-capture"]
+      },
+      "packet-capture": {
+        en: "Packet Capture (抓包 / Traffic Inspection)",
+        zh: "網路封包擷取與流量監測",
+        cat: "逆向與反篡改",
+        desc: "在程式發送與接收網路請求時攔截並記錄原始 HTTP/HTTPS 請求與回應內文的技術。",
+        role: "WJZ_P 於 2026-12-25 21:59 使用自製 network-inspector 外掛攔截主行程 net.fetch，取得真實的 device_check_token 回應與 grant 金鑰，成為破解關鍵。",
+        related: ["grant", "device-check-token", "offline-harness"]
+      },
+      "opaque-payload": {
+        en: "Opaque Payload (Fixed 8,291-Byte Ciphertext)",
+        zh: "不透明固定長度加密載荷",
+        cat: "密碼學與加密",
+        desc: "經過填充與端對端加密、外部觀察者既無法解讀內容也無法從長度推測內容多寡的資料封包。",
+        role: "Umber Finch 回傳的 n 欄位固定為 8,291 bytes（即使全填假資料也同長）。這是引發資安圈強烈反彈的主因之一：用戶即使抓包也看不到本機到底送了什麼給 Anthropic。",
+        related: ["ecdh", "aes-256-ctr", "device-check-token"]
+      },
+      "tpm": {
+        en: "TPM (Trusted Platform Module / EKPub & SRKPub)",
+        zh: "信賴平台模組安全晶片（背書公鑰／儲存根公鑰）",
+        cat: "系統與硬體識別",
+        desc: "內建於電腦主機板或 CPU 中的獨立硬體安全晶片，負責儲存加密金鑰與驗證開機完整性；EKPub 與 SRKPub 是具高度硬體唯一性的晶片公鑰。",
+        role: "內層查詢透過 Tbsi_GetDeviceInfo 讀取 TPM 狀態與 PCP_EKPUB、PCP_SRKPUB 等公鑰，這讓跨重灌甚至跨帳號的硬體裝置追蹤成為可能。",
+        related: ["secure-boot", "bitlocker", "machineguid", "hardware-attestation"]
+      },
+      "hardware-attestation": {
+        en: "Hardware Key Attestation (d39 / umber-finch-p384)",
+        zh: "硬體金鑰證明（簽章驗真）",
+        cat: "密碼學與加密",
+        desc: "利用作業系統或安全晶片管理的硬體保護金鑰對伺服器 challenge 簽章，向伺服器證明請求確實來自真實硬體裝置而非純軟體模擬器。",
+        role: "外層 wrapper 會透過 hardwareKeyGetOrCreate/Sign 產生 d39 硬體金鑰公鑰與簽章放進 sync.k；macOS 則搭配 Secure Enclave 與 App Attest。",
+        related: ["tpm", "app-attest", "androidkeystore", "challenge"]
+      },
+      "machineguid": {
+        en: "Windows MachineGuid & SQM MachineId",
+        zh: "Windows 機器全局唯一識別碼與遙測機碼",
+        cat: "系統與硬體識別",
+        desc: "Windows 安裝時寫入登錄檔（Registry）的系統級識別碼，通常在系統重灌前不會改變。",
+        role: "Umber Finch 內層查詢讀取 MachineGuid、SQM MachineId、Windows ProductId 與硬體設定檔 GUID，構成強力的硬體指紋。",
+        related: ["device-fingerprinting", "tpm", "smbios-acpi"]
+      },
+      "smbios-acpi": {
+        en: "SMBIOS / ACPI Firmware Tables",
+        zh: "系統管理 BIOS 與進階組態電源介面韌體表",
+        cat: "系統與硬體識別",
+        desc: "主機板 BIOS/UEFI 提供給作業系統的底層硬體描述資料表，記載主機板型號、BIOS 廠商與虛擬機（VM）硬體特徵。",
+        role: "常被反詐欺系統用來識別雲端主機或虛擬機（如 VMware、QEMU、AWS、Azure）是否偽裝成一般個人電腦。",
+        related: ["hypervisor", "machineguid", "device-fingerprinting"]
+      },
+      "secure-boot": {
+        en: "Secure Boot",
+        zh: "UEFI 安全開機機制",
+        cat: "系統與硬體識別",
+        desc: "開機時驗證作業系統開機載入器與驅動程式數位簽章的韌體安全功能，用於防止底層惡意程式或未授權核心修改。",
+        role: "Umber Finch 內層檢查 Secure Boot、程式碼完整性原則與測試簽章（test_signing）狀態，以評估系統是否處於可被竄改的開發/破解環境。",
+        related: ["bitlocker", "tpm", "authenticode"]
+      },
+      "bitlocker": {
+        en: "BitLocker",
+        zh: "Windows 磁碟機加密功能",
+        cat: "系統與硬體識別",
+        desc: "Microsoft Windows 內建的全磁碟加密技術，常搭配 TPM 晶片保護本機儲存資料。",
+        role: "列於 Umber Finch 內層「安全與合規狀態」查詢清單中，與 Windows Defender、WSC 安全提供者一同被檢查。",
+        related: ["tpm", "secure-boot", "defender"]
+      },
+      "defender": {
+        en: "Windows Defender & WSC Security Providers",
+        zh: "Windows 內建防毒與安全中心防毒清單",
+        cat: "系統與硬體識別",
+        desc: "Windows 內建的防毒引擎（Defender）及安全中心（Windows Security Center）註冊的所有第三方防毒軟體清單。",
+        role: "Umber Finch 查詢 Defender 服務、即時防護、防竄改與病毒碼簽章狀態以及第三方安全軟體；CellCog 等指出 Anthropic 隱私政策並未提及會收集防毒軟體狀態。",
+        related: ["bitlocker", "secure-boot", "gdpr-eprivacy"]
+      },
+      "hypervisor": {
+        en: "Hypervisor & VM / Cloud Fingerprints",
+        zh: "虛擬機器管理程式與雲端主機特徵",
+        cat: "網路與代理",
+        desc: "用來建立與執行虛擬機的底層技術（如 VMware、VirtualBox、QEMU、Parallels、Xen）以及公有雲環境（AWS、GCP、Azure）。",
+        role: "帳號農場常在雲端伺服器或大量虛擬機上批次跑客戶端，因此 Umber Finch 專門檢查這些虛擬化與雲端登錄檔／服務特徵。",
+        related: ["account-farm", "smbios-acpi", "sandboxie"]
+      },
+      "frida": {
+        en: "Frida (frida-agent / frida-gadget)",
+        zh: "Frida 動態程式碼插樁與逆向工具",
+        cat: "逆向與反篡改",
+        desc: "資安研究員與逆向工程師廣泛使用的動態分析框架，可在程式執行期間注入腳本、攔截函式呼叫與讀取記憶體。",
+        role: "解密後的 Umber Finch 記憶體中直接包含 frida-agent 與 frida-gadget 偵測特徵，並在執行時實際列舉行程已載入的 DLL 模組清單進行比對。",
+        related: ["hook-library", "sandboxie", "reverse-engineering"]
+      },
+      "hook-library": {
+        en: "Hook Library (MinHook / EasyHook / Detours / Dobby)",
+        zh: "API 掛鉤／攔截函式庫",
+        cat: "逆向與反篡改",
+        desc: "用來攔截並改寫程式原本函式行為的技術庫（Windows 常見 MinHook、Detours；macOS/iOS 常見 libsubstrate、ellekit、libdobby）。",
+        role: "Umber Finch 內建這些常見 Hook 函式庫的特徵表，統一標記為 hook_library，用於偵測是否有人在竄改客戶端回傳的系統資訊。",
+        related: ["frida", "sandboxie", "authenticode"]
+      },
+      "sandboxie": {
+        en: "Sandboxie (sbiedll) / Proxifier / faketime",
+        zh: "沙箱隔離、流量重導向與時間偽造工具",
+        cat: "逆向與反篡改",
+        desc: "Sandboxie 用於隔離軟體執行環境；Proxifier/proxychains 強制導引程式流量走代理；faketime 用於偽造程式讀取到的系統時間。",
+        role: "全數出現在 Umber Finch 內層的注入與竄改偵測清單中，反映 Anthropic 嚴防透過隔離環境或多開偽裝進行的帳號農場行為。",
+        related: ["frida", "hook-library", "proxy-7890"]
+      },
+      "proxy-7890": {
+        en: "GetExtendedTcpTable & Port 7890 (Clash / Sing-box)",
+        zh: "TCP 監聽連接埠表與 7890 代理連接埠誤判",
+        cat: "網路與代理",
+        desc: "Windows API GetExtendedTcpTable 可讀取本機正在監聽的 TCP 連接埠；7890 是華語圈常見代理工具 Clash 的預設連接埠。",
+        role: "報告揭露內層程式僅憑正則規則 ^7890$（不含行程名稱）就直接打上 clash 標籤；作者實測用另一款代理軟體佔用 7890 埠仍被標成 clash，凸顯啟發式規則的誤判風險。",
+        related: ["hosts-file", "device-fingerprinting", "account-farm"]
+      },
+      "hosts-file": {
+        en: "hosts File Modification Check",
+        zh: "本機 hosts 網域解析竄改檢查",
+        cat: "網路與代理",
+        desc: "作業系統用來手動覆寫網域名稱對應 IP 的本地文字檔（Windows 位於 System32\\drivers\\etc\\hosts）。",
+        role: "Umber Finch 檢查 hosts 檔是否改寫了 Anthropic、Claude、Cloudflare、Sentry、Datadog、Statsig、Stripe 等特定網域，以偵測封鎖遙測或流量劫持。",
+        related: ["tls-root", "proxy-7890", "sentry-landfill"]
+      },
+      "tls-root": {
+        en: "Non-Public TLS Root Certificate",
+        zh: "非公開受信任 TLS 根憑證（中間人抓包偵測）",
+        cat: "網路與代理",
+        desc: "當用戶使用企業防火牆代理或 Charles/mitmproxy 等 HTTPS 抓包工具時，系統會安裝自簽根憑證來解密 HTTPS 流量。",
+        role: "外層 wrapper 會記錄是否曾看到指向 Anthropic 網域的非公開根憑證，並將此訊號傳給加密 worker，用於察覺流量攔截或企業代理環境。",
+        related: ["hosts-file", "packet-capture", "rdp-ssh-ad"]
+      },
+      "rdp-ssh-ad": {
+        en: "RDP / SSH / Windows Domain / Azure AD",
+        zh: "遠端桌面、SSH 服務與企業網域加入狀態",
+        cat: "網路與代理",
+        desc: "RDP 與 SSH 是遠端控制電腦的常見服務；Windows Domain 與 Azure AD（Entra ID）則代表這台電腦是否屬於公司或學校集中納管的企業網域。",
+        role: "Umber Finch 檢查這些企業網路與遠端連線狀態，引發外界（如 @pulse_petal 與大學 IT 單位）擔憂桌面版正在過度探測企業內部網路架構。",
+        related: ["device-fingerprinting", "hipaa", "gdpr-eprivacy"]
+      },
+      "ntp": {
+        en: "NTP (Network Time Protocol)",
+        zh: "網路時間同步協定設定",
+        cat: "網路與代理",
+        desc: "電腦用來與時間伺服器自動校準系統時鐘的網路協定。",
+        role: "與系統語言、地區、時區一同被檢查，協助辨識系統時間是否遭人為竄改或與真實所在地區矛盾。",
+        related: ["sandboxie", "device-fingerprinting"]
+      },
+      "authenticode": {
+        en: "Authenticode (Code Signing)",
+        zh: "Windows 程式碼數位簽章驗證",
+        cat: "逆向與反篡改",
+        desc: "Microsoft 用來驗證執行檔與 DLL 是否由合法發行商簽署、未遭竄改的數位簽章機制。",
+        role: "LiteLoaderCC 報告指出在已追蹤的 Windows 執行路徑中「尚未見到顯式 Authenticode 校驗」，但因部分字串混淆且會檢查 DLL 注入，無法保證修改版不會被識破。",
+        related: ["hook-library", "frida", "secure-boot"]
+      },
+      "devicecheck": {
+        en: "Apple DeviceCheck",
+        zh: "蘋果裝置真實性驗證框架",
+        cat: "系統與硬體識別",
+        desc: "Apple 提供給 macOS/iOS 開發者的官方反詐欺 API，可產生與硬體綁定的驗證權杖，協助辨識真實蘋果裝置並記錄極少量裝置狀態。",
+        role: "LiteLoaderCC 與 B1anYu 均確認 macOS 版 Claude Desktop 除了內含逐位元組相同的 umber-finch.bin 外，還額外透過 swift_addon.node 呼叫 Apple DeviceCheck（d223）。",
+        related: ["app-attest", "hardware-attestation", "umber-finch"]
+      },
+      "app-attest": {
+        en: "Apple App Attest (DCAppAttestService)",
+        zh: "蘋果應用程式完整性證明服務",
+        cat: "系統與硬體識別",
+        desc: "Apple 結合 Secure Enclave 硬體安全晶片提供的證明機制，用來確認發出請求的是「官方未竄改的正版 App」而非逆向修改版或腳本。",
+        role: "macOS 版在收到 grant 且伺服器要求時調用 DCAppAttestService，並將證明結果快取於 umber-finch-2（30 天輪換），對應 Windows 版的多輪挑戰 umberFinchStep。",
+        related: ["devicecheck", "hardware-attestation", "play-integrity"]
+      },
+      "androidkeystore": {
+        en: "AndroidKeyStore (ML-DSA-65 / EC P-521)",
+        zh: "安卓硬體金鑰庫（含後量子簽章演算法）",
+        cat: "密碼學與加密",
+        desc: "Android 系統級安全金鑰儲存區；ML-DSA-65 是 NIST 標準化的後量子數位簽章演算法，不支援時回退至傳統橢圓曲線 EC P-521。",
+        role: "Android 版 Claude 的 device_check_token 同源模組（assets/tables.bin）會建立別名 sync_3 的硬體金鑰進行證明，顯示 Anthropic 已跨平台佈局硬體防偽。",
+        related: ["play-integrity", "sift", "hardware-attestation"]
+      },
+      "play-integrity": {
+        en: "Google Play Integrity API",
+        zh: "Google Play 裝置與應用完整性驗證",
+        cat: "系統與硬體識別",
+        desc: "Google 官方反作弊與防篡改服務，用於判斷 Android 裝置是否通過認證、是否 root、是否執行正版 Play 商店安裝包。",
+        role: "Android 版 Claude 在登入、購買與驗證流程中附帶 Play Integrity 證明（project 90637372055），本機不直接攔截而是交由伺服器裁決。",
+        related: ["androidkeystore", "sift", "app-attest"]
+      },
+      "sift": {
+        en: "Sift (Sift Science, Inc.)",
+        zh: "Sift 第三方商用反詐欺風控 SDK",
+        cat: "平台與遙測",
+        desc: "專精數位信任與反詐欺的第三方 SaaS 廠商，常被電商、金融與串流平台整合以辨識盜刷與假帳號。",
+        role: "Claude Android 版內建 Sift SDK，在尚未登入前就會啟動，並將未雜湊的 Android ID 原值、機型與所有非回環網卡 IP（含可穿透 VPN 的公網 IPv6）上報給 Sift。",
+        related: ["play-integrity", "androidkeystore", "telemetry"]
+      },
+      "telemetry": {
+        en: "Telemetry (event_logging/v2/batch)",
+        zh: "產品遙測與事件上報",
+        cat: "平台與遙測",
+        desc: "軟體在背景自動回傳使用事件、效能指標或錯誤紀錄給開發商的機制。",
+        role: "在 Claude Desktop 中，用戶於網頁端關閉分析統計（cookie / GPC）只會停掉 1P 產品事件，無法關閉 Umber Finch、匿名故障行或錯誤上報。",
+        related: ["sentry-landfill", "datadog-rum", "gpc", "tengu-init"]
+      },
+      "tengu-init": {
+        en: "tengu_init",
+        zh: "Claude Code CLI 初始化環境遙測事件",
+        cat: "平台與遙測",
+        desc: "Claude Code CLI 啟動時透過 /api/event_logging/v2/batch 批次上報的初始化事件名稱（實抓含 68 個欄位）。",
+        role: "回報專案倉庫結構特徵（Git、Docker、CI、MCP、私有 registry、終端與套件管理器等），被 @WildVariable01 併入爆文第九大類清單中。",
+        related: ["claude-code-cli", "telemetry", "anthropic-base-url"]
+      },
+      "anthropic-base-url": {
+        en: "ANTHROPIC_BASE_URL",
+        zh: "自訂 API 端點環境變數",
+        cat: "平台與遙測",
+        desc: "讓開發者將 Claude Code CLI 的模型請求導向企業閘道或第三方中轉伺服器的環境變數。",
+        role: "LiteLoaderCC 實測發現修改此變數只改變模型推理終點，CLI 仍會繼續將事件遙測回傳至寫死的 api.anthropic.com（並標記 custom_base_url）。",
+        related: ["claude-code-cli", "telemetry", "1p-3p"]
+      },
+      "sentry-landfill": {
+        en: "Sentry / Landfill (claude.ai/api/landfill)",
+        zh: "錯誤追蹤與崩潰傾印通道",
+        cat: "平台與遙測",
+        desc: "Sentry 是常見的軟體錯誤回報服務；B1anYu 審計發現 Claude Desktop 20.3155.1 已將其遷移至第一方自建端點 claude.ai/api/landfill/desktop/v1。",
+        role: "除錯誤堆疊與系統設定外，崩潰轉儲（crash dump）可能包含未脫敏記憶體快照，且無一般個人關閉開關。",
+        related: ["telemetry", "datadog-rum", "hosts-file"]
+      },
+      "datadog-rum": {
+        en: "Datadog RUM (Real User Monitoring)",
+        zh: "Datadog 真實用戶網頁效能監控",
+        cat: "平台與遙測",
+        desc: "第三方前端效能與錯誤監控工具，用於追蹤頁面載入時間與操作異常。",
+        role: "Claude Desktop 渲染層的五條上報通道之一（錄屏取樣為 0），受分析同意偏好或瀏覽器 GPC 訊號控制。",
+        related: ["telemetry", "gpc", "sentry-landfill"]
+      },
+      "gpc": {
+        en: "GPC (Global Privacy Control)",
+        zh: "全球隱私控制瀏覽器訊號",
+        cat: "法規與治理",
+        desc: "一種由瀏覽器自動發送的標準隱私標頭（navigator.globalPrivacyControl），向網站表明用戶拒絕被追蹤或出售個人資料。",
+        role: "B1anYu 審計證實 GPC 在 1P 模式下可阻斷 Claude Desktop 的一方產品事件，但無法阻斷 Umber Finch 裝置檢查或 3P 遙測。",
+        related: ["telemetry", "gdpr-eprivacy", "feature-gate"]
+      },
+      "oauth": {
+        en: "OAuth",
+        zh: "開放授權登入協定",
+        cat: "平台與遙測",
+        desc: "讓應用程式在無需直接取得用戶密碼的情況下，透過授權權杖（Token）驗證身份的標準協定。",
+        role: "Claude Desktop 透過 OAuth 完成登入或權杖續期後約 45 秒，也可能觸發一次不受 24 小時節流限制的 Umber Finch 檢查。",
+        related: ["1p-3p", "device-check-token"]
+      },
+      "device-fingerprinting": {
+        en: "Device Fingerprinting",
+        zh: "裝置指紋識別技術",
+        cat: "網路與代理",
+        desc: "透過收集一台裝置的數十到上百項軟硬體特徵（硬體 ID、螢幕解析度、時區、字型、網路環境等）組合出近乎唯一的裝置識別輪廓。",
+        role: "Umber Finch 爭議的核心焦點：這類技術常見於銀行防盜刷與遊戲反作弊，但未事前揭露且採遠端解密黑箱執行，被批評已遠超一般生產力軟體界線。",
+        related: ["machineguid", "tpm", "gdpr-eprivacy", "spyware-trojan"]
+      },
+      "account-farm": {
+        en: "Account Farm & Unauthorized Reseller",
+        zh: "帳號農場（批次養號）與違規轉售商（號商）",
+        cat: "法規與治理",
+        desc: "利用自動化腳本、代理池與虛擬機大量註冊平台帳號，並將有補貼的訂閱額度拆賣給不支援地區用戶或用於模型蒸餾的灰黑產業者。",
+        role: "Anthropic 員工 Addy Osmani 給出的官方理由：Umber Finch 測試旨在揪出帳號農場與違規轉售 Claude 存取權限的行為。",
+        related: ["model-distillation", "credential-stuffing", "hypervisor"]
+      },
+      "model-distillation": {
+        en: "Model Distillation",
+        zh: "模型蒸餾（大規模擷取輸出以訓練競品模型）",
+        cat: "法規與治理",
+        desc: "透過大量自動化提問擷取先進 AI 模型的回答與推理過程，作為訓練資料來快速提升另一個模型的技術（未授權大規模蒸餾違反服務條款）。",
+        role: "2026 年 2 月 Anthropic 曾指控多個實驗室動用約 24,000 個假帳號進行逾 1,600 萬次對話蒸餾，12 月 16 日的封號潮亦以此為主因之一。",
+        related: ["account-farm", "credential-stuffing"]
+      },
+      "credential-stuffing": {
+        en: "Credential Stuffing & Session Hijacking",
+        zh: "撞庫攻擊與工作階段劫持",
+        cat: "網路與代理",
+        desc: "撞庫是拿他處外洩的帳密清單自動化嘗試登入；工作階段劫持則是竊取已登入的 Cookie 或 Token 冒充原用戶操作。",
+        role: "Anthropic 寫在 wrapper.js 內的官方警示文字直接以此作為理由，稱逆向或繞過 Umber Finch 屬於反偵測與防禦規避行為。",
+        related: ["account-farm", "umber-finch"]
+      },
+      "spyware-trojan": {
+        en: "Spyware / Trojan (NIST Definition)",
+        zh: "間諜軟體／木馬程式（社群爭議定性）",
+        cat: "法規與治理",
+        desc: "依美國國家標準暨技術研究院（NIST）定義，Spyware 指在用戶不知情下秘密安裝並收集個人或組織資訊的軟體；Trojan 指偽裝成正常程式卻暗中執行未告知行為的軟體。",
+        role: "反對派（如 Nadim Kobeissi、HN 熱門貼）據此痛批 Umber Finch 為間諜軟體／木馬；中立派（CellCog、MLQ.ai）則認為它未讀聊天與檔案，定性為「未透明揭露的激進反詐欺指紋採集」更精準。",
+        related: ["device-fingerprinting", "user-level", "opaque-payload"]
+      },
+      "user-level": {
+        en: "User-level vs Kernel-level",
+        zh: "使用者空間權限 vs 作業系統核心層權限",
+        cat: "系統與硬體識別",
+        desc: "User-level 是一般應用程式的運作權限（如瀏覽器、桌面 App）；Kernel-level 則需安裝作業系統核心驅動程式（如部分遊戲反作弊 Vanguard），擁有最高系統控制權。",
+        role: "社群曾誤傳 Umber Finch 是「Kernel-level 間諜軟體」（如 @AcerFur），但實測證實它只是在普通 User-level 執行的 Electron WASM 與原生外掛，並未安裝核心驅動。",
+        related: ["native-binding", "electron", "spyware-trojan"]
+      },
+      "gdpr-eprivacy": {
+        en: "GDPR & EU ePrivacy Directive Art. 5(3)",
+        zh: "歐盟一般資料保護規則與電子隱私指令第 5(3) 條",
+        cat: "法規與治理",
+        desc: "歐盟兩大隱私核心法規：ePrivacy 第 5(3) 條規定除非提供服務「嚴格必要」，否則存取用戶終端裝置資訊皆須事前明示同意（opt-in）；GDPR 則規範可識別個人的資料處理與合法依據。",
+        role: "Reddit 與歐盟開發者質疑：即使硬體 ID 不含聊天正文，組合起來仍屬個人資料，且未經明確同意即讀取 136 項裝置狀態恐觸犯 ePrivacy 與 GDPR 透明原則。",
+        related: ["device-fingerprinting", "gpc", "hipaa"]
+      },
+      "hipaa": {
+        en: "HIPAA & customerKey (Enterprise Compliance)",
+        zh: "美國醫療隱私法與企業自管金鑰合規豁免",
+        cat: "法規與治理",
+        desc: "HIPAA 是美國嚴格規範醫療個資保護的聯邦法律；customerKey 指企業客戶自持加密金鑰（ZDR / 高合規等級）的商業合約設定。",
+        role: "程式碼證實所有受 HIPAA 監管、持有 customerKey、非預設資料保留期或企業 IT 設定 disableEssentialTelemetry 的組織帳號，全數被排除在 Umber Finch 觸發名單之外。",
+        related: ["feature-gate", "gdpr-eprivacy", "rdp-ssh-ad"]
+      },
+      "kms": {
+        en: "KMS (Key Management Service)",
+        zh: "Windows 金鑰管理服務（大量授權啟用機制）",
+        cat: "系統與硬體識別",
+        desc: "微軟提供給企業內網批次啟用 Windows 的機制，同時也常被非官方盜版工具用來模擬啟用。",
+        role: "Umber Finch 內層查詢 Windows 授權、是否啟用與 KMS 相關狀態，用以區分一般個人裝置、企業電腦與批次複製的虛擬機映像檔。",
+        related: ["hypervisor", "machineguid"]
+      },
+      "reverse-engineering": {
+        en: "Reverse Engineering (Static & Dynamic)",
+        zh: "逆向工程（靜態反組譯與動態分析）",
+        cat: "逆向與反篡改",
+        desc: "透過解包安裝檔、閱讀編譯後程式碼（靜態）以及監控執行中記憶體與網路封包（動態），還原閉源軟體內部運作邏輯的技術。",
+        role: "整個事件之所以曝光，正是因為 LiteLoaderCC 對 Windows/macOS/Android 客戶端進行靜態解包 + 動態抓包解密，並由 B1anYu 與 Sulat 獨立驗證。",
+        related: ["app-asar", "packet-capture", "offline-harness", "frida"]
+      }
+    };
+
+    // =========================================================================
+    // 2. OVERVIEW & TIMELINE DATA
+    // =========================================================================
+    const OVERVIEW_DATA = {
+      lead: "2026 年 12 月底，開源社群 {{liteloadercc}} 拆解 {{claude-desktop}} 安裝檔，揭露一個平常以 {{aes-256-gcm}} 加密休眠、登入後由伺服器下發 {{grant}} 金鑰才能現場解開的 {{wasm}} 裝置檢查模組「{{umber-finch}}」。離線測試顯示它可執行 153 次原生系統查詢並生成 136 欄位報告；消息於 12 月 27 日在 X 平台爆紅後，Anthropic 工程師 Addy Osmani 證實此為針對部分帳號、打擊 {{account-farm}} 的反濫用測試並稱已關閉，但事件隨即在 Hacker News 與資安圈引爆更猛烈的透明度與隱私危機。",
+      verdicts: [
+        "【已證實】resources/umber-finch.bin 真實存在於 Windows、macOS、Linux 版 Claude Desktop 中，採 {{aes-256-gcm}} 加密、由 {{feature-gate}} 與伺服器 {{grant}} 解鎖，透過 {{native-binding}} 在 {{user-level}} 權限下查詢硬體識別碼、{{tpm}}、{{defender}}、{{bitlocker}}、{{hypervisor}}、{{frida}}／{{hook-library}}、{{hosts-file}} 與 {{proxy-7890}} 等資訊，且外層含 5 秒鍵鼠次數統計（不含按鍵字元）。",
+        "【已證實但常被誇大】153 次查詢／136 欄位來自開發者以 node.exe 執行的 {{offline-harness}} 測試，並非每個用戶每次登入都會全數上傳；單次真實 {{packet-capture}} 中伺服器點名 26 項外層檢查並收到 20 項明文 facts + 固定 8,291 bytes 的 {{opaque-payload}}。亦無任何證據顯示其為 kernel-level 驅動，或有讀取用戶聊天正文、檔案或按鍵內容。",
+        "【官方已承認與尚未回答】Addy Osmani（Anthropic {{claude-code-cli}} 團隊）是迄今唯一直接回應者，證實測試存在、稱未讀聊天且已關閉。但 Anthropic 尚未發布公司正式聲明，也未說明：受測帳號數量、實際收到哪些欄位、已收資料是否刪除、是否曾直接觸發 12 月封號潮，以及何時會將二進位檔自安裝包移除。"
+      ]
+    };
+
+    const TIMELINE = [
+      {
+        date: "2026-12-10",
+        tag: "政策前奏",
+        tone: "muted",
+        title: "Anthropic 現行 Privacy Policy 生效",
+        desc: "條文概括列出會自動蒐集裝置類型、作業系統、時區、IP 與 device / probabilistic identifiers 用於防詐欺與濫用，但未具體提及 {{defender}}、本機監聽連接埠或 5 秒鍵鼠計數。",
+        jump: "d3c-p1"
+      },
+      {
+        date: "2026-12-15",
+        tag: "程式碼上線",
+        tone: "warn",
+        title: "umber-finch.bin 首次現身官方安裝包",
+        desc: "獨立媒體 Sulat 比對官方下載檔發現，該加密模組最早出現於 12 月 15 日的 Linux 釋出版，並在 9 天內膨脹近 5 倍（Windows 版也由 19.39161.4 的 191 KB 增至 20.3155.1 的 255.6 KB）。",
+        jump: "d1b-p8"
+      },
+      {
+        date: "2026-12-16",
+        tag: "事件導火線",
+        tone: "err",
+        title: "大規模封號潮爆發；開發者 WJZ_P 帳號遭鎖",
+        desc: "Anthropic 工程師 Lydia Hallie 在 X 承認嚴打 {{account-farm}}、{{model-distillation}} 與不支援地區時誤傷部分正常付費用戶。同日晚間 ~20:00（台灣時間），WJZ_P 的 5 個月付費 Ultra 帳號突遭鎖定、申訴遭拒，隔日新開 Pro 帳號僅活 3 天又遭封，促使其動手拆包逆向。",
+        jump: "d3c-p5"
+      },
+      {
+        date: "2026-12-24 18:53 ～ 12-25 01:20 (UTC+8)",
+        tag: "全網首發",
+        tone: "primary",
+        title: "LiteLoaderCC 首次公開 Umber Finch 逆向報告",
+        desc: "knowen 於 12/24 18:53（10:53 UTC）首次在 GitHub 記錄 resources/umber-finch.bin；6.5 小時後 WJZ_P 於 12/25 01:20（12/24 17:20 UTC）發表全網第一篇 Umber Finch 專文（DOC-1A），摸清觸發條件與外層 38 欄位，唯當時尚無伺服器 {{grant}} 金鑰。",
+        jump: "d1a-p0"
+      },
+      {
+        date: "2026-12-25 21:59 ～ 22:48 (UTC+8)",
+        tag: "突破解密",
+        tone: "primary",
+        title: "成功抓包取得 grant 金鑰並離線跑出 153 查 / 136 欄",
+        desc: "WJZ_P 以 network-inspector 實抓 Windows 20.3155.1 的 {{device-check-token}}，以 {{grant}} 前 32 bytes 解開 {{umber-finch}} 得到 61.7 KB {{wasm}}，於 {{offline-harness}} 跑出 153 次查詢、136 欄位報告，並發布完整版與更正（DOC-1B）。",
+        jump: "d1b-p0"
+      },
+      {
+        date: "2026-12-26 21:27 (UTC+8)",
+        tag: "證據開源",
+        tone: "link",
+        title: "獨立披露倉庫公開加密原檔、金鑰與反組譯碼",
+        desc: "LiteLoaderCC 建立 claude-risk-control-report 倉庫，直接公開 umber-finch.bin、32-byte key.hex、program.wasm/wat、wrapper.js 原文（含官方警示文字 DOC-3B）與離線驗證腳本 decrypt.mjs，並涵蓋 Desktop、CLI 與 Android 三端。",
+        jump: "d3b-p1"
+      },
+      {
+        date: "2026-12-27 11:32 (UTC+8)",
+        tag: "全網引爆",
+        tone: "err",
+        title: "@WildVariable01 於 X 發出 128 項清單爆文",
+        desc: "簡中爆文（DOC-2）迅速累積 289K+ 瀏覽並獲英文圈翻譯轉載至 Reddit、Digg（話題總覽 929K+）與多國媒體；英文 @pulse_petal 貼文亦衝破 320K 瀏覽、@beffjezos 喊出「Get Claude out of your systems. ASAP」。同日獨立研究者 B1anYu 也發表 20.3155.1 審計佐證模組存在。",
+        jump: "d2-p0"
+      },
+      {
+        date: "2026-12-28 03:55 (UTC+8)",
+        tag: "官方回應",
+        tone: "success",
+        title: "Addy Osmani 回覆證實測試存在並宣布已關閉",
+        desc: "在爆文發出 16 小時 23 分後，Anthropic 工程師 Addy Osmani 在 X 直接回覆 @WildVariable01（DOC-3A），證實為反帳號農場與轉售測試、稱未讀取聊天且已關閉，並表示若未來正式採用會再說明原理。",
+        jump: "d3a-p1"
+      },
+      {
+        date: "2026-12-28 上午～目前",
+        tag: "二次發酵",
+        tone: "warn",
+        title: "衝上 Hacker News 冠軍、安全學者痛批與獨立查核並起",
+        desc: "Addy 回應反成「官方實錘」，以「Anthropic engineer confirms putting a trojan in Claude Desktop」登上 HN 首頁（760+ 分、212+ 留言）；密碼學者 Nadim Kobeissi 呼籲立刻移除。同時 CellCog、explainx.ai、CASRAI 等呼籲區分離線上限與實際上傳，並追問未解的留存與範圍問題。",
+        jump: "sec-compare"
+      }
+    ];
+
+    // =========================================================================
+    // 3. PRIMARY DOCUMENTS (FULL VERBATIM ORIGINALS + TAIWANESE TRANSLATIONS)
+    // =========================================================================
+    const DOCUMENTS = {
+      first: [
+        {
+          id: "DOC-1A",
+          badge: "DOC-1A · 全網最早 Umber Finch 專文（初版）",
+          badgeTone: "primary",
+          title: "《Claude 桌面端「设备检查」逆向结论》（GitHub 初始版本 commit 9e252a2e）",
+          meta: [
+            { k: "作者", v: "WJZ_P（協作者 knowen 稍早 6.5 小時前於 commit 40e481ea 首次在靜態報告列出 resources/umber-finch.bin）" },
+            { k: "發布平台", v: "GitHub — LiteLoaderCC/LiteloaderCC (docs/device-check-umber-finch-conclusions.md)" },
+            { k: "精確發布時間", v: "2026-12-24 17:20:09 UTC（台灣時間 2026-12-25 01:20:09 UTC+8）" },
+            { k: "檢視版本與狀態", v: "Windows Claude Desktop 19.39161.4 靜態逆向（尚未抓包取得 grant 金鑰）" },
+            { k: "原文連結", v: "https://github.com/LiteLoaderCC/LiteloaderCC/blob/9e252a2e/docs/device-check-umber-finch-conclusions.md", isUrl: true }
+          ],
+          note: "說明：在更早的 2026-12-24 10:53:17 UTC（台灣時間 18:53:17），knowen 在 commit 40e481ea 提交的 docs/claude-desktop-risk-control.md 第 23 與 28 行首次點名「resources/umber-finch.bin」，當時將其列為反詐欺組件並暫不展開。6.5 小時後的這份 DOC-1A，則是全網第一篇針對 Umber Finch 展開結構分析的完整公開文章。以下逐字收錄全部 79 行原文並附台灣用語繁體中文翻譯。",
+          defaultOpen: false,
+          paragraphs: [
+            {
+              pid: "d1a-p0",
+              label: "DOC-1A · 標頭與摘要",
+              orig: `# Claude 桌面端“设备检查”逆向结论\n\n> 整理日期：2026-12-25\n> 对象：Claude Desktop Windows 19.39161.4（lab/unpacked/app）\n> 一句话：外层采集和加密/VM 加载器已查清；加密核心仍未解开，本机也没有抓到解密所需的服务器 grant。`,
+              zh: `【Claude 桌面端「裝置檢查」逆向結論】\n整理日期：2026-12-25｜對象：{{claude-desktop}} Windows 19.39161.4。\n一句話摘要：外層採集與加密／VM 載入器已查清；加密核心仍未解開，本機也沒有抓到解密所需的伺服器 {{grant}}。`
+            },
+            {
+              pid: "d1a-p1",
+              label: "DOC-1A · 先說結論 (1-5)",
+              orig: `## 先说结论\n\n1. 代码里的设备检查叫 umber-finch。程序内嵌的说明自称用于区分真实账号和虚假、被盗账号；这是反欺诈用途的程序自述，服务端实际怎么用客户端看不到。\n2. 它不是“每次登录都会发”的普通遥测：只在 1p 账号登录模式运行，3p 一定不发；还要远程开关 4002574122 打开、账号/组织满足多项合规条件。没有找到个人开关。\n3. 外层会采集的范围比“硬件概况”大，包括硬件、显示、语言时区、电源/锁屏、安装渠道、DevTools 状态、管理员权限、TLS 证书异常、硬件密钥证明、5 秒键鼠计数等。\n4. 加密程序 resources/umber-finch.bin 是一个 AES-256-GCM 加密的 3 候选块文件；key 来自服务器随第一次响应下发的 grant。没有 grant 就解不开。明文是一段运行在自定义 wasm 虚拟机里的反欺诈程序，不是可以直接读的 JS 源码。\n5. 本机没有可用 grant：当前跑的是 3p；唯一 1p 账号在 12-24 被服务端 403 拒绝后登出；本机缓存的 1p 远程配置里开关是默认关。现有证据显示本机没有真正走到发送；没有抓包，也没有解密出内层程序。`,
+              zh: `【先說結論】\n1. 程式碼裡的裝置檢查名為 {{umber-finch}}。程式內嵌說明自稱用於區分真實帳號與虛假、被盜帳號；這只是反詐欺用途的程式自述，伺服器實際怎麼使用從客戶端看不到。\n2. 它不是每次登入都發的普通 {{telemetry}}：只在 {{1p-3p}} 的 1P 帳號登入模式運作，3P 絕對不發；還需遠端 {{feature-gate}} 4002574122 開啟、帳號／組織符合多項合規條件，且找不到個人關閉開關。\n3. 外層採集範圍遠超「硬體概況」，包含硬體、顯示器、語言時區、電源／鎖屏、安裝管道、DevTools 狀態、系統管理員權限、{{tls-root}} 異常、{{hardware-attestation}}、5 秒鍵鼠計數等。\n4. 加密檔 resources/umber-finch.bin 是由 {{aes-256-gcm}} 加密的 3 個候選塊容器；金鑰來自伺服器首次回應下發的 {{grant}}，沒有 grant 就解不開。明文是跑在自訂 {{wasm}} 虛擬機裡的反詐欺程式，而非可直接閱讀的 JS 原始碼。\n5. 當時本機尚無可用 grant（測試機正跑 3P，唯一 1P 帳號在 12/24 被伺服器回傳 403 後強制登出，本機快取的遠端開關為預設關閉），尚未完成抓包或內層解密。`
+            },
+            {
+              pid: "d1a-p2",
+              label: "DOC-1A · 觸發時機與資格",
+              orig: `## 它什么时候运行\n\n- 只在 1p：第三方推理（3p）不触发。\n- 要先有远程开关：功能门 4002574122 为开。本机 2026-12-23（UTC）的 1p 缓存里是默认关（当时 1p 已/正在登出），这只代表本机当时快照。\n- 账号和组织资格：当前账号和组织匹配；所有 membership 组织都不是 HIPAA 受监管组织且无 customerKey；不在合规受限/托管受限模式；生效配置没有关闭 essential telemetry。\n- 时间：启动、登录或切换账号后约 30 秒尝试一次；OAuth 授权成功或续期后约 45 秒还可能再尝试一次。只有“启动”这一类每账号约 24 小时最多一次。\n- 请求：先发第一次请求领任务，再发最终请求交结果；特殊情况下最多再加两次中间请求。发请求前还会读取账号和组织信息核对资格。\n\n> 正常失败不弹窗、不拦截使用；多数情况静默，包装自身抛异常时才写一行本地日志。若意外异常跑到外层兜底，可能进入 Sentry 错误上报。`,
+              zh: `【何時運行】\n• 僅限 {{1p-3p}} 的 1P 帳號模式；3P 不觸發。\n• 須遠端 {{feature-gate}} 4002574122 開啟（2026-12-23 UTC 本機快取顯示預設關閉）。\n• 帳號與組織資格：目前帳號與組織吻合；所有所屬組織皆非 {{hipaa}} 受監管組織且無 customerKey；不在合規／託管受限模式；未關閉 essential telemetry。\n• 觸發時機：啟動、登入或切換帳號後約 30 秒嘗試一次；{{oauth}} 授權成功或續期後約 45 秒可能再試一次。其中一般啟動路徑每帳號約 24 小時最多一次。\n• 請求流程：先送第一次請求領任務，再送最終請求交結果；特殊情況最多加兩次中間請求。失敗時多數靜默、不彈窗也不阻擋使用，偶發未捕獲異常才可能進入 {{sentry-landfill}} 錯誤上報。`
+            },
+            {
+              pid: "d1a-p3",
+              label: "DOC-1A · 外層 38 欄位與數據分流",
+              orig: `## 它会看什么\n\n服务端在第一次响应里点名本次要哪些项；没点名的客户端不采集。外层实现了约 38 个字段，按类别：\n\n- 硬件与系统：OS 版本与构建号、CPU 架构/型号/核数、内存、GPU 厂商/设备 ID 与驱动、最多 8 个显示器参数、BIOS 厂商/型号、安装渠道、主目录所在磁盘总容量\n- 语言与时区：系统 locale、国家码、首选语言（最多 4）、时区\n- 运行与电源：开机时长、是否电池供电、空闲时长分档、是否锁屏、是否远程桌面会话\n- 调试与安全环境：DevTools 是否允许/打开、Node inspector 是否连接、userData 是否非默认、keyring 后端、是否管理员权限、是否见过给 Anthropic 域名的非公共根证书\n- 应用与启动：应用版本、构建年龄、--startup、主 bundle 启动耗时、PID、userData 路径、代理解析结果\n- 行为：拿到 grant 且被点名时，主窗口 5 秒内的键鼠事件次数（不读键值、坐标或文字）\n- 证明与密钥：被要求时用系统硬件密钥对摘要签名并发送公钥/签名；被点名时生成 16 字节本地随机值并用系统安全存储加密保存\n\n数据去向不一样：\n- 一部分常规字段直接进入最终提交内容。\n- 另一部分（DevTools 状态、TLS 根异常、非默认 userData、--startup、版本/构建年龄/启动耗时；以及 grant 时的键鼠计数、代理解析、userData 完整路径、本地随机值、Node/Electron 版本等）只交给本地加密 worker，可能影响它返回的结果。既不能说它们一定直接上传，也不能说它们一定不上传。\n- 硬件密钥公钥/签名单独作为证明发送；grant 模式还会带最多 16 个 membership id 的域分离哈希。`,
+              zh: `【它會看什麼（外層約 38 個欄位）】\n伺服器在首次回應裡點名本次要哪些項目，沒點名的客戶端不採集。分類涵蓋：硬體與系統（OS、CPU、記憶體、GPU、最多 8 台螢幕、BIOS、磁碟容量）、語言與時區、運行與電源（開機時長、電池、閒置分檔、鎖屏、{{rdp-ssh-ad}} 遠端工作階段）、除錯與安全環境（DevTools、Node inspector、{{tls-root}}、系統管理員權限）、應用與啟動資訊、行為（拿到 {{grant}} 且被點名時統計主視窗 5 秒鍵鼠事件次數，不讀按鍵內容、座標或文字）、以及 {{hardware-attestation}} 與本機 16-byte 隨機值。\n資料去向分為三類：部分常規欄位直接進最終提交；部分環境／行為欄位只交給本機加密 worker 處理（可能影響回傳結果，不能斷言一定直接上傳或一定不上傳）；硬體金鑰公鑰／簽章獨立送出。`
+            },
+            {
+              pid: "d1a-p4",
+              label: "DOC-1A · 加密核心結構與免責聲明",
+              orig: `## 加密部分是什么\n\n- umber-finch.bin（191,337 字节）由 3 个互斥候选块组成，每块是 AES-256-GCM 密文。解密 key 是服务器 grant 解码后的前 32 字节；程序依次尝试，第一个认证成功的块就是明文。\n- 没有本地 key、没有 KDF、没有默认 key；grant 只存在内存里，不落盘。因此无 grant 时不存在可行的离线解密路径。\n- 解密后的内容是 描述 JSON + wasm，运行在自定义 wasm 宿主 VM 中；不是把 JS 解密后 eval。\n- VM 直接可见的全局只有少量 JS 内建，没有 process、require、文件系统或 fetch 等入口，wasm 导入也只有内存桥接。但它能读外层给的字段、服务器 challenge、Node/Electron 版本，并调用本地密码学辅助、wrap（把数据用服务器公钥封装后随返回值外带）以及原生 ask。\n- ask 的原生实现还没查清；不能把加密程序当成纯计算，也不能断言它只处理了外层给的字段。\n- 免责声明：代码内嵌一段反欺诈说明，称详细写这些检查会成为欺诈规避指南。本项目的公开文档只记录隐私事实，不提供伪造设备、绕过 gate/服务端校验或规避检测的操作方法；逐项字段、协议校验、容器和 VM 内部细节放在不随仓库公开的本地技术附录。`,
+              zh: `【加密部分是什麼】\n• 19.39161.4 版的 umber-finch.bin（191,337 bytes）由 3 個互斥的 {{aes-256-gcm}} 候選塊組成，金鑰為伺服器 {{grant}} 解碼後前 32 bytes，無本機預設金鑰、不落盤。\n• 解密後是 {{json-descriptor}} + {{wasm}}，執行於自訂 WASM 虛擬機，而非 eval 明文 JS。\n• VM 沒有直接的 Node 檔案／網路入口，但能呼叫本機密碼學輔助、wrap 與原生 ask（當時尚未查清 ask 實作，作者已謹慎警告不能把它當作純計算）。\n• 首次提及程式碼中內嵌了 Anthropic 的反詐欺警示說明（詳見 DOC-3B）。`
+            },
+            {
+              pid: "d1a-p5",
+              label: "DOC-1A · 對外掛影響與未解之謎",
+              orig: `## 对 LiteLoaderCC 用户意味着什么\n\n不能确定会不会被识别。已确认检查会看调试状态、安装渠道、数据目录是否非默认、安全存储/提权等环境信号；注入后的应用签名发生变化是事实，但现有外层代码里没有找到设备检查校验应用签名的逻辑。加密程序内部是否另做签名/完整性校验，因为未解密而未知。\n\n## 哪些还不知道\n\n- 加密程序内部的具体检查项、阈值、是否访问额外系统状态、是否内部反调试。\n- 原生 ask / umberFinchStep 到底能做什么、是否访问硬件或网络。\n- 3 个候选块分别对应什么（平台？批次？不同 grant？目前未知）。\n- 服务端实际给哪些账号开开关、点名哪些项、收到后怎么用、保存多久。\n- 本机没有实际抓包；请求/响应结构来自静态代码。没有在有效 1p 登录上观察过实际发送。\n- 本次只核对 Windows 19.39161.4；macOS 19.39161.7 是此前分析版本，两者未逐字比对。\n\n## 如果要继续\n\n需要一份合法的 device_check_token 响应里的 g（grant），或已登录且开关开启的 1p 环境。只需 grant 解码后的前 32 字节就能离线解开容器；有了完整 grant/challenge/next 才能复现入口并观察程序怎样调用 ask/wrap。请不要把 grant、cookie、账号/组织标识贴到公开 issue 或提交里。`,
+              zh: `【初版階段的未解疑問與後續方向】\n作者誠實標記當時「不確定 {{liteloadercc}} 是否會被辨識」（外層沒看到應用簽章校驗，但加密核心未解開），並列出 6 項未知：內層具體檢查項、原生 ask 與 umberFinchStep 的能力、3 個候選塊的區分規則、伺服器觸發比例與留存規則、尚未實機抓包、尚未逐字比對 macOS。並點出下一步只要取得合法的 {{device-check-token}} 回應裡的 g（{{grant}}），即可離線解開容器——這也在不到 24 小時後的 12/25 晚間實現。`
+            }
+          ]
+        },
+        {
+          id: "DOC-1B",
+          badge: "DOC-1B · 首次完整解密報告（153 查 / 136 欄源頭）",
+          badgeTone: "primary",
+          title: "《Claude 桌面端设备检查 umber-finch 全流程分析报告》（commit 1929eca1 完整更正版）",
+          meta: [
+            { k: "作者", v: "WJZ_P（LiteLoaderCC 專案；12/25 14:31 UTC 推送解密版，17 分鐘後 14:48 UTC 核對記錄後發布更正版）" },
+            { k: "發布平台", v: "GitHub — LiteLoaderCC/LiteloaderCC (docs/device-check-umber-finch-conclusions.md)" },
+            { k: "精確發布時間", v: "2026-12-25 14:48:59 UTC（台灣時間 2026-12-25 22:48:59 UTC+8）" },
+            { k: "驗證版本與方法", v: "Windows 19.39161.4 靜態對照 + Windows 20.3155.1 本機 1P 實抓（21:59）、解密與離線 harness 執行" },
+            { k: "原文連結", v: "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md", isUrl: true }
+          ],
+          note: "說明：這份 315 行完整報告是全網所有「153 次查詢、136 個欄位、8,291 bytes、7890 埠 Clash 標籤、5 秒鍵鼠計數」資訊的最原始技術來源。隔日（12/26 21:27 台灣時間）作者再將其擴寫為三端披露倉庫 claude-risk-control-report 並附上可驗證的加密原檔與 key.hex；12/27 中午亦同步貼至 Bilibili 專欄、V2EX（t/1267917）與 LINUX DO。以下收錄完整 §0～§11 原文段落與台灣繁中翻譯。",
+          defaultOpen: true,
+          paragraphs: [
+            {
+              pid: "d1b-p0",
+              label: "DOC-1B · §0 一頁結論與更正聲明",
+              orig: `# Claude 桌面端设备检查 umber-finch 全流程分析报告\n\n> 整理日期：2026-12-25\n> 范围：Windows 桌面端 19.39161.4 静态分析；Windows 20.3155.1 本机实抓、解密和离线运行；部分对照 macOS 19.39161.7 的旧结论。\n> 说明：报告只记录机制、数据类别和隐私影响，不包含真实账号/组织标识、grant 值、本机机器标识或可直接用于绕过检查的操作配方。\n> 更正（2026-12-25）：重新核对离线运行的记录后，修正了输出长度的含义、136 个字段的适用范围、代理识别方式、NtQueryInformationProcess 的用途和 descriptor 长度，并补上遗漏的注入/篡改检测。\n\n## 0. 一页结论\n1. 代码里的设备检查叫 umber-finch，只在 1p 账号登录模式下运行；3p 不触发，而且受远程开关 4002574122、账号/组织合规条件等限制，没有找到个人开关。\n2. 外层包装会按服务端点名，采集硬件、显示、固件、语言时区、电源/锁屏、安装与调试状态、TLS 根异常、硬件密钥证明、5 秒键鼠计数等；部分字段直接上报，部分交给本地加密组件处理。\n3. 加密文件 resources/umber-finch.bin 每个版本固定，里面是多个互斥 AES-256-GCM 候选块；key 来自服务器第一次响应里的 grant 前 32 字节，不是本地写死的 key。\n4. 2026-12-25 晚在 Windows 20.3155.1 上完成了有效的 1p 抓包：network-inspector 从主进程 net.fetch 抓到了 device_check_token 的 200 响应，取得了 grant。\n5. 用这个 grant 解开了 20.3155.1 的 4 个候选块中的第 1 块，得到 descriptor + wasm，并在离线 harness 中加载新版原生 addon 运行成功：内层实际执行了 153 次原生查询，最终生成 136 个字段的报告 JSON。这份报告描述的是离线测试进程（node.exe，部分输入为占位值），不等于真实 Claude 当时上报的内容。\n6. 内层不是只加工外层字段：它通过原生 ask 查询调试器/虚拟机特征、进程已加载的模块（与注入/Hook 工具特征表比对）、进程命令行、Defender/Secure Boot/TPM/BitLocker、许可与开发者模式、MachineGuid 等机器标识、显卡/磁盘/固件、hosts 文件改写、网络/代理/远程访问状态、会话与用户环境等。\n7. grant key 不是“每个版本唯一”：同一个 20.3155.1 抓到的 key 也能解开 19.39161.4 旧文件的候选块 1；两版明文长度和 wasm 不同，descriptor 相同。key 更像按 cohort/账号/轮换批次下发，而不是版本专属常量。\n8. 仍然未知的部分包括：136 个报告字段与 153 个查询的逐项对应、输出尾部 16 字节校验值的算法、服务端如何使用/保存结果、key 的轮换范围和跨账号规则，以及 macOS 上是否完全同机制。`,
+              zh: `【§0 一頁結論與自我更正】\n1. 模組代號 {{umber-finch}}，僅於 {{1p-3p}} 的 1P 登入執行，受遠端 {{feature-gate}} 4002574122 與組織合規條件限制，無個人關閉開關。\n2. 外層依伺服器點名採集硬體、螢幕、韌體、語言時區、電源／鎖屏、除錯狀態、{{tls-root}}、{{hardware-attestation}} 與 5 秒鍵鼠計數。\n3. resources/umber-finch.bin 每個版本固定，內含多個互斥 {{aes-256-gcm}} 候選塊；金鑰來自伺服器首次回應的 {{grant}} 前 32 bytes。\n4. 2026-12-25 晚間在 Windows 20.3155.1 完成 1P {{packet-capture}}，成功取得 {{device-check-token}} 的 HTTP 200 回應與 grant。\n5. 用該 grant 解開 4 個候選塊中的第 1 塊得到 {{json-descriptor}} + {{wasm}}，於 {{offline-harness}} 載入新版 {{native-binding}} 執行出 **153 次原生查詢、136 欄位報告 JSON**。作者特別加粗提醒：**該報告描述的是離線測試行程 node.exe（部分輸入為佔位值），不等於真實 Claude 當時上報的內容**。\n6. 內層透過原生 ask 實際讀取除錯器、{{hypervisor}}、已載入模組（比對 {{frida}}／{{hook-library}}）、行程命令列、{{defender}}／{{secure-boot}}／{{tpm}}／{{bitlocker}}、授權與開發者模式、{{machineguid}}、硬體韌體、{{hosts-file}} 改寫與網路／代理／工作階段資訊。\n7. 同一把 grant 金鑰同時解開 20.3155.1 與舊版 19.39161.4 的第 1 塊，證明金鑰並非一版一鑰，較像按 cohort／帳號／輪換批次下發。\n8. 仍未知：136 欄位與 153 次查詢的逐項對應、尾部 16 bytes 校驗演算法、伺服器留存與用途、金鑰輪換規則及 macOS 實測細節。`
+            },
+            {
+              pid: "d1b-p1",
+              label: "DOC-1B · §1–§2 調查流程與觸發鏈路",
+              orig: `## 1. 调查过程总览\n- 一、静态逆向（12-25 凌晨）：拆 Windows 19.39161.4 的 wrapper / worker / umber-finch.bin；外层触发、数据项、协议轮廓和加载器查清；无 grant，内层未解。\n- 二、尝试本机捕获（12-25 凌晨）：查 1p profile、cookie、VSS 卷影、pagefile；唯一 1p 账号被 403 后登出；没有 grant；3p 不触发。\n- 三、准备抓包（12-25 下午至晚）：审查并安装 network-inspector 插件；确认 net.fetch → net.request 捕获链路。\n- 四、有效抓包（12-25 21:59 本地）：在 1p 登录后抓 device_check_token；取得 200 响应、894 字符 g，随后 a:2 提交 204。\n- 五、解密新版（12-25 22:xx）：从 20.3155.1 的 app.asar 抽出新版载荷；用 g 前 32 字节解密；4 块中第 1 块认证成功，得到 61,712 字节 wasm。\n- 六、离线运行（12-25 22:xx）：按新版 worker 重建 host，加载新版 claude-native-binding.node 执行 wasm；153 次 ask，均未抛出异常；输出 8291 字节（固定长度）；内存中提取到 136 字段明文报告。\n- 七、密钥对照（12-25 22:xx）：用同一个 grant 尝试旧版 19.39161.4 载荷；旧版候选块 1 也解开；证明不是一版一钥。\n\n## 2. 设备检查在哪里、何时运行\n调用链：账号登录态变化 → afterSignInReport（Uku） → 30 秒定时器 / OAuth 后约 45 秒 → 远程 gate 4002574122 → 懒加载 index.chunk-nor0q2vm.js → sendUmberFinch → POST /api/organizations/{org}/device_check_token → heavy-work-worker: Yse/Xse/Yde 解密并执行 umber-finch.bin。\n20.3155.1 的 wrapper 文件名变为 index.chunk-e7pacadj.js，主 bundle 为 index.chunk-5xh687h2.js，硬件密钥 tag 变成 umber-finch-p384。\n触发条件：部署模式必须是 1p（3p 在 MOn().type === "1p" 处就不发送）；远程 gate 4002574122 必须开；所有 membership 组织都必须没有合规标记、数据保留为默认值、没有 customerKey；不在合规受限/托管受限模式；生效配置没有关闭 essential telemetry；普通 launch 每账号约 24 小时最多一次，sign_in / grant 路径不受该节流限制。`,
+              zh: `【§1–§2 調查總覽與完整呼叫鏈】\n完整紀錄了 2026-12-25 從凌晨靜態逆向、晚間 21:59（UTC+8）成功在 1P 登入抓包、到 22:xx 完成解密與離線執行的七個階段。\n程式呼叫鏈為：登入狀態變化 → afterSignInReport → 30 秒計時器（或 {{oauth}} 後約 45 秒）→ 檢查遠端 {{feature-gate}} 4002574122 → 延遲載入 wrapper（20.3155.1 為 index.chunk-e7pacadj.js）→ sendUmberFinch → {{device-check-token}} → heavy-work-worker 解密並執行 umber-finch.bin。新版硬體金鑰標籤為 umber-finch-p384；觸發排除所有 {{hipaa}}、自持 customerKey、非預設資料保留或關閉 essential telemetry 的組織。`
+            },
+            {
+              pid: "d1b-p3",
+              label: "DOC-1B · §3 外層包裝與本機持久化",
+              orig: `## 3. 外层包装做了什么\n服务端在第一次响应里用 v 列表点名本次要采集的 dNN 字段；客户端只实现白名单，没点名的字段不采集。Windows 版实现约 38 个字段，分成三类去向：\n1. 直接 facts：进入最终 a:2 请求的 sync.r JSON（系统版本与构建号、CPU 架构/核数、内存、GPU、显示器参数、BIOS 厂商/型号、主目录磁盘总容量、语言/地区/时区、开机时长、电池、空闲分档、锁屏、远程会话、安装渠道、管理员令牌、代理等）。\n2. 交给加密 worker 的 given：随 app.given 传入，可能影响最终 n，不一定是直接上报（是否关闭 GPU 硬件加速、DevTools/inspector 三态、非默认 userData、安全存储后端、TLS 非公共根证书标记、--startup、版本/构建年龄/启动耗时、5 秒键鼠计数、grant 时求值的代理字符串、userData 完整路径、本地随机值、Node/Electron 版本等）。\n3. 单独证明：d39 硬件密钥证明（公钥 + 签名）放进 sync.k；d129 本地随机值经安全存储加密后落盘。\n\n外层还有本地持久化：\n- umber-finch 节流表：sha256(accountUuid) → 上次非 grant 发送时间；\n- umber-finch-3：safeStorage 加密的 16 字节 d129 随机值；\n- grant、challenge、响应、worker 返回的 n 不落盘。`,
+              zh: `【§3 外層包裝與本機快取】\n外層實作約 38 個 dNN 白名單欄位，僅在伺服器 v 清單點名時採集，分為：直接寫入 sync.r 的 facts、傳入加密 worker 的 given（含 5 秒鍵鼠計數、{{tls-root}}、userData 完整路徑等），以及單獨寫入 sync.k 的 d39 {{hardware-attestation}}。本機僅保存帳號雜湊節流表（umber-finch）與 safeStorage 加密的 d129 隨機值（umber-finch-3）；{{grant}}、{{challenge}} 與密文回應 n 皆不寫入硬碟。`
+            },
+            {
+              pid: "d1b-p4",
+              label: "DOC-1B · §4 真實抓包紀錄（26 項點名 / 20 項明文）",
+              orig: `## 4. 本轮真实抓包\n### 4.1 为什么之前抓不到\n旧 1p 账号在 12-24 被服务端 403 后 involuntary logout，cookie 已无 sessionKey；3p 不触发；缓存 gate 为默认关；本地未发现旧 grant 或明文。1p 重新登录后，务必先让 network-inspector 随 Claude 启动并打开记录；net.fetch 在 Electron 45 中最终经过 net.request，插件对 net.request 的包装可以拿到底层请求和响应正文。\n\n### 4.2 捕获到的内容\n2026-12-25 21:59:53（Asia/Shanghai）：\n- source: net，POST /api/organizations/{org}/device_check_token；\n- HTTP 200，application/json，响应 1,136 字节；\n- JSON 包含：c（64 字符 challenge）、v（26 个检查项）、u（[1]）、g（894 个 base64url 字符，解码 670 字节）。\n- 21:59:55 的最终 a:2 提交返回 HTTP 204，其中：r（20 个 facts 字段）、n（worker 输出，base64url 11,055 字符 → 8,291 字节）、k（含 d39 硬件密钥证明）、e（空错误数组）。\n> 注：响应里的 g 是 grant；页面的 browser_report 接口也走 /device_check_token，但属于浏览器侧另一套报告，不是 worker 用的 grant。`,
+              zh: `【§4 本輪真實抓包關鍵數據】\n2026-12-25 21:59:53（UTC+8），於 Windows 20.3155.1 真實攔截到 {{device-check-token}}：\n• 首次回應（HTTP 200，1,136 bytes）：含 64 字元 {{challenge}}、**26 個點名檢查項 v**、u=[1] 及 894 字元 {{base64url}} 的 {{grant}}（670 bytes）。\n• 兩秒後（21:59:55）最終提交（a:2，HTTP 204）：包含 **20 個外層 facts 欄位 (r)**、**8,291 bytes 加密 worker 輸出 (n)**、d39 硬體證明 (k) 與空錯誤陣列 (e)。`
+            },
+            {
+              pid: "d1b-p5",
+              label: "DOC-1B · §5 解密 umber-finch.bin 容器結構",
+              orig: `## 5. 解密 20.3155.1 的 umber-finch.bin\n### 5.1 容器\n20.3155.1 的 resources/umber-finch.bin 为 255,597 字节，由 4 个互斥候选块组成；每块是：\nu32_be(L) | nonce[12] | ciphertext[L-28] | tag[16]\n用抓到的 grant[0:32] 作为 AES-256-GCM key 依次试：\n- 只有候选块索引 1 通过认证；\n- 明文 62,530 字节；\n- 前 4 字节为 descriptor 长度 814；\n- 之后为 descriptor JSON（814 字节），剩余为 wasm（61,712 字节）；4 + 814 + 61,712 = 62,530。\n旧 19.39161.4 为 191,337 字节、3 个候选块；索引 1 明文 62,265 字节、wasm 61,447 字节；descriptor 与新版相同（SHA-256 一致）。\n\n### 5.2 解密后的结构\ndescriptor：kind: wasm、c（宿主 tag/action 码表）、n（导入/导出名表）。加载器在 wasm 实例化后调用 unpack，再 enter(I,0) 取得入口函数，用 6 个参数调用：grant[98:] 的 4 字节十六进制组数组、challenge、grant[32] marker、grant[33:98] P-256 公钥、env{agree,pad,random,wrap}、app{system,pid,given,versions,notice,ask}。`,
+              zh: `【§5 解密 20.3155.1 的 umber-finch.bin】\n255,597 bytes 的檔案由 4 個互斥 {{aes-256-gcm}} 區塊組成；使用 {{grant}}[0:32] 逐塊驗證後僅索引 1 通過，還原出 62,530 bytes 明文 = 4 bytes 長度 + 814 bytes {{json-descriptor}} + 61,712 bytes {{wasm}}。舊版 19.39161.4 則是 191,337 bytes、3 區塊，解出的 descriptor {{sha-256}} 與新版完全相同。載入器實例化 WASM 後傳入伺服器 P-256 公鑰、密碼學介面 env 與原生查詢介面 app.ask 等 6 組參數。`
+            },
+            {
+              pid: "d1b-p6",
+              label: "DOC-1B · §6 離線執行與 8,291 Bytes 加密輸出佈局",
+              orig: `## 6. 离线运行内层程序\n### 6.1 方法\n按新版 worker 的 host bridge 重建离线 harness；加载 20.3155.1 的 claude-native-binding.node，提供真实的：umberFinchAsk(grantKey, e, t) 原生查询、prime256v1 ECDH（agree）、crypto.randomBytes（random）、aes-256-ctr（pad）。不联网、不修改真实 profile、不发送任何报告。\n与真实客户端的差别：运行程序的是普通 node.exe，不是 Claude；pid、版本、命令行和已加载模块都属于测试进程；外层传入的 given 不是抓包得到的原值，其中代理字符串、本地随机值、提示文字等是占位值；因此这次运行能说明内层会查什么，不能说明真实 Claude 报告了什么值。\n\n### 6.2 运行结果\n- ask：153 次，均未抛出异常；env.agree：1 次（server 公钥 65 字节 → 返回 97 字节临时公钥+共享密钥）；env.random：2 次（32 字节、16 字节）；env.pad：1 次（32 字节 key、16 字节 IV、8192 字节 keystream）；env.wrap：未调用。\n- 结果长度：8,291 字节，与真实抓包中的 n 相同。但这个长度是固定的：另一次所有查询都返回假数据的对照运行，输出也是 8,291 字节。所以长度相同只说明输出格式一致，不能证明内容一致。\n- VM 内存中提取到明文报告 JSON：3,755 字符，136 个 v 字段，e: []；类型为 32 个 bool、30 个 int、47 个字符串、27 个列表。\n\n### 6.3 输出布局\n2 字节头（04 01） + 65 字节临时 P-256 公钥 + 16 字节随机 IV + 16 字节未知校验/标签 + 8192 字节 AES-256-CTR 密文 = 合计 8291 字节。\nECDH 共享密钥作为 AES-CTR key；服务端使用自己的私钥与临时公钥解密，客户端无法解开最终密文。`,
+              zh: `【§6 離線執行結果與不透明加密格式】\n在 {{offline-harness}} 載入 {{native-binding}} 執行後，WASM 發起 **153 次原生 ask 查詢**無異常，並在記憶體組裝出 3,755 字元、**136 個欄位**的明文 JSON（32 bool、30 int、47 字串、27 陣列）。接著以臨時 {{ecdh}}（P-256）協商金鑰並用 {{aes-256-ctr}} 加密塞入固定 8,192 bytes 緩衝區，加上標頭、臨時公鑰、IV 與 16 bytes 未知校驗碼，輸出**永遠固定 8,291 bytes** 的 {{opaque-payload}}——即使全部回傳假資料長度也相同，且本機端無法解密最終密文。`
+            },
+            {
+              pid: "d1b-p7",
+              label: "DOC-1B · §7 內層 153 次查詢分類、注入檢測與 7890 埠真相",
+              orig: `## 7. 内层程序实际做了什么\nprogram.wasm 通过 app.ask 调用原生 addon，在 Windows 上执行了 153 次查询。按类别归纳：\n- 调试/分析环境：CheckRemoteDebuggerPresent、NtQuerySystemInformation 多类系统信息；NtQueryInformationProcess 用的是信息类 60，读取进程命令行，不是调试查询。\n- 注入/篡改：枚举进程已加载的模块，并带有注入、Hook、沙箱和代理工具的特征表；另有启动参数和环境变量标签。\n- 虚拟机/沙箱：VMware、VirtualBox、QEMU、Parallels、Xen、AWS、GCE、Azure 相关服务键/注册表/固件特征；hypervisor 标记；ACPI/SMBIOS 固件表。\n- 安全与合规状态：Secure Boot、Windows Defender 服务/实时/篡改/签名状态、WSC 安全提供者、BitLocker、TPM（Tbsi_GetDeviceInfo）、代码完整性策略、Windows 激活/许可、KMS、开发者模式、Windows Insider、第三方安全服务、管理员/组令牌。\n- 机器标识与硬件：MachineGuid、SQM MachineId、CPU 型号/修订、GPU 驱动、磁盘/存储型号、主板/BIOS 信息、固件表、TPM 背书公钥与存储根公钥（PCP_EKPUB、PCP_SRKPUB）、显示器/音频设备、硬件配置文件 GUID、安装日期、产品 ID、开机 ID、处理器拓扑。\n- 网络/代理/远程访问：hosts 文件是否改写了 Anthropic/Claude/Cloudflare/Sentry/Datadog/Statsig/Stripe 等域名；网络接口/IP 表；本机 TCP 监听端口；网络参数/DNS；RDP 与 sshd 服务；域/AAD 加入信息；NTP 配置；代理软件标签（如 clash、sing_box）。\n- 会话/用户/上下文：WTS 会话类型、用户/管理员名、环境变量、传入的 userData 路径、代理字符串、DevTools 状态、GPU 加速、TLS 根异常、d129 本地随机值、Node/Electron 版本。\n\n### 7.1 注入与篡改检测\n解密后的程序内存里有这些特征：注入/插桩（frida-agent、frida-gadget）；Hook 库（MinHook、EasyHook、Detours、libsubstrate、ellekit、libdobby，统一标为 hook_library）；沙箱/网络重定向/时间伪造（Sandboxie sbiedll、proxychains、Proxifier、faketime）；启动参数和环境变量（no_sandbox、disable_gpu、headless、proxy_server、user_data_dir、mock_keychain、password_store_basic、ELECTRON_RUN_AS_NODE 等）；测试签名（test_signing）。离线运行时内存中出现了测试进程的 DLL 列表，说明模块枚举在 Windows 上实际执行了。对 LiteLoaderCC 内存中未搜到 liteloader 或 asar 字样，但部分字符串混淆，是否会被识别仍是不能确定。\n\n### 7.2 代理软件是怎么识别的\n- clash 来自端口，不是进程名。程序调用 GetExtendedTcpTable 读取 IPv4 监听端口，所用的表类型不含进程信息；程序里有 ^7890$ 这条规则。测试机上监听 7890 的其实是另一款代理软件，报告仍标成了 clash。也就是说，任何程序占用这个端口都可能得到同样的标签。\n- sing_box 的来源未确定。它出现在另一个报告字段里，但没有找到对应的查询或规则，不能写成“按进程名识别”。\n\n### 7.3 需要修正的旧判断\n1. 旧判断“VM 可能只处理外层字段”→ 新结论：通过原生 ask 读取大量系统 API，136 字段远多于外层。\n2. 旧判断“可能不查签名”→ 新结论：仍未见显式 Authenticode 调用，但确实查注入与 Hook，无法排除未走到的分支。\n3. 旧判断“可能每版一把 key”→ 新结论：同一 grant 可跨版解开 19.39161.4 与 20.3155.1 的块 1。`,
+              zh: `【§7 內層實際探測面、注入檢測與 7890 埠誤判真相】\n內層 153 次查詢涵蓋 8 大類：除錯環境與行程命令列、DLL 模組枚舉與反篡改（{{frida}}、{{hook-library}}、{{sandboxie}} 等）、{{hypervisor}} 與雲端特徵（{{smbios-acpi}}）、安全狀態（{{secure-boot}}、{{defender}}、{{bitlocker}}、{{tpm}}、{{kms}}）、硬體識別（{{machineguid}}、TPM EKPub/SRKPub）、網路與代理（{{hosts-file}}、{{rdp-ssh-ad}}、{{ntp}}、{{proxy-7890}}）、工作階段與用戶／管理員名稱及環境變數。\n★ 重大細節更正（§7.2）：報告明確指出「clash」標籤不是掃行程名稱，而是靠 {{proxy-7890}} 的 ^7890$ 連接埠規則硬套——任何程式佔用 7890 埠都會被貼上 clash 標籤；另外也修正了初版 DOC-1A 的三項舊判斷（包括 VM 能力、{{authenticode}} 與跨版金鑰）。`
+            },
+            {
+              pid: "d1b-p8",
+              label: "DOC-1B · §8–§11 跨版本對照、隱私影響與未解問題",
+              orig: `## 8. 密钥与版本的关系\n19.39161.4：载荷 191,337 B、3 块、解出索引 1、明文 62,265 B、wasm 61,447 B。\n20.3155.1：载荷 255,597 B、4 块、解出索引 1、明文 62,530 B、wasm 61,712 B。\n两版 descriptor SHA-256 相同。结论：umber-finch.bin 每版本固定；key 来自运行时 grant[0:32] 不落盘；一个 key 可跨版本复用，但只解开一个候选块。\n\n## 9. 对隐私与现有文档的影响\n1. 设备检查的报告面比之前公开描述更大（外层 38 字段只是起点，内层 136 字段覆盖注入、安全软件、虚拟机、机器标识、网络代理与用户会话）。\n2. 哪些数据最终出现在服务端报告中仍未完全逐项对应，但已确认内层实际查询上述类别。\n3. 从已执行的 153 个显式查询看，没有看到读取聊天正文或键鼠内容的调用：键鼠只在外层按次数统计；hosts 文件只查了指定域名列表；但部分单字母原生命令语义尚未逐一查清，不能据此断言所有分支都不读取其他内容。\n\n## 10. 尚未解决\n- 136 个 8 位 hex 报告字段与 153 个 ask 查询的完整映射；\n- 输出尾部 16 字节算法、random(32) 用途；\n- key 的 cohort/账号/时间轮换规则；\n- 服务端实际如何使用这些结果、保存多久、是否影响风控；\n- 其他版本、macOS / Linux 分支的实际执行路径（macOS/Linux 查询字符串已在内存中出现，但本次只跑了 Windows 分支）；\n- 真实 Claude 上报的 136 个字段的实际取值；\n- sing_box 标签的判定依据；\n- 注入/Hook 特征命中后写入哪个字段、服务端如何处理。\n\n## 11. 安全边界\n不公开 grant、cookie、账号/组织 UUID、本机报告 JSON、机器标识；不提供伪造设备、绕过 gate 或规避反欺诈配方；仅用于隐私透明度与安全审计。`,
+              zh: `【§8–§11 版本演進、隱私評估與未解盲區】\n比較 19.39161.4（191 KB / 3 塊）與 20.3155.1（255.6 KB / 4 塊）的結構成長。在隱私影響上，作者維持嚴謹口徑：**在已執行的 153 個明確查詢中未見到讀取聊天正文或按鍵內容的呼叫**，但也坦承仍有部分單字母原生指令語意未完全還原、136 欄位與 153 次查詢尚未 1 對 1 映射、以及伺服器端實際留存／是否導致封號皆屬未知。`
+            }
+          ]
+        }
+      ],
+
+      viral: [
+        {
+          id: "DOC-2",
+          badge: "DOC-2 · 全網最大迴響核心爆文（官方唯一直接回覆目標）",
+          badgeTone: "error",
+          title: "X（Twitter）用戶 @WildVariable01（野生变量）128 項完整清單貼文",
+          meta: [
+            { k: "作者", v: "野生变量 (@WildVariable01)" },
+            { k: "發布平台", v: "X（Twitter）" },
+            { k: "精確發布時間", v: "2026-12-27 03:32:50 UTC（台灣時間 2026-12-27 11:32:50 UTC+8，由 Snowflake ID 2137028909870858703 反推至毫秒）" },
+            { k: "迴響與擴散規模", v: "單貼 12/27 20:03 UTC 前即破 289,000+ 瀏覽；跨平台聚合話題（Digg）破 929.2K 瀏覽、7.8K 讚、3.7K 收藏、1.2K 轉發；直接引出 Addy Osmani 官方回覆，並催生 Hacker News 首頁 #1（760+ 分、212+ 留言）與 Reddit 多板爆文（r/Anthropic 330+、r/accelerate 618+）" },
+            { k: "原文連結", v: "https://x.com/WildVariable01/status/2137028909870858703", isUrl: true }
+          ],
+          note: "【完整逐字收錄說明】本則貼文是整個 Umber Finch 事件從中國開源開發圈破圈到全球 AI 社群與主流媒體的關鍵引爆點，更是 Anthropic 員工 Addy Osmani 唯一直接回覆的貼文。請特別留意其結構：開頭寫「153 次查詢、136 欄位」，下方卻列出九大類共 128 項（其中第 1–109 項為 Claude Desktop，第 110–128 項則是把 Claude Code CLI 的遙測與請求欄位合併寫入）。以下收錄全部 128 項完整原文與台灣繁體中文對照。",
+          defaultOpen: true,
+          paragraphs: [
+            {
+              pid: "d2-p0",
+              label: "DOC-2 · 開場與總述",
+              orig: `去他妈的，Anthropic ！！！\nClaude Desktop 内置了一个名为 Umber Finch 的设备检查模块。\n在 Windows 版离线测试中，该模块执行了 153 次系统查询，生成了包含 136 个字段的报告。\n以下是目前公开披露的具体采集和检查项目。`,
+              zh: `【開場白】\n以強烈情緒開頭（「去他媽的，Anthropic ！！！」），指出 {{claude-desktop}} 內建名為 {{umber-finch}} 的裝置檢查模組，並引述 Windows 離線測試的「153 次系統查詢、136 個欄位」作為全篇總綱，接著列出以下九大類共 128 項檢查項目。`
+            },
+            {
+              pid: "d2-p1",
+              label: "DOC-2 · 一、地理位置與語言 (1–4)",
+              orig: `一、地理位置与语言\n1. 系统语言\n2. 系统国家及地区设置\n3. 系统时区\n4. 系统时间同步配置（NTP）`,
+              zh: `【一、地理位置與語言 (1–4)】\n1. 系統語言｜2. 系統國家與地區設定｜3. 系統時區｜4. 系統時間同步設定（{{ntp}}）`
+            },
+            {
+              pid: "d2-p2",
+              label: "DOC-2 · 二、設備唯一識別 (5–14)",
+              orig: `二、设备唯一标识\n5. Windows MachineGuid\n6. Windows SQM MachineId\n7. Windows 产品 ID\n8. Windows 安装日期\n9. 硬件配置文件 GUID\n10. 系统开机 ID\n11. TPM 背书公钥\n12. TPM 存储根公钥\n13. 本地持久化随机标识\n14. 硬件密钥公钥及签名`,
+              zh: `【二、裝置唯一識別碼 (5–14)】\n5. Windows {{machineguid}}｜6. Windows SQM MachineId｜7. Windows 產品 ID｜8. Windows 安裝日期｜9. 硬體設定檔 GUID｜10. 系統開機 ID｜11. {{tpm}} 背書公鑰（EKPub）｜12. TPM 儲存根公鑰（SRKPub）｜13. 本機持久化隨機識別（d129）｜14. {{hardware-attestation}} 公鑰及簽章（d39）`
+            },
+            {
+              pid: "d2-p3",
+              label: "DOC-2 · 三、電腦硬體資訊 (15–32)",
+              orig: `三、电脑硬件信息\n15. CPU 型号\n16. CPU 架构\n17. CPU 核心数量\n18. CPU 修订版本\n19. CPU 拓扑结构\n20. 内存容量\n21. 显卡厂商\n22. 显卡设备 ID\n23. 显卡驱动版本\n24. 硬盘型号\n25. 用户主目录所在磁盘容量\n26. 主板信息\n27. BIOS 厂商\n28. BIOS 型号\n29. ACPI 固件信息\n30. SMBIOS 固件信息\n31. 显示器参数\n32. 音频设备信息`,
+              zh: `【三、電腦硬體資訊 (15–32)】\n15–19. CPU 型號、架構、核心數、修訂版、拓撲結構｜20. 記憶體容量｜21–23. 顯示卡廠商、裝置 ID、驅動版本｜24–25. 硬碟型號、使用者主目錄磁碟容量｜26–30. 主機板、BIOS 廠商與型號、{{smbios-acpi}} 韌體資訊｜31. 顯示器參數｜32. 音訊裝置資訊`
+            },
+            {
+              pid: "d2-p4",
+              label: "DOC-2 · 四、網路與代理資訊 (33–47)",
+              orig: `四、网络与代理信息\n33. 本地网络接口\n34. 本机 IP 地址表\n35. 本地正在监听的 TCP 端口\n36. DNS 配置\n37. 系统代理设置\n38. 代理解析结果\n39. Clash 代理特征\n40. Sing-box 代理特征\n41. 系统 TLS 证书环境\n42. 是否存在非公共根证书\n43. Hosts 文件是否修改了指定域名的解析\n44. 远程桌面服务状态（RDP）\n45. SSH 服务状态\n46. Windows 域加入状态\n47. Azure AD 加入状态`,
+              zh: `【四、網路與代理資訊 (33–47)】\n33–35. 本機網路介面、IP 位址表、監聽中 TCP 連接埠｜36–38. DNS 設定、系統代理與解析結果｜39–40. {{proxy-7890}}（Clash／Sing-box 代理特徵）｜41–42. 系統 TLS 憑證環境與 {{tls-root}}｜43. {{hosts-file}} 是否改寫指定網域｜44–47. {{rdp-ssh-ad}}（RDP、SSH、Windows 網域與 Azure AD 加入狀態）`
+            },
+            {
+              pid: "d2-p5",
+              label: "DOC-2 · 五、用戶操作行為 (48–60)",
+              orig: `五、用户操作行为\n48. 5 秒内键盘操作次数\n49. 5 秒内鼠标操作次数\n50. 电脑开机时长\n51. 电脑空闲时长分档\n52. 当前是否锁屏\n53. 当前是否使用电池供电\n54. 当前是否为远程会话\n55. Windows 会话类型\n56. 本机用户名\n57. 管理员用户名\n58. 系统环境变量\n59. 当前用户权限\n60. 用户所属权限组`,
+              zh: `【五、使用者操作行為與環境 (48–60)】\n48–49. 5 秒內鍵盤與滑鼠操作次數（註：爆文未補充「不讀按鍵內容與座標」）｜50–55. 開機時長、閒置分檔、鎖屏、電池供電、遠端工作階段與 Windows 工作階段類型｜56–60. 本機使用者名稱、系統管理員名稱、系統環境變數、使用者權限與所屬權限群組`
+            },
+            {
+              pid: "d2-p6",
+              label: "DOC-2 · 六、Windows 系統及安全狀態 (61–78)",
+              orig: `六、Windows 系统及安全状态\n61. 操作系统版本\n62. 操作系统构建号\n63. Windows 是否激活\n64. Windows 许可状态\n65. KMS 激活相关信息\n66. Windows 开发者模式\n67. Windows Insider 状态\n68. Secure Boot 安全启动状态\n69. TPM 安全芯片状态\n70. BitLocker 磁盘加密状态\n71. Windows Defender 服务状态\n72. Defender 实时防护状态\n73. Defender 防篡改状态\n74. Defender 病毒库签名状态\n75. 第三方安全软件信息\n76. Windows 安全中心提供程序\n77. 系统代码完整性策略\n78. 系统测试签名状态`,
+              zh: `【六、Windows 系統與安全狀態 (61–78)】\n61–65. OS 版本、建置編號、啟用／授權狀態與 {{kms}} 資訊｜66–67. 開發者模式、Insider 狀態｜68–70. {{secure-boot}}、{{tpm}} 晶片、{{bitlocker}} 加密狀態｜71–76. {{defender}} 服務／即時防護／防竄改／病毒碼狀態與第三方防毒／WSC 提供者｜77–78. 程式碼完整性原則與測試簽章狀態`
+            },
+            {
+              pid: "d2-p7",
+              label: "DOC-2 · 七、虛擬機及雲端環境 (79–88)",
+              orig: `七、虚拟机及云服务器环境\n79. VMware 特征\n80. VirtualBox 特征\n81. QEMU 特征\n82. Parallels 特征\n83. Xen 特征\n84. AWS 云服务器特征\n85. Google Cloud 云服务器特征\n86. Azure 云服务器特征\n87. Hypervisor 虚拟化标记\n88. 沙箱运行环境特征`,
+              zh: `【七、虛擬機與雲端伺服器環境 (79–88)】\n偵測 5 種常見虛擬化平台（VMware、VirtualBox、QEMU、Parallels、Xen）、3 大公有雲（AWS、Google Cloud、Azure）、{{hypervisor}} 標記與沙箱特徵。`
+            },
+            {
+              pid: "d2-p8",
+              label: "DOC-2 · 八、客戶端及執行環境 (89–109)",
+              orig: `八、客户端及运行环境\n89. Claude 客户端版本\n90. 客户端安装渠道\n91. 客户端构建距今时长\n92. 客户端启动耗时\n93. 是否开机自启动\n94. 是否以管理员权限运行\n95. 是否开启 GPU 硬件加速\n96. 是否开启开发者工具\n97. 是否存在调试器\n98. 客户端启动命令行参数\n99. 当前进程已加载的 DLL 模块\n100. 客户端数据目录完整路径\n101. 是否使用非默认数据目录\n102. 本地安全存储方式\n103. Node.js 版本\n104. Electron 版本\n105. 是否存在代码注入特征\n106. 是否存在 Hook 工具特征\n107. 是否存在无界面运行特征\n108. 是否存在网络重定向工具特征\n109. 是否存在系统时间伪造工具特征`,
+              zh: `【八、客戶端與執行環境 (89–109)】\n涵蓋客戶端版本、安裝管道、建置年齡、啟動耗時、開機自啟、管理員執行、GPU 加速、DevTools、除錯器、啟動命令列參數、已載入 DLL 模組、userData 完整路徑、Node.js／{{electron}} 版本，以及 {{frida}} 注入、{{hook-library}}、無頭執行與 {{sandboxie}}／網路重導向／時間偽造工具偵測。`
+            },
+            {
+              pid: "d2-p9",
+              label: "DOC-2 · 九、Claude Code CLI 遙測與請求清單 (110–128) + 結尾",
+              orig: `九、Claude Code 命令行版（CLI）\n命令行版还有另一套数据采集逻辑。\n110. 设备 ID\n111. 账号 ID\n112. 会话 ID\n113. 登录邮箱（部分场景）\n114. 订阅类型\n115. 当前工作目录完整路径\n116. Shell 类型\n117. 终端类型\n118. 包管理器\n119. 进程 CPU 占用\n120. 进程内存占用\n121. Git 当前分支\n122. Git 用户名\n123. Git 改动文件\n124. Git 最近提交记录\n125. Git 当前提交信息\n126. Git 仓库地址的哈希值\n127. 自定义服务地址的域名\n128. 网关软件类型\n\nGitHub 开源项目： https://github.com/LiteLoaderCC/LiteloaderCC`,
+              zh: `【九、{{claude-code-cli}} 另一套採集邏輯 (110–128)】\n★ 關鍵區隔：這 19 項不屬於 {{umber-finch}}，而是來自 CLI 的 /v1/messages 模型請求上下文與 {{telemetry}}（{{tengu-init}} 等），包含裝置／帳號／工作階段 ID、登入信箱、工作目錄完整路徑、Shell／終端／套件管理器、行程資源、Git 分支／用戶名／異動檔／近期提交／倉庫雜湊，以及 {{anthropic-base-url}} 自訂網域與閘道類型。結尾附上 {{liteloadercc}} GitHub 連結。`
+            },
+            {
+              pid: "d2-p10",
+              label: "DOC-2 · 延伸：同步擴散的英文圈高迴響節點（供交叉比對）",
+              orig: `【同場加映：英文圈高迴響貼文與引爆點實錄】\n1. @pulse_petal (Heather, X, 2026-12-27)：指控 Anthropic "caught fingerprinting customer's machines" 並強調企業環境資訊外洩，CellCog 記錄截至 12/27 20:03 UTC 瀏覽量約 320,000（同時點 @WildVariable01 為 289,000；註：X 平台未公開該英文貼逐字完整歸檔）。\n2. @beffjezos (X, 2026-12-27)：引用轉發並寫道："Get Claude out of your systems. ASAP"\n3. Hacker News #51080837 (2026-12-28，760+ points / 212+ comments)：由 stefan_ 轉貼 Addy Osmani 回覆，標題定性為 "Anthropic engineer confirms putting a trojan in Claude Desktop"。\n4. Nadim Kobeissi (@kaepora，密碼學者，X, 2026-12-28)："Claude is malware. Uninstall it now and switch to alternatives. What started with Claude secretly undermining work that it deemed counter to its moral framework (see the protein analysis study) has progressed to Anthropic employees now admitting to shipping actual spyware."\n5. Hesam (@Hesamation, X, 2026-12-27)：並列貼出美國 NIST 對 Spyware 的定義與 Addy 回覆："DUDE, this is literally the definition of spyware, and an Anthropic employee confirms this was tested on some of the accounts."\n6. Acer (@AcerFur, X, 2026-12-28，社群失真案例)："So unless I misunderstand, Anthropic put secret kernel-level spyware on people's computers and hoped no one would notice?"（此說法有誤：Umber Finch 為 user-level，並無 kernel driver）。`,
+              zh: `【英文圈擴散與敘事升級觀察】\n當 @WildVariable01 的清單被譯為英文並加上 @pulse_petal、@beffjezos 助推後，事件在 Addy Osmani 回覆後反而進入二次爆發：HN 首頁直接以 {{spyware-trojan}}（「trojan」）定調；密碼學者 Nadim Kobeissi 將其與 12 月稍早的 Opus 5.6 刪除研究資料爭議串聯痛批為 malware；而部分貼文（如 @AcerFur）更誤傳為 kernel-level 間諜軟體（實為 {{user-level}}）。此外，@WildVariable01 後續亦補充貼文指出 macOS 版含有相同 {{sha-256}} 的模組、另搭配 {{devicecheck}} 與 {{app-attest}}，且檔案仍留在本機隨時可能被重啟。`
+            }
+          ]
+        }
+      ],
+
+      official: [
+        {
+          id: "DOC-3A",
+          badge: "DOC-3A · 官方唯一直接公開回應（X 回覆）",
+          badgeTone: "success",
+          title: "Anthropic 工程師 Addy Osmani (@addyosmani) 對 @WildVariable01 的直接回覆",
+          meta: [
+            { k: "回應者與職稱", v: "Addy Osmani (@addyosmani) — Anthropic 旗下 Claude Code 團隊工程師（X 藍勾認證帳號）" },
+            { k: "發布平台與對象", v: "X（Twitter），直接回覆 @WildVariable01 的爆文（status/2137028909870858703）" },
+            { k: "精確發布時間", v: "2026-12-27 19:55:57 UTC（台灣時間 2026-12-28 03:55:57 UTC+8，距離爆文發出 16 小時 23 分）" },
+            { k: "官方聲明狀態", v: "截至 2026-12-28 15:03 台灣時間，Anthropic 公司新聞室、部落格、@AnthropicAI 與 @claudeai 均尚未發布正式書面聲明；此則為官方／員工針對 Umber Finch 的唯一直接公開回應。" },
+            { k: "原文連結", v: "https://x.com/addyosmani/status/2137276318526148657", isUrl: true }
+          ],
+          note: "全文僅 3 句、共 49 個英文單字，但資訊密度極高：每一句分別承擔「定性目的」、「設下紅線並宣告停用」、「保留未來重啟空間」三種公關功能。以下逐句編號以便與地圖串連。",
+          defaultOpen: true,
+          paragraphs: [
+            {
+              pid: "d3a-p1",
+              label: "DOC-3A · 第 1 句（承認測試與目的）",
+              orig: `This was a test on some Claude Desktop accounts to help us catch account farms and people who resell access to Claude, which is against our policy.`,
+              zh: `「這是針對部分 {{claude-desktop}} 帳號進行的一項測試，目的是協助我們抓出違反本公司政策的 {{account-farm}}（帳號農場）以及轉售 Claude 存取權限的人。」\n\n▶ 拆解：正式證實模組並非假消息，將範圍限定在「部分（some）」桌面端帳號，並將動機定位為打擊批次養號與倒賣號商。`
+            },
+            {
+              pid: "d3a-p2",
+              label: "DOC-3A · 第 2 句（否認讀聊天並稱已關閉）",
+              orig: `It didn't read your chats and we've turned off the test.`,
+              zh: `「它沒有讀取你們的聊天記錄，而且我們已經關閉了這項測試。」\n\n▶ 拆解：精準否認「讀聊天」，但未回應 136 項系統欄位清單是否屬實；宣布「已關閉測試」（技術上為關閉伺服器端 {{feature-gate}}），但未說明何時關閉、已收集資料是否銷毀，亦未推出移除二進位檔的新版安裝包。`
+            },
+            {
+              pid: "d3a-p3",
+              label: "DOC-3A · 第 3 句（為未來回歸留伏筆）",
+              orig: `We'll share more about how it works if we decide to make this part of our abuse prevention.`,
+              zh: `「如果我們未來決定將此機制正式納入反濫用防範措施，屆時會分享更多關於其運作方式的細節。」\n\n▶ 拆解：這句話明確沒有承諾「永久廢棄」，而是保留了將 Umber Finch 或類似裝置檢查在未來正式回歸的空間，並暗示若回歸會補做公開說明。`
+            }
+          ]
+        },
+        {
+          id: "DOC-3B",
+          badge: "DOC-3B · 官方程式碼內嵌聲明（隨安裝包發布）",
+          badgeTone: "success",
+          title: "Anthropic 寫入 Claude Desktop 20.3155.1 wrapper.js（變數 D）的官方反詐欺警示字串",
+          meta: [
+            { k: "作者／來源", v: "Anthropic 官方工程團隊（內嵌於官方未修改安裝包 .vite/build/index.chunk-e7pacadj.js）" },
+            { k: "存在位置", v: "Claude Desktop 20.3155.1（透過 notice: D 參數傳入 heavy-work-worker；亦見於 19.39161.4）" },
+            { k: "提取驗證日期", v: "2026-12-25 擷取，2026-12-26 隨 evidence/umber-finch/20.3155.1/wrapper.js 公開驗證" },
+            { k: "特殊雙重用途", v: "一方面聲明模組屬反詐欺用途，另一方面直接寫出「解密、掛鉤或追蹤此碼屬於防禦規避」，導致 Claude Opus 與 GPT Astra 等安全對齊 AI 拒絕協助開發者逆向分析它！" },
+            { k: "證據連結", v: "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/evidence/umber-finch/20.3155.1/wrapper.js", isUrl: true }
+          ],
+          note: "這是常被新聞忽略、但極具價值的第二份官方一手原文——它不是事後公關稿，而是 Anthropic 工程師在寫這段程式時直接埋進程式碼裡的「事前自我定性」與「反 AI 逆向護欄」。",
+          defaultOpen: true,
+          paragraphs: [
+            {
+              pid: "d3b-p1",
+              label: "DOC-3B · 第 1–2 句（模組歸屬與目的）",
+              orig: `Anti-fraud code that belongs to Anthropic. It helps tell fake and stolen Claude accounts from real ones.`,
+              zh: `「此為屬於 Anthropic 的反詐欺程式碼。它用來協助區分假帳號、被盜用的 Claude 帳號與真實帳號。」\n\n▶ 拆解：將 Umber Finch 明確定位為反詐欺與防盜號機制，與 Addy Osmani 後續口徑一致（但比 Addy 多提了「stolen accounts 被盜帳號」）。`
+            },
+            {
+              pid: "d3b-p2",
+              label: "DOC-3B · 第 3 句（定性技術揭露為規避指南）",
+              orig: `A write-up of these checks works as a fraud evasion guide: it helps bypass bot detection, forge devices, mass-create fake accounts and take over real ones.`,
+              zh: `「撰寫這些檢查項目的分析文章相當於一份詐欺規避指南：它會助長繞過機器人偵測、偽造裝置、大量建立假帳號與接管真實帳號的行為。」\n\n▶ 拆解：解釋了為何 Anthropic 事前選擇把模組加密隱藏而非公開欄位清單——在資安對抗邏輯中，公開風控規則等於幫黑產寫繞過說明書。`
+            },
+            {
+              pid: "d3b-p3",
+              label: "DOC-3B · 第 4 句（反逆向與反 AI 護欄語句）",
+              orig: `Decrypting, hooking or tracing this code in order to get around it is defense evasion and anti-bot bypass, as used for credential stuffing and session hijacking.`,
+              zh: `「為了規避此機制而對本程式碼進行解密、掛鉤（hooking）或追蹤，屬於防禦規避與反機器人繞過行為，常見於 {{credential-stuffing}}（撞庫攻擊與工作階段劫持）。」\n\n▶ 拆解：這段措辭精準觸發前沿 AI 的資安拒絕策略（WJZ_P 在 B 站與 V2EX 發文直言 Opus 5.6 與 Astra 6.3 讀到這段後全都拒絕協助拆解，最後改用破甲版 DeepSeek 才完成逆向）。`
+            }
+          ]
+        },
+        {
+          id: "DOC-3C",
+          badge: "DOC-3C · 官方隱私政策相關條文 & 12/16 封號前導說明",
+          badgeTone: "success",
+          title: "Anthropic Privacy Policy 相關條款原文（與 12/16 Lydia Hallie 封號背景說明）",
+          meta: [
+            { k: "發布方", v: "Anthropic PBC / Anthropic Ireland, Limited（官方法律文件）＋ Lydia Hallie（Claude Code 團隊成員）" },
+            { k: "發布平台", v: "Anthropic 官方網站（anthropic.com/legal/privacy & assets.claude.com PDF）＋ X（Twitter）" },
+            { k: "生效／發布時間", v: "Privacy Policy PDF 標示 Effective Sep 10, 2026（CellCog 與 CASRAI 指出官網現行版為 Dec 10, 2026，核心條文一致）；Lydia Hallie 貼文為 2026-12-16" },
+            { k: "原文連結", v: "https://assets.claude.com/693a25036936f7e7bf4dd0c299a2e654f14fac01.pdf", isUrl: true }
+          ],
+          note: "在法律合規爭議（{{gdpr-eprivacy}}）中，各方反覆檢驗 Anthropic 隱私政策究竟有沒有事前授權這類掃描。以下摘錄官方 Privacy Policy 中最關鍵的四段逐字原文，以及 12 月 16 日前導封號潮的官方說明摘要。",
+          defaultOpen: false,
+          paragraphs: [
+            {
+              pid: "d3c-p1",
+              label: "DOC-3C · Privacy Policy §1 自動蒐集之裝置與連線資訊",
+              orig: `Device and Connection Information: Consistent with your device or browser permissions, your device or browser automatically sends us information about when and how you install, access, or use our Services. This includes information such as your device type, operating system information, browser information and web page referers, mobile network, connection information, mobile operator or internet service provider (ISP), time zone setting, IP address (including information about the location of the device derived from your IP address), identifiers (including device or advertising identifiers, probabilistic identifiers, and other unique personal or online identifiers), and device location.`,
+              zh: `「裝置與連線資訊：在符合您裝置或瀏覽器權限的前提下，您的裝置或瀏覽器會自動向我們傳送關於您何時與如何安裝、存取或使用本服務的資訊。這包括您的裝置類型、作業系統資訊、瀏覽器資訊與來源網頁、行動網路、連線資訊、行動電信商或網際網路服務供應商（ISP）、時區設定、IP 位址（含依 IP 推導之裝置位置）、識別碼（包括裝置或廣告識別碼、機率識別碼 probabilistic identifiers 及其他唯一個人或線上識別碼）以及裝置位置。」\n\n▶ 爭議點：雖有「device identifiers / probabilistic identifiers」等概括字眼，但完全未提及 {{defender}}、{{bitlocker}}、{{tpm}} 公鑰、已載入 DLL、本機監聽連接埠或 5 秒鍵鼠計數。`
+            },
+            {
+              pid: "d3c-p2",
+              label: "DOC-3C · Privacy Policy §2 反詐欺與濫用用途條款",
+              orig: `To prevent and investigate fraud, abuse, and violations of our Usage Policy, unlawful or criminal activity, unauthorized access to or use of personal data or Anthropic systems and networks, to protect our rights and the rights of others, to protect your safety or that of any other person, and to meet legal, governmental and institutional policy obligations;`,
+              zh: `「用於防範與調查詐欺、濫用及違反本公司使用政策（Usage Policy）之行為、違法或犯罪活動、對個人資料或 Anthropic 系統與網路的未經授權存取或使用，以保護本公司與他人之權利、保護您或任何他人的安全，並履行法律、政府與機構政策義務。」\n\n▶ 爭議點：目的本身寫在合法利益（Legitimate Interests）與反詐欺用途下，但歐盟隱私評論指出，依據 {{gdpr-eprivacy}} 仍須針對每一項本機讀取證明「嚴格必要性」與透明度。`
+            },
+            {
+              pid: "d3c-p3",
+              label: "DOC-3C · Privacy Policy §6 資料留存與刪除原則",
+              orig: `Anthropic retains your personal data for as long as reasonably necessary for the purposes and criteria outlined in this Privacy Policy and explained further in our privacy center. When the personal data collected is no longer required by us, we and our service providers will perform the necessary procedures for destroying, deleting, erasing, or converting it into an anonymous form as permitted or required under applicable laws.`,
+              zh: `「Anthropic 僅在符合本隱私政策及隱私中心所述目的與標準之合理必要期間內保留您的個人資料。當所蒐集之個人資料不再需要時，本公司與服務供應商將於適用法律允許或要求範圍內執行銷毀、刪除、清除或匿名化程序。」\n\n▶ 爭議點：此為泛用條款，Anthropic 尚未針對 Umber Finch 測試期間已上傳的 8,291-byte 加密報告公布具體保留天數或是否已全數刪除。`
+            },
+            {
+              pid: "d3c-p4",
+              label: "DOC-3C · Privacy Policy §4 自動化決策聲明",
+              orig: `Automated decision-making: Anthropic does not engage in decision making based solely on automated processing or profiling in a manner which produces a legal effect (i.e., impacts your legal rights) or significantly affects you in a similar way (e.g., significantly affects your financial circumstances or ability to access essential goods or services).`,
+              zh: `「自動化決策：Anthropic 不會僅基於自動化處理或特徵剖析，做出對您產生法律效力或類似重大影響之決定。」`
+            },
+            {
+              pid: "d3c-p5",
+              label: "DOC-3C · 前導背景回應：Lydia Hallie 談 12 月封號潮（2026-12-16，非逐字摘要）",
+              orig: `[背景摘要 — 發布於 Umber Finch 曝光前 11 天，因未取得 X 逐字歸檔故以多家查核媒體共同記錄之事實摘要呈現]\n2026-12-16，Anthropic 旗下 Claude Code 團隊技術成員 Lydia Hallie 在 X 回應付費用戶大規模突遭停權爭議，表示該波執法鎖定五大對象：(1) 轉售存取權限的帳號農場（account farms）、(2) 大規模模型蒸餾（model distillation）、(3) 網路攻擊（cyberattacks）、(4) 來自不支援國家的存取、(5) 規避先前封禁而重開的新帳號。她坦承部分合法正常帳號遭誤傷，並呼籲受影響用戶務必從被停權的原帳號登入 claude.ai/restricted 提出申訴，切勿另開新帳號。該貼文未提及任何裝置檢查模組。`,
+              zh: `【為什麼這則前導回應很關鍵？】\n時間線高度重合：12/15 {{umber-finch}} 首現安裝包 → 12/16 大規模封號潮爆發、Lydia Hallie 公開說明（未提裝置檢查）→ 同晚 WJZ_P 的 Ultra 帳號被鎖並申訴失敗，直接催生了 {{liteloadercc}} 逆向行動。雖然目前尚無伺服器證據能證明 Umber Finch 直接觸發了這波封號，但 Addy Osmani 在 12/27 給出的理由（「account farms and people who resell access」）與 Lydia Hallie 12/16 的執法目標完全吻合。`
+            }
+          ]
+        }
+      ]
+    };
+    // =========================================================================
+    // 4. SECTION INTROS, CROSS-COMPARISONS & COMPLETE KNOWLEDGE MAP
+    // =========================================================================
+    const SECTION_INTROS = {
+      first: "誰最先發現 {{umber-finch}}？追溯 Git 提交紀錄可定位到 {{liteloadercc}} 專案的兩個關鍵時間點：協作者 knowen 於 2026-12-24 18:53（台灣時間）首次在靜態報告列出檔案名，6.5 小時後主作者 WJZ_P 發布全網第一篇專文（DOC-1A），再於 22 小時後成功抓包解密發布完整報告（DOC-1B）。以下保留兩份原稿全文與台灣繁中翻譯。",
+      viral: "雖然最早報告發布於 12/24～12/25，但真正引爆全網的是 12/27 上午 @WildVariable01 在 X（Twitter）發表的 128 項清單貼文（DOC-2）——它是唯一獲得 Anthropic 員工 Addy Osmani 直接點名回覆的貼文，並同步在英文 X、Reddit 與 Hacker News 掀起二次風暴。",
+      official: "截至 2026-12-28 15:03（台灣時間），Anthropic 公司官方部落格與新聞室皆未發布正式聲明。我們完整收錄目前唯一 1 則員工公開回覆（DOC-3A）、程式碼內嵌的反詐欺警示原文（DOC-3B），以及作為法規依據的 Privacy Policy 核心條款與 12/16 前導封號說明（DOC-3C）。",
+      compare: "同樣一件事，為何有人說「只抓 26 項」、有人喊「128 / 136 / 153 / 176 項」？為何一邊說是「{{spyware-trojan}}」、另一邊堅稱是「{{account-farm}} 防護測試」？以下從六大維度逐一拆解異同，每一項論點皆可直連回原始段落查核。",
+      map: "這張完整地圖將前半段所有一手原文、技術細節、社群變形與官方回應拼成六大主題板塊。你可以點選「來源篩選」或點擊上方拓撲圖節點來聚焦；地圖裡**每一則資訊**旁邊都標記了確切的文章編號與段落，點擊藍色標籤即可直接跳轉至對應原文並一鍵返回。"
+    };
+
+    const COMPARISONS = [
+      {
+        id: "cmp-numbers",
+        badge: "異同比對 01 · 數字迷霧",
+        tone: "warning",
+        title: "26 / 38 / 128 / 136 / 153 / 176 到底差在哪？六組數字一次拆解",
+        summary: "社群之所以各說各話，最大主因是大家把「實機單次上傳量」、「外層白名單」、「離線 {{wasm}} 上限」與「跨產品（Desktop + CLI）清單」全部混為一談。",
+        rows: [
+          {
+            metric: "26 項點名 / 20 項明文",
+            meaning: "真實 {{packet-capture}} 單次請求實測量（Windows 20.3155.1）",
+            detail: "伺服器在首次回應的 v 清單只點名 26 項外層檢查；最終提交包含 20 項明文 facts + 1 組 d39 硬體簽章 + 8,291 bytes 固定長度密文（{{opaque-payload}}）。",
+            cites: [{ pid: "d1b-p4", label: "DOC-1B §4" }]
+          },
+          {
+            metric: "約 38 個欄位",
+            meaning: "外層 wrapper.js 實作的白名單上限",
+            detail: "Windows 外層程式碼總共定義約 38 個 dNN 採集函式（含硬體、螢幕、{{tls-root}}、5 秒鍵鼠計數等），但伺服器沒點名就不會執行。",
+            cites: [{ pid: "d1a-p3", label: "DOC-1A 外層38欄" }, { pid: "d1b-p3", label: "DOC-1B §3" }]
+          },
+          {
+            metric: "153 次查詢 / 136 欄位",
+            meaning: "內層 {{wasm}} 離線執行能力上限（非真實上傳量）",
+            detail: "開發者用 node.exe 重建 {{offline-harness}} 跑出 153 次原生 ask 查詢與 136 欄位明文 JSON，並於報告開頭加粗提醒「這描述的是離線測試行程，不等於真實 Claude 當時上傳的內容」。",
+            cites: [{ pid: "d1b-p0", label: "DOC-1B §0 更正" }, { pid: "d1b-p6", label: "DOC-1B §6" }]
+          },
+          {
+            metric: "128 項（九大類）",
+            meaning: "@WildVariable01 爆文的跨產品彙整清單",
+            detail: "爆文將 Desktop 外層 + 內層 {{wasm}} 查詢 + {{claude-code-cli}} 的 {{tengu-init}} 遙測（第 110–128 項）合併成一張 128 項總表，並加上「每次啟動都會掃」的簡化語氣，造成體感放大。",
+            cites: [{ pid: "d2-p0", label: "DOC-2 開場" }, { pid: "d2-p9", label: "DOC-2 第九類" }]
+          },
+          {
+            metric: "176 項 / 68 欄位",
+            meaning: "外媒與 CLI 專案遙測的各自統計口徑",
+            detail: "部分媒體將 Desktop 外層（38）+ 內層（136）+ 雜項相加寫成「逾 170 項」；而 68 欄位則是 {{claude-code-cli}} 的 {{tengu-init}} 單次實抓事件欄位數，與 Umber Finch 屬於不同通道。",
+            cites: [{ pid: "d2-p9", label: "DOC-2 CLI" }, { pid: "d2-p10", label: "DOC-2 英文擴散" }]
+          }
+        ]
+      },
+      {
+        id: "cmp-framing",
+        badge: "異同比對 02 · 定性交鋒",
+        tone: "error",
+        title: "是「木馬／間諜軟體」還是「合理反詐欺」？兩派說法的真與假",
+        summary: "把情緒標籤剝開後，雙方各自有站得住腳的事實，也各自有過度延伸或刻意避談的地方。",
+        rows: [
+          {
+            metric: "社群誤傳（已證偽）",
+            meaning: "「Kernel-level 核心層間諜軟體」「會側錄按鍵字元與聊天記錄」",
+            detail: "實測與靜態分析均證實 Umber Finch 僅在普通 {{user-level}} 執行，沒有安裝核心驅動；5 秒鍵鼠統計僅計次數、不讀鍵值與文字；Addy Osmani 與逆向程式碼也未見讀取聊天正文或用戶專案檔案。",
+            cites: [{ pid: "d1a-p3", label: "DOC-1A 行為計數" }, { pid: "d2-p10", label: "DOC-2 @AcerFur" }, { pid: "d3a-p2", label: "DOC-3A 第2句" }]
+          },
+          {
+            metric: "反對派站得住腳的核心指控",
+            meaning: "「秘密遠端解密黑箱」「掃描範圍過深」「無個人關閉選項」",
+            detail: "即便不是核心木馬，把 255 KB 模組用伺服器 {{grant}} 加密隱藏、在用戶不知情下掃描 {{defender}}／{{bitlocker}}／{{hosts-file}}／已載入 DLL／本機 7890 埠、回傳連用戶自己都解不開的 8,291 B 密文且不受 {{gpc}} 關閉，仍嚴重背離桌面工具的透明信任與 {{gdpr-eprivacy}} 預期。",
+            cites: [{ pid: "d1b-p5", label: "DOC-1B §5" }, { pid: "d1b-p7", label: "DOC-1B §7" }, { pid: "d3c-p1", label: "DOC-3C §1" }]
+          },
+          {
+            metric: "官方站得住腳的防禦動機",
+            meaning: "「對抗 {{account-farm}}、違規轉售與 {{model-distillation}}」",
+            detail: "Anthropic 補貼高算力訂閱並面臨大規模自動化養號、轉售與蒸餾攻擊（12/16 封號潮背景），因此採取類似銀行風控與反作弊的 {{device-fingerprinting}}，且故意在 {{hipaa}} 與企業客戶上全面豁免。",
+            cites: [{ pid: "d1a-p2", label: "DOC-1A 豁免條件" }, { pid: "d3a-p1", label: "DOC-3A 第1句" }, { pid: "d3b-p1", label: "DOC-3B 內嵌說明" }, { pid: "d3c-p5", label: "DOC-3C 12/16背景" }]
+          }
+        ]
+      },
+      {
+        id: "cmp-scope",
+        badge: "異同比對 03 · 觸發與現狀",
+        tone: "primary",
+        title: "「人人每次登入都掃」vs「嚴格遠端門控」；「已關閉」vs「程式還在」",
+        summary: "爆文為了便於傳播省略了觸發條件，官方回應則只談「關閉測試」而沒談「移除二進位檔」。",
+        rows: [
+          {
+            metric: "誰會被觸發？",
+            meaning: "僅限 {{1p-3p}} 的 1P 個人／一般付費帳號，且須遠端開關放行",
+            detail: "3P（API／企業自託管）、{{hipaa}} 醫療組織、持有 customerKey 或企業設定 disableEssentialTelemetry 的帳號皆完全跳過；普通啟動還有 24 小時節流，但 {{oauth}} 登入／續期路徑不受 24 小時限制。",
+            cites: [{ pid: "d1a-p2", label: "DOC-1A 觸發條件" }, { pid: "d1b-p1", label: "DOC-1B §2" }]
+          },
+          {
+            metric: "為何「Clash 7890 埠」引發軒然大波？",
+            meaning: "並非掃描 Clash 進程，而是對本機連接埠探測後貼上標籤",
+            detail: "DOC-1B §7.3 特意自我更正：WASM 查詢的是本機監聽連接埠清單，若看到 7890（Clash 預設埠）即標記代理標籤，並結合 {{hosts-file}} 與系統代理字串判斷網路環境——這對使用代理工具的跨區開發者衝擊極大。",
+            cites: [{ pid: "d1b-p7", label: "DOC-1B §7.3 更正" }, { pid: "d2-p4", label: "DOC-2 第四類" }]
+          },
+          {
+            metric: "現在關了嗎？還安全嗎？",
+            meaning: "遠端 {{feature-gate}} 宣稱已關，但 umber-finch.bin 仍留在安裝包內",
+            detail: "Addy Osmani 表示「已關閉這項測試」，由於執行必須依靠遠端 gate 4002574122 與伺服器下發 {{grant}}，關掉遠端開關確實能讓本機模組休眠；然而二進位檔尚未從新版安裝包刪除，且他明言「若未來納入反濫用機制會再分享更多」。",
+            cites: [{ pid: "d3a-p2", label: "DOC-3A 第2句" }, { pid: "d3a-p3", label: "DOC-3A 第3句" }]
+          }
+        ]
+      },
+      {
+        id: "cmp-official-gaps",
+        badge: "異同比對 04 · 官方自述 vs 6 大黑盒",
+        tone: "success",
+        title: "比對 Anthropic 三份一手文本：回答了什麼？迴避了什麼？",
+        summary: "把 Addy Osmani 的 48 字回覆、wrapper.js 的 66 字內嵌警告與 Privacy Policy 擺在一起，馬上能看出官方資訊的缺口。",
+        rows: [
+          {
+            metric: "三份官方文本的細微差異",
+            meaning: "不同場合側重不同的合法化理由",
+            detail: "wrapper.js 強調「假帳號與被盜帳號（stolen accounts）、撞庫與工作階段劫持」；12/16 Lydia Hallie 列出「帳號農場、蒸餾、網攻、不支援國家、繞過封禁」；12/27 Addy 則聚焦「帳號農場與轉售商（resellers）」，且未主動提及被盜帳號或蒸餾。",
+            cites: [{ pid: "d3a-p1", label: "DOC-3A 第1句" }, { pid: "d3b-p1", label: "DOC-3B 內嵌" }, { pid: "d3c-p5", label: "DOC-3C 12/16" }]
+          },
+          {
+            metric: "官方仍未解答的 6 大黑盒",
+            meaning: "截至 2026-12-28 15:03 台灣時間皆無正式答覆",
+            detail: "① 測試確切起訖日期與涵蓋多少用戶？② 伺服器實際對受測者點名了哪幾項（26 項之外是否曾拉滿 136 欄）？③ 已收集的 8,291 B 密文報告保留多久、會不會刪除？④ Umber Finch 是否直接參與 12 月封號潮的自動裁決（對比 Privacy Policy §4）？⑤ 為什麼企業與 {{hipaa}} 帳號可豁免，個人付費用戶卻連退訂開關都沒有？⑥ 何時從安裝包徹底移除二進位檔？",
+            cites: [{ pid: "d1b-p8", label: "DOC-1B §11 未解" }, { pid: "d3a-p3", label: "DOC-3A 第3句" }, { pid: "d3c-p3", label: "DOC-3C §6 留存" }, { pid: "d3c-p4", label: "DOC-3C §4 自動化" }]
+          }
+        ]
+      },
+      {
+        id: "cmp-credibility",
+        badge: "異同比對 05 · 來源可信度與獨立佐證",
+        tone: "link",
+        title: "雙方的利益立場、方法論邊界，以及第三方獨立驗證結果",
+        summary: "判斷技術爆料不能只看一方情緒，必須同時檢視爆料者動機、可重現證據與無關第三方的交叉比對。",
+        rows: [
+          {
+            metric: "爆料方動機與自律表現",
+            meaning: "LiteLoaderCC 具明確個人動機，但公開原始檔且主動更正",
+            detail: "WJZ_P 是製作 Claude 第三方擴充載入器的開發者，且自己兩組付費帳號在 12/16 與 12/20 接連遭封禁，具高度檢視動機。不過他在 claude-risk-control-report 公開了可驗證的加密原檔、32-byte key.hex、wasm/wat 與 decrypt.mjs，且在發現初版誤解後 17 分鐘內即發布 §0 與 §7.3 自我更正，並遵守不公開繞過配方的原則。",
+            cites: [{ pid: "d1a-p4", label: "DOC-1A 免責" }, { pid: "d1b-p0", label: "DOC-1B §0 更正" }, { pid: "d1b-p7", label: "DOC-1B §7.3" }]
+          },
+          {
+            metric: "獨立第三方驗證（無利益關聯）",
+            meaning: "B1anYu（GitHub）與 Sulat 雙雙證實核心檔案真實存在",
+            detail: "獨立審計者 B1anYu（github.com/B1anYu/claude-telemetry-audit）於 12/27 針對 Desktop 20.3155.1 獨立確認 umberFinch、macOS {{devicecheck}}／{{app-attest}}、{{sentry-landfill}} 遷移與 {{gpc}} 無法關閉的事實；Sulat 則比對官方套件證實 umber-finch.bin 最早現身 12/15 Linux 版並在 9 天內體積膨脹約 5 倍——連同 Addy Osmani 親口承認，已可 100% 排除造假可能。",
+            cites: [{ pid: "d1b-p8", label: "DOC-1B §8 版本膨脹" }, { pid: "d3a-p1", label: "DOC-3A 官方承認" }]
+          }
+        ]
+      },
+      {
+        id: "cmp-cross-platform",
+        badge: "異同比對 06 · 跨平台全景拼圖",
+        tone: "primary",
+        title: "不只 Windows：macOS、Linux、Android 與 Claude Code CLI 的完整風控版圖",
+        summary: "多數討論只盯著 Windows 的 153 次查詢，但把 LiteLoaderCC 與 B1anYu 的跨平台資料拼在一起，才能看見 Anthropic 正在鋪設的全端風控網。",
+        rows: [
+          {
+            metric: "Windows / macOS / Linux 桌面端",
+            meaning: "三平台共享逐位元組相同的 umber-finch.bin，外掛各自原生能力",
+            detail: "Windows 透過 claude-native-binding.node 查詢註冊表／{{tpm}}／{{defender}}／{{bitlocker}}／DLL；macOS 除了同一份 bin 檔外，額外經由 swift_addon.node 呼叫蘋果官方 {{devicecheck}} 與 {{app-attest}}；Linux 則是 12/15 最早被發現攜帶該模組的平台。",
+            cites: [{ pid: "d1b-p7", label: "DOC-1B §7 Windows" }, { pid: "d1b-p8", label: "DOC-1B §8 跨版本" }]
+          },
+          {
+            metric: "Android 行動端",
+            meaning: "同源 device_check_token + 硬體後量子簽章 + 登入前 Sift SDK",
+            detail: "Android 端內含同源加密檔 assets/tables.bin、建立支援後量子演算法的 {{androidkeystore}}（ML-DSA-65 / EC P-521）、整合 {{play-integrity}}，且在「登入前」即啟動第三方 {{sift}} SDK 回傳未雜湊 Android ID 與所有非回環網卡 IP（含可穿透 VPN 的公網 IPv6）。",
+            cites: [{ pid: "d2-p9", label: "DOC-2 倉庫連結" }]
+          },
+          {
+            metric: "Claude Code CLI",
+            meaning: "無 Umber Finch，但採集專案結構並無視自訂端點回傳遙測",
+            detail: "CLI 不含 umber-finch.bin，但會在啟動時送出 68 欄位的 {{tengu-init}} 掃描 Git／Docker／CI／MCP／私有 registry 結構；即便用戶設定 {{anthropic-base-url}} 改走中轉站，遙測仍會發往寫死的 api.anthropic.com。",
+            cites: [{ pid: "d2-p9", label: "DOC-2 第九類 CLI" }]
+          }
+        ]
+      }
+    ];
+
+    const KNOWLEDGE_MAP = [
+      {
+        id: "map-origin",
+        code: "M1",
+        title: "起點與導火線",
+        subtitle: "封號潮 → 拆包 → 首發報告",
+        tone: "primary",
+        svg: { x: 12, y: 18, w: 208, h: 112 },
+        docIds: ["DOC-3C", "DOC-1A", "DOC-1B"],
+        points: [
+          {
+            text: "2026-12-10 現行 Privacy Policy 生效，概括提及自動蒐集裝置與機率識別碼（probabilistic identifiers）用於反詐欺，但未具體寫出本機安全軟體、連接埠或鍵鼠計數。",
+            cites: [{ pid: "d3c-p1", label: "DOC-3C §1" }, { pid: "d3c-p2", label: "DOC-3C §2" }]
+          },
+          {
+            text: "2026-12-15 官方套件首次納入 {{umber-finch}}（Linux 版首發，9 天膨脹 5 倍；Windows 版也從 19.39161.4 的 191 KB 增至 20.3155.1 的 255.6 KB）。",
+            cites: [{ pid: "d1a-p4", label: "DOC-1A 191KB" }, { pid: "d1b-p8", label: "DOC-1B §8" }]
+          },
+          {
+            text: "2026-12-16 爆發大規模付費帳號封號潮，Lydia Hallie 稱針對 {{account-farm}}、{{model-distillation}} 與不支援國家；同晚 WJZ_P 的 Ultra 帳號遭鎖並申訴失敗，啟動 {{liteloadercc}} 逆向分析。",
+            cites: [{ pid: "d3c-p5", label: "DOC-3C 12/16背景" }]
+          },
+          {
+            text: "2026-12-24 17:20 UTC（台灣 12/25 01:20）WJZ_P 發表全網第一篇 Umber Finch 專文，摸清觸發條件與外層 38 欄；次日晚間 21:59 抓包拿到 {{grant}} 並於 22:48 公開完整解密報告。",
+            cites: [{ pid: "d1a-p0", label: "DOC-1A 摘要" }, { pid: "d1b-p1", label: "DOC-1B §1" }]
+          }
+        ]
+      },
+      {
+        id: "map-arch",
+        code: "M2",
+        title: "隱藏架構與解密鏈路",
+        subtitle: "門控 → AES-256 → WASM VM",
+        tone: "warning",
+        svg: { x: 276, y: 18, w: 208, h: 112 },
+        docIds: ["DOC-1A", "DOC-1B", "DOC-3B"],
+        points: [
+          {
+            text: "嚴格觸發門檻：僅在 {{1p-3p}} 的 1P 登入後 ~30 秒（或 {{oauth}} 後 ~45 秒）檢查遠端 {{feature-gate}} 4002574122；3P、{{hipaa}}、自持 customerKey 與企業關閉 essential telemetry 帳號全面排除。",
+            cites: [{ pid: "d1a-p2", label: "DOC-1A 觸發" }, { pid: "d1b-p1", label: "DOC-1B §2" }]
+          },
+          {
+            text: "無本機金鑰的兩段式解密：客戶端呼叫 {{device-check-token}}，伺服器回應 {{challenge}}、本次點名名單 v 與 894 字元 {{grant}}；其前 32 bytes 作為 {{aes-256-gcm}} 金鑰解開 umber-finch.bin 第 1 塊得到 61.7 KB {{wasm}}。",
+            cites: [{ pid: "d1a-p4", label: "DOC-1A 加密結構" }, { pid: "d1b-p5", label: "DOC-1B §5" }]
+          },
+          {
+            text: "金鑰跨版本通用：20.3155.1 抓到的同一把 {{grant}} 金鑰可解開舊版 19.39161.4 容器，顯示金鑰按 cohort／批次輪換而非一版一鑰。",
+            cites: [{ pid: "d1b-p0", label: "DOC-1B §0.7" }, { pid: "d1b-p8", label: "DOC-1B §8" }]
+          },
+          {
+            text: "單向不透明回傳：內層輸出經 P-256 {{ecdh}} + {{aes-256-ctr}} 封裝為固定 8,291 bytes {{opaque-payload}}（HTTP 204），本機不落盤且無法事後解密；wrapper.js 內嵌反逆向警告亦曾阻斷前沿 AI 協助拆包。",
+            cites: [{ pid: "d1b-p3", label: "DOC-1B §3" }, { pid: "d1b-p6", label: "DOC-1B §6" }, { pid: "d3b-p3", label: "DOC-3B 第4句" }]
+          }
+        ]
+      },
+      {
+        id: "map-surface",
+        code: "M3",
+        title: "實際採集面與跨平台",
+        subtitle: "26 實抓 / 153 離線 / 三端",
+        tone: "error",
+        svg: { x: 540, y: 18, w: 208, h: 112 },
+        docIds: ["DOC-1A", "DOC-1B", "DOC-2"],
+        points: [
+          {
+            text: "真實抓包單次實傳：伺服器點名 26 項外層檢查，回傳 20 項明文硬體／系統／時區／螢幕／管理員 facts + d39 硬體公鑰簽章 + 8,291 B 密文。",
+            cites: [{ pid: "d1b-p4", label: "DOC-1B §4" }]
+          },
+          {
+            text: "外層 38 項白名單中的爭議項：在拿到 {{grant}} 且被點名時，統計主視窗 5 秒內鍵鼠事件次數（不讀按鍵與文字）、檢測 {{tls-root}} 非公共根憑證、DevTools 與 userData 路徑。",
+            cites: [{ pid: "d1a-p3", label: "DOC-1A 外層38欄" }, { pid: "d1b-p3", label: "DOC-1B §3" }, { pid: "d2-p5", label: "DOC-2 行為" }]
+          },
+          {
+            text: "內層 {{wasm}} 透過 {{native-binding}} 離線執行 153 次查詢（136 欄位）：涵蓋 {{machineguid}}、{{smbios-acpi}}、{{tpm}}、{{defender}}、{{bitlocker}}、{{secure-boot}}、{{hypervisor}}、已載入模組比對 {{frida}}／{{hook-library}}、{{hosts-file}} 與本機監聽連接埠（含 {{proxy-7890}} 代理標籤）。",
+            cites: [{ pid: "d1b-p6", label: "DOC-1B §6" }, { pid: "d1b-p7", label: "DOC-1B §7" }, { pid: "d2-p6", label: "DOC-2 安全狀態" }]
+          },
+          {
+            text: "跨平台與 CLI 延伸：macOS 另呼叫 {{devicecheck}}／{{app-attest}}；Android 含 {{androidkeystore}}、{{play-integrity}} 與登入前 {{sift}}；{{claude-code-cli}} 則透過 {{tengu-init}} 上報專案結構且無視 {{anthropic-base-url}}。",
+            cites: [{ pid: "d1b-p8", label: "DOC-1B §8" }, { pid: "d2-p9", label: "DOC-2 第九類" }]
+          }
+        ]
+      },
+      {
+        id: "map-viral",
+        code: "M4",
+        title: "網路引爆與敘事變形",
+        subtitle: "X 爆文 → 英文翻譯 → HN 冠軍",
+        tone: "error",
+        svg: { x: 12, y: 242, w: 208, h: 112 },
+        docIds: ["DOC-2", "DOC-1B"],
+        points: [
+          {
+            text: "2026-12-27 03:32 UTC（台灣 11:32），@WildVariable01 於 X 發布簡中 128 項清單長文，衝上 289K+ 瀏覽、Digg 話題合計 929K+ 瀏覽，成為全網傳播核心並引來官方唯一回覆。",
+            cites: [{ pid: "d2-p0", label: "DOC-2 開場" }, { pid: "d2-p1", label: "DOC-2 1–4" }, { pid: "d2-p9", label: "DOC-2 結尾" }]
+          },
+          {
+            text: "敘事失真點一（口徑合併）：爆文把 Desktop 外層 + 內層離線上限 + CLI 68 欄位合併成 128 項，並省略了 1P 門控與「離線上限不等於實傳」的原報告警語。",
+            cites: [{ pid: "d1b-p0", label: "DOC-1B §0 警語" }, { pid: "d2-p0", label: "DOC-2 總述" }, { pid: "d2-p9", label: "DOC-2 CLI合併" }]
+          },
+          {
+            text: "敘事失真點二（跨語系放大）：英文圈轉載後由 @pulse_petal（~320K 瀏覽）、@beffjezos 接力擴散，部分帳號甚至誤稱「Kernel-level spyware」，偏離 {{user-level}} 實測事實。",
+            cites: [{ pid: "d2-p10", label: "DOC-2 英文擴散" }]
+          },
+          {
+            text: "反向引爆點：Addy Osmani 證實測試後，Hacker News 立刻以「Anthropic engineer confirms putting a trojan in Claude Desktop」衝上 760+ 分首頁冠軍，密碼學者 Nadim Kobeissi 公開要求移除。",
+            cites: [{ pid: "d2-p10", label: "DOC-2 HN/學者" }, { pid: "d3a-p1", label: "DOC-3A 回應" }]
+          }
+        ]
+      },
+      {
+        id: "map-official",
+        code: "M5",
+        title: "官方回應與政策依據",
+        subtitle: "唯一公開回覆 + 內嵌警示 + 條款",
+        tone: "success",
+        svg: { x: 276, y: 242, w: 208, h: 112 },
+        docIds: ["DOC-3A", "DOC-3B", "DOC-3C"],
+        points: [
+          {
+            text: "唯一直接公開回應：Addy Osmani（2026-12-27 19:55 UTC / 台灣 12/28 03:55）在 X 回覆確認此為針對小部分帳號、防堵 {{account-farm}} 與轉售的測試。",
+            cites: [{ pid: "d3a-p1", label: "DOC-3A 第1句" }]
+          },
+          {
+            text: "澄清邊界與現況：Addy 強調「未讀取用戶聊天記錄（didn't read people's chats）」，並宣布「已經關閉這項測試（We've turned the test off）」，同時替未來回歸保留空間（「若未來納入反濫用機制，會先分享更多運作方式」）。",
+            cites: [{ pid: "d3a-p2", label: "DOC-3A 第2句" }, { pid: "d3a-p3", label: "DOC-3A 第3句" }]
+          },
+          {
+            text: "程式碼事前自述：wrapper.js 內嵌 66 字英文說明，將逆向分析定性為「詐欺規避指南」與「{{credential-stuffing}} 防禦規避」，解釋了為何 Anthropic 當初選擇加密隱藏。",
+            cites: [{ pid: "d3b-p1", label: "DOC-3B 第1-2句" }, { pid: "d3b-p2", label: "DOC-3B 第3句" }, { pid: "d3b-p3", label: "DOC-3B 第4句" }]
+          },
+          {
+            text: "隱私政策與法律落差：Privacy Policy §1/§2 授權反詐欺與裝置識別碼蒐集、§4 承諾不做純自動化重大裁決，但未揭露深度安全組態掃描，引發歐盟 {{gdpr-eprivacy}} 合規質疑。",
+            cites: [{ pid: "d3c-p1", label: "DOC-3C §1" }, { pid: "d3c-p2", label: "DOC-3C §2" }, { pid: "d3c-p4", label: "DOC-3C §4" }]
+          }
+        ]
+      },
+      {
+        id: "map-open",
+        code: "M6",
+        title: "未解黑盒與後續觀察",
+        subtitle: "6 大缺口與信任修復考驗",
+        tone: "link",
+        svg: { x: 540, y: 242, w: 208, h: 112 },
+        docIds: ["DOC-1A", "DOC-1B", "DOC-3A", "DOC-3C"],
+        points: [
+          {
+            text: "黑盒一（規模與清單）：Anthropic 尚未公開受測帳號比例、測試總天數，以及除實抓 26 項外，伺服器是否曾向特定帳號拉取全部 136 欄位。",
+            cites: [{ pid: "d1a-p5", label: "DOC-1A 未知" }, { pid: "d1b-p4", label: "DOC-1B §4" }, { pid: "d3a-p1", label: "DOC-3A 第1句" }]
+          },
+          {
+            text: "黑盒二（資料留存與封號關聯）：已傳回的 8,291-byte 密文報告是否已刪除？該模組與 12/16 付費帳號誤封潮究竟有沒有因果關聯？",
+            cites: [{ pid: "d1b-p8", label: "DOC-1B §11" }, { pid: "d3c-p3", label: "DOC-3C §6" }, { pid: "d3c-p5", label: "DOC-3C 12/16" }]
+          },
+          {
+            text: "黑盒三（殘留檔案與關閉開關）：為何個人付費用戶沒有比照企業的 disableEssentialTelemetry 或 {{gpc}} 退訂機制？umber-finch.bin 何時從安裝包正式刪除？",
+            cites: [{ pid: "d1a-p1", label: "DOC-1A 無個人開關" }, { pid: "d3a-p2", label: "DOC-3A 第2句" }, { pid: "d3a-p3", label: "DOC-3A 第3句" }]
+          },
+          {
+            text: "黑盒四（技術殘餘謎團）：136 欄位與 153 次查詢的逐一映射、輸出尾部 16 bytes 驗證碼演算法，以及剩餘 3 個未被這把 grant 解開的加密候選塊內容，目前仍未解開。",
+            cites: [{ pid: "d1b-p0", label: "DOC-1B §0.8" }, { pid: "d1b-p5", label: "DOC-1B §5" }]
+          }
+        ]
+      }
+    ];
+
+    const MAP_EDGES = [
+      { from: "map-origin", to: "map-arch", label: "拆包解密" },
+      { from: "map-arch", to: "map-surface", label: "跑出探測" },
+      { from: "map-surface", to: "map-viral", label: "簡化放大" },
+      { from: "map-viral", to: "map-official", label: "迫使回覆" },
+      { from: "map-official", to: "map-open", label: "6大缺口" },
+      { from: "map-origin", to: "map-official", label: "政策與封號前情", dashed: true }
+    ];
+
+    // =========================================================================
+    // 5. TERM HYDRATION ENGINE (EXPLICIT {{key}} + SAFE AUTO-LINKING FOR ORIG)
+    // =========================================================================
+    const INLINE_LABELS = {
+      "umber-finch": "Umber Finch",
+      "claude-desktop": "Claude Desktop",
+      "claude-code-cli": "Claude Code CLI",
+      "electron": "Electron",
+      "app-asar": "app.asar",
+      "liteloadercc": "LiteLoaderCC",
+      "1p-3p": "1P / 3P",
+      "feature-gate": "Feature Gate",
+      "growthbook": "GrowthBook",
+      "device-check-token": "device_check_token",
+      "grant": "grant",
+      "challenge": "challenge",
+      "base64url": "Base64URL",
+      "aes-256-gcm": "AES-256-GCM",
+      "aes-256-ctr": "AES-256-CTR",
+      "ecdh": "ECDH",
+      "sha-256": "SHA-256",
+      "wasm": "WASM",
+      "json-descriptor": "JSON Descriptor",
+      "native-binding": "Native Binding",
+      "offline-harness": "Offline Harness",
+      "packet-capture": "Packet Capture",
+      "opaque-payload": "Opaque Payload",
+      "tpm": "TPM",
+      "hardware-attestation": "Hardware Attestation",
+      "machineguid": "MachineGuid",
+      "smbios-acpi": "SMBIOS / ACPI",
+      "secure-boot": "Secure Boot",
+      "bitlocker": "BitLocker",
+      "defender": "Windows Defender",
+      "hypervisor": "Hypervisor / VM",
+      "frida": "Frida",
+      "hook-library": "Hook Library",
+      "sandboxie": "Sandboxie",
+      "proxy-7890": "Port 7890 (Clash)",
+      "hosts-file": "hosts file",
+      "tls-root": "TLS Root CA",
+      "rdp-ssh-ad": "RDP / SSH / AD",
+      "ntp": "NTP",
+      "authenticode": "Authenticode",
+      "devicecheck": "Apple DeviceCheck",
+      "app-attest": "Apple App Attest",
+      "androidkeystore": "AndroidKeyStore",
+      "play-integrity": "Play Integrity",
+      "sift": "Sift SDK",
+      "telemetry": "Telemetry",
+      "tengu-init": "tengu_init",
+      "anthropic-base-url": "ANTHROPIC_BASE_URL",
+      "sentry-landfill": "Sentry / Landfill",
+      "datadog-rum": "Datadog RUM",
+      "gpc": "GPC",
+      "oauth": "OAuth",
+      "device-fingerprinting": "Device Fingerprinting",
+      "account-farm": "Account Farm",
+      "model-distillation": "Model Distillation",
+      "credential-stuffing": "Credential Stuffing",
+      "spyware-trojan": "Spyware / Trojan",
+      "user-level": "User-level",
+      "gdpr-eprivacy": "GDPR / ePrivacy",
+      "hipaa": "HIPAA",
+      "kms": "KMS",
+      "reverse-engineering": "Reverse Engineering"
+    };
+
+    // Longest-match-first patterns for auto-linking verbatim original quotes without modifying characters
+    const AUTO_TERM_MAP = [
+      ["claude-native-binding.node", "native-binding"],
+      ["credential stuffing and session hijacking", "credential-stuffing"],
+      ["disableEssentialTelemetry", "hipaa"],
+      ["DCAppAttestService", "app-attest"],
+      ["ANTHROPIC_BASE_URL", "anthropic-base-url"],
+      ["device_check_token", "device-check-token"],
+      ["umber-finch.bin", "umber-finch"],
+      ["AndroidKeyStore", "androidkeystore"],
+      ["model distillation", "model-distillation"],
+      ["credential stuffing", "credential-stuffing"],
+      ["Windows Defender", "defender"],
+      ["Play Integrity", "play-integrity"],
+      ["Claude Desktop", "claude-desktop"],
+      ["Claude Code CLI", "claude-code-cli"],
+      ["account farms", "account-farm"],
+      ["account farm", "account-farm"],
+      ["Authenticode", "authenticode"],
+      ["LiteLoaderCC", "liteloadercc"],
+      ["Kernel-level", "user-level"],
+      ["kernel-level", "user-level"],
+      ["MachineGuid", "machineguid"],
+      ["Secure Boot", "secure-boot"],
+      ["DeviceCheck", "devicecheck"],
+      ["Datadog RUM", "datadog-rum"],
+      ["AES-256-GCM", "aes-256-gcm"],
+      ["AES-256-CTR", "aes-256-ctr"],
+      ["umber-finch", "umber-finch"],
+      ["Umber Finch", "umber-finch"],
+      ["umberFinch", "umber-finch"],
+      ["GrowthBook", "growthbook"],
+      ["Hypervisor", "hypervisor"],
+      ["hypervisor", "hypervisor"],
+      ["Base64URL", "base64url"],
+      ["BitLocker", "bitlocker"],
+      ["Sandboxie", "sandboxie"],
+      ["App Attest", "app-attest"],
+      ["User-level", "user-level"],
+      ["user-level", "user-level"],
+      ["tengu_init", "tengu-init"],
+      ["customerKey", "hipaa"],
+      ["descriptor", "json-descriptor"],
+      ["Electron", "electron"],
+      ["app.asar", "app-asar"],
+      ["challenge", "challenge"],
+      ["Defender", "defender"],
+      ["Landfill", "sentry-landfill"],
+      ["ePrivacy", "gdpr-eprivacy"],
+      ["spyware", "spyware-trojan"],
+      ["Spyware", "spyware-trojan"],
+      ["trojan", "spyware-trojan"],
+      ["Trojan", "spyware-trojan"],
+      ["SHA-256", "sha-256"],
+      ["sha256", "sha-256"],
+      ["SMBIOS", "smbios-acpi"],
+      ["Sentry", "sentry-landfill"],
+      ["harness", "offline-harness"],
+      ["Frida", "frida"],
+      ["frida", "frida"],
+      ["HIPAA", "hipaa"],
+      ["OAuth", "oauth"],
+      ["hosts", "hosts-file"],
+      ["grant", "grant"],
+      ["Clash", "proxy-7890"],
+      ["7890", "proxy-7890"],
+      ["ECDH", "ecdh"],
+      ["ACPI", "smbios-acpi"],
+      ["GDPR", "gdpr-eprivacy"],
+      ["WASM", "wasm"],
+      ["wasm", "wasm"],
+      ["Sift", "sift"],
+      ["TPM", "tpm"],
+      ["TLS", "tls-root"],
+      ["RDP", "rdp-ssh-ad"],
+      ["SSH", "rdp-ssh-ad"],
+      ["NTP", "ntp"],
+      ["KMS", "kms"],
+      ["GPC", "gpc"]
+    ];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeRegex(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    const AUTO_TERM_LOOKUP = new Map(AUTO_TERM_MAP.map(([p, k]) => [p.toLowerCase(), k]));
+    const AUTO_TERM_REGEX = new RegExp(
+      "(?<![A-Za-z0-9_])(" + AUTO_TERM_MAP.map(([p]) => escapeRegex(p)).join("|") + ")(?![A-Za-z0-9_])",
+      "g"
+    );
+
+    function makeTermBtn(key, displayText) {
+      const entry = GLOSSARY[key];
+      if (!entry) return escapeHtml(displayText || key);
+      const label = displayText || INLINE_LABELS[key] || entry.en;
+      return `<button type="button" class="term-btn" data-term="${key}" title="${escapeHtml(entry.en)}：${escapeHtml(entry.zh)}">${escapeHtml(label)}</button>`;
+    }
+
+    // Hydrate prose containing {{term-key}}, **bold**, and newlines, PLUS auto-link remaining English technical terms
+    function hydrateRichText(raw, autoLink = true) {
+      if (!raw) return "";
+      const escaped = escapeHtml(raw);
+      // Split by {{key}} tokens first so we never touch inside replaced buttons
+      const parts = escaped.split(/(\{\{[a-z0-9-]+\}\})/g);
+      return parts.map(part => {
+        const m = part.match(/^\{\{([a-z0-9-]+)\}\}$/);
+        if (m) return makeTermBtn(m[1]);
+        let seg = part;
+        // Bold markdown **...**
+        seg = seg.replace(/\*\*([^*]+)\*\*/g, "<strong class=\"font-bold text-[var(--foreground)]\">$1</strong>");
+        if (autoLink) {
+          // Only run auto-linking on text outside HTML tags
+          seg = seg.split(/(<[^>]+>)/g).map(chunk => {
+            if (chunk.startsWith("<")) return chunk;
+            return chunk.replace(AUTO_TERM_REGEX, match => {
+              const key = AUTO_TERM_LOOKUP.get(match.toLowerCase());
+              return key ? makeTermBtn(key, match) : match;
+            });
+          }).join("");
+        }
+        return seg.replace(/\n/g, "<br>");
+      }).join("");
+    }
+
+    // Hydrate verbatim original text: zero character changes, preserve line breaks, auto-link English terms
+    function hydrateVerbatim(raw) {
+      if (!raw) return "";
+      const escaped = escapeHtml(raw);
+      return escaped.replace(AUTO_TERM_REGEX, match => {
+        const key = AUTO_TERM_LOOKUP.get(match.toLowerCase());
+        return key ? makeTermBtn(key, match) : match;
+      });
+    }
+
+    function toneClass(tone) {
+      switch (tone) {
+        case "primary": return "tint-primary text-[var(--primary)]";
+        case "warning": case "warn": return "tint-warning text-[var(--warning)]";
+        case "error": case "err": return "tint-error text-[var(--error)]";
+        case "success": return "tint-success text-[var(--success)]";
+        case "link": return "tint-link text-[var(--link)]";
+        default: return "border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]";
+      }
+    }
+
+    function toneColorVar(tone) {
+      switch (tone) {
+        case "primary": return "var(--primary)";
+        case "warning": case "warn": return "var(--warning)";
+        case "error": case "err": return "var(--error)";
+        case "success": return "var(--success)";
+        case "link": return "var(--link)";
+        default: return "var(--muted-foreground)";
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERERS
+    // =========================================================================
+    function renderOverviewAndTimeline() {
+      document.getElementById("overview-lead-text").innerHTML = hydrateRichText(OVERVIEW_DATA.lead);
+      document.getElementById("overview-verdict-body").innerHTML = OVERVIEW_DATA.verdicts
+        .map(v => `<p class="leading-relaxed">${hydrateRichText(v)}</p>`)
+        .join("");
+
+      // Inline tip banner terms
+      document.querySelectorAll("[data-inline-term]").forEach(el => {
+        const key = el.getAttribute("data-inline-term");
+        el.outerHTML = makeTermBtn(key);
+      });
+
+      // Glossary count badge
+      const gCount = Object.keys(GLOSSARY).length;
+      document.getElementById("glossary-count-badge").textContent = `(${gCount})`;
+
+      // Section intros
+      document.getElementById("sec-first-intro").innerHTML = hydrateRichText(SECTION_INTROS.first);
+      document.getElementById("sec-viral-intro").innerHTML = hydrateRichText(SECTION_INTROS.viral);
+      document.getElementById("sec-official-intro").innerHTML = hydrateRichText(SECTION_INTROS.official);
+      document.getElementById("sec-compare-intro").innerHTML = hydrateRichText(SECTION_INTROS.compare);
+      document.getElementById("sec-map-intro").innerHTML = hydrateRichText(SECTION_INTROS.map);
+
+      // Timeline
+      const tlEl = document.getElementById("timeline-list");
+      tlEl.innerHTML = TIMELINE.map(item => `
+        <li class="relative">
+          <span class="absolute -left-[23px] top-1.5 w-3 h-3 rounded-full border-2 border-[var(--card)]" style="background:${toneColorVar(item.tone)}"></span>
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="badge-doc border ${toneClass(item.tone)}">${escapeHtml(item.tag)}</span>
+                <span class="text-xs font-mono font-semibold text-[var(--muted-foreground)]">${escapeHtml(item.date)}</span>
+              </div>
+              <button type="button" class="cite-pill" data-jump="${escapeHtml(item.jump)}" data-return-label="↩ 返回時間軸" data-return-id="sec-overview">
+                直達段落 ↗
+              </button>
+            </div>
+            <div class="text-sm font-bold leading-snug">${hydrateRichText(item.title)}</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${hydrateRichText(item.desc)}</p>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    function renderDocCard(doc) {
+      const isOpen = doc.defaultOpen !== false;
+      const metaHtml = doc.meta.map(m => {
+        const valHtml = m.isUrl
+          ? `<a href="${escapeHtml(m.v)}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline break-all">${escapeHtml(m.v)}</a>`
+          : `<span class="break-words">${hydrateRichText(m.v)}</span>`;
+        return `<div class="flex flex-col sm:flex-row sm:gap-2 text-xs py-1 border-b border-[var(--card-border)] last:border-b-0">
+          <span class="font-bold text-[var(--muted-foreground)] sm:w-28 shrink-0">${escapeHtml(m.k)}</span>
+          <div class="min-w-0 flex-1 text-[var(--foreground)]">${valHtml}</div>
+        </div>`;
+      }).join("");
+
+      const parasHtml = doc.paragraphs.map(p => `
+        <article id="${escapeHtml(p.pid)}" class="para-card rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 sm:p-4 space-y-2.5 transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="badge-doc border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">${escapeHtml(p.label)}</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">#${escapeHtml(p.pid)}</span>
+          </div>
+          <div class="para-orig space-y-1">
+            <div class="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-wide">原始全文（逐字）</div>
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5 sm:p-3 text-xs sm:text-sm font-mono whitespace-pre-wrap break-words leading-relaxed overflow-x-auto">${hydrateVerbatim(p.orig)}</div>
+          </div>
+          <div class="para-zh space-y-1">
+            <div class="text-xs font-bold text-[var(--primary)]">繁體中文翻譯與重點（台灣用語）</div>
+            <div class="text-sm leading-relaxed text-[var(--foreground)]">${hydrateRichText(p.zh)}</div>
+          </div>
+        </article>
+      `).join("");
+
+      return `
+        <div id="doc-card-${escapeHtml(doc.id)}" data-doc-id="${escapeHtml(doc.id)}" class="doc-card rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <div class="p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="space-y-1.5 min-w-0 flex-1">
+                <span class="badge-doc border ${toneClass(doc.badgeTone)}">${escapeHtml(doc.badge)}</span>
+                <h3 class="text-base sm:text-lg font-extrabold leading-snug break-words">${hydrateRichText(doc.title)}</h3>
+              </div>
+              <button type="button" class="doc-toggle-btn shrink-0 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold hover:border-[var(--primary)] min-h-[34px]" data-doc-toggle="${escapeHtml(doc.id)}" aria-expanded="${isOpen ? "true" : "false"}">
+                ${isOpen ? "收合內文 ▴" : `展開 ${doc.paragraphs.length} 段全文 ▾`}
+              </button>
+            </div>
+            <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] px-3 py-1.5">${metaHtml}</div>
+            ${doc.note ? `<div class="rounded-xl border p-3 tint-primary text-xs sm:text-sm leading-relaxed">${hydrateRichText(doc.note)}</div>` : ""}
+          </div>
+          <div id="doc-body-${escapeHtml(doc.id)}" class="doc-body px-3 sm:px-5 pb-4 sm:pb-5 space-y-3 ${isOpen ? "" : "hidden"}">
+            ${parasHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllDocuments() {
+      document.getElementById("docs-first-container").innerHTML = DOCUMENTS.first.map(renderDocCard).join("");
+      document.getElementById("docs-viral-container").innerHTML = DOCUMENTS.viral.map(renderDocCard).join("");
+      document.getElementById("docs-official-container").innerHTML = DOCUMENTS.official.map(renderDocCard).join("");
+    }
+
+    function renderComparisons() {
+      const container = document.getElementById("compare-container");
+      container.innerHTML = COMPARISONS.map(cmp => `
+        <article id="${escapeHtml(cmp.id)}" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+          <div class="space-y-1.5">
+            <span class="badge-doc border ${toneClass(cmp.tone)}">${escapeHtml(cmp.badge)}</span>
+            <h3 class="text-base sm:text-lg font-extrabold leading-snug">${hydrateRichText(cmp.title)}</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${hydrateRichText(cmp.summary)}</p>
+          </div>
+          <div class="space-y-2.5">
+            ${cmp.rows.map(r => `
+              <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-sm font-extrabold text-[var(--foreground)]">${hydrateRichText(r.metric)}</span>
+                  <div class="flex flex-wrap gap-1">
+                    ${r.cites.map(c => `<button type="button" class="cite-pill" data-jump="${escapeHtml(c.pid)}" data-return-label="↩ 返回異同比對" data-return-id="${escapeHtml(cmp.id)}">${escapeHtml(c.label)} ↗</button>`).join("")}
+                  </div>
+                </div>
+                <div class="text-xs font-semibold text-[var(--primary)]">${hydrateRichText(r.meaning)}</div>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${hydrateRichText(r.detail)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 7. COMPLETE INTERACTIVE KNOWLEDGE MAP (SVG TOPOLOGY + LINKED EVIDENCE CARDS)
+    // =========================================================================
+    let activeDocFilter = "ALL";
+    let focusedMapId = null;
+
+    const DOC_FILTER_OPTIONS = [
+      { id: "ALL", label: "全部來源" },
+      { id: "DOC-1A", label: "DOC-1A 最早初版" },
+      { id: "DOC-1B", label: "DOC-1B 解密全文" },
+      { id: "DOC-2", label: "DOC-2 X 爆文" },
+      { id: "DOC-3A", label: "DOC-3A Addy 回覆" },
+      { id: "DOC-3B", label: "DOC-3B 內嵌警示" },
+      { id: "DOC-3C", label: "DOC-3C 政策與前情" }
+    ];
+
+    function renderMapFilters() {
+      const wrap = document.getElementById("map-filter-pills");
+      wrap.innerHTML = DOC_FILTER_OPTIONS.map(opt => {
+        const active = opt.id === activeDocFilter;
+        return `<button type="button" data-map-filter="${opt.id}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border min-h-[32px] transition-colors ${active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"}">${escapeHtml(opt.label)}</button>`;
+      }).join("");
+    }
+
+    function renderKnowledgeMapSvg() {
+      const svg = document.getElementById("knowledge-map-svg");
+      const nodeMap = new Map(KNOWLEDGE_MAP.map(m => [m.id, m]));
+
+      const defs = `
+        <defs>
+          <marker id="map-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" />
+          </marker>
+        </defs>
+      `;
+
+      // Compute clean connectors between node centers / edges
+      const edgesSvg = MAP_EDGES.map(e => {
+        const a = nodeMap.get(e.from).svg;
+        const b = nodeMap.get(e.to).svg;
+        let x1, y1, x2, y2, lx, ly;
+        if (Math.abs(a.y - b.y) < 10) {
+          // Same row horizontal
+          if (a.x < b.x) {
+            x1 = a.x + a.w; y1 = a.y + a.h / 2;
+            x2 = b.x - 4;   y2 = b.y + b.h / 2;
+          } else {
+            x1 = a.x;       y1 = a.y + a.h / 2;
+            x2 = b.x + b.w + 4; y2 = b.y + b.h / 2;
+          }
+          lx = (x1 + x2) / 2; ly = y1 - 8;
+        } else if (e.from === "map-surface" && e.to === "map-viral") {
+          // Diagonal S-curve from top-right (M3) to bottom-left (M4)
+          const sx = a.x + a.w / 2, sy = a.y + a.h;
+          const ex = b.x + b.w / 2, ey = b.y - 4;
+          const midY = (sy + ey) / 2;
+          return `
+            <path d="M ${sx} ${sy} C ${sx} ${midY}, ${ex} ${midY}, ${ex} ${ey}" fill="none" stroke="var(--error)" stroke-width="2" marker-end="url(#map-arrow)" opacity="0.85" />
+            <rect x="${(sx + ex) / 2 - 42}" y="${midY - 12}" width="84" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
+            <text x="${(sx + ex) / 2}" y="${midY + 3}" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">${escapeHtml(e.label)}</text>
+          `;
+        } else {
+          // Cross dashed line M1 -> M5
+          const sx = a.x + a.w - 30, sy = a.y + a.h;
+          const ex = b.x + 30, ey = b.y - 4;
+          const midX = (sx + ex) / 2, midY = (sy + ey) / 2;
+          return `
+            <line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#map-arrow)" opacity="0.7" />
+            <rect x="${midX - 54}" y="${midY - 11}" width="108" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
+            <text x="${midX}" y="${midY + 4}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${escapeHtml(e.label)}</text>
+          `;
+        }
+        return `
+          <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--muted-foreground)" stroke-width="1.8" ${e.dashed ? 'stroke-dasharray="5 4"' : ""} marker-end="url(#map-arrow)" />
+          <text x="${lx}" y="${ly}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="600">${escapeHtml(e.label)}</text>
+        `;
+      }).join("");
+
+      const nodesSvg = KNOWLEDGE_MAP.map(m => {
+        const matchesFilter = activeDocFilter === "ALL" || m.docIds.includes(activeDocFilter);
+        const dimmed = (!matchesFilter) || (focusedMapId && focusedMapId !== m.id);
+        const stroke = toneColorVar(m.tone);
+        const citeCount = m.points.reduce((acc, p) => acc + p.cites.length, 0);
+        return `
+          <g class="map-svg-node ${dimmed ? "dimmed" : ""}" data-map-node="${m.id}" role="button" tabindex="0" aria-label="${escapeHtml(m.code + ' ' + m.title)}">
+            <rect x="${m.svg.x}" y="${m.svg.y}" width="${m.svg.w}" height="${m.svg.h}" rx="14" fill="var(--content)" stroke="${stroke}" stroke-width="${focusedMapId === m.id ? 3 : 1.8}" />
+            <rect x="${m.svg.x + 12}" y="${m.svg.y + 12}" width="38" height="22" rx="6" fill="${stroke}" opacity="0.16" />
+            <text x="${m.svg.x + 31}" y="${m.svg.y + 27}" text-anchor="middle" fill="${stroke}" font-size="12" font-weight="800">${escapeHtml(m.code)}</text>
+            <text x="${m.svg.x + m.svg.w - 12}" y="${m.svg.y + 27}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${citeCount} 個段落連結</text>
+            <text x="${m.svg.x + 12}" y="${m.svg.y + 56}" fill="var(--foreground)" font-size="14" font-weight="800">${escapeHtml(m.title)}</text>
+            <text x="${m.svg.x + 12}" y="${m.svg.y + 77}" fill="var(--muted-foreground)" font-size="12">${escapeHtml(m.subtitle)}</text>
+            <text x="${m.svg.x + 12}" y="${m.svg.y + 98}" fill="var(--link)" font-size="12" font-weight="600">${escapeHtml("DOC-" + m.docIds.map(d => d.replace("DOC-", "")).join(" · "))}</text>
+          </g>
+        `;
+      }).join("");
+
+      // Footer hint inside SVG
+      const legend = `<text x="380" y="400" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">點擊任一節點即可聚焦下方對應板塊；每則資訊皆可點擊藍色標籤直達前半段原文段落</text>`;
+      svg.innerHTML = defs + edgesSvg + nodesSvg + legend;
+    }
+
+    function renderMapCards() {
+      const container = document.getElementById("map-cards-container");
+      const statusEl = document.getElementById("map-filter-status");
+      const resetBtn = document.getElementById("btn-reset-map-focus");
+
+      if (focusedMapId) {
+        resetBtn.classList.remove("hidden");
+      } else {
+        resetBtn.classList.add("hidden");
+      }
+
+      const activeOpt = DOC_FILTER_OPTIONS.find(o => o.id === activeDocFilter);
+      statusEl.textContent = focusedMapId
+        ? `已聚焦節點：${KNOWLEDGE_MAP.find(m => m.id === focusedMapId).title}`
+        : `目前顯示：${activeOpt ? activeOpt.label : "全部來源"}`;
+
+      container.innerHTML = KNOWLEDGE_MAP.map(m => {
+        const matchesFilter = activeDocFilter === "ALL" || m.docIds.includes(activeDocFilter);
+        const isFocused = focusedMapId === m.id;
+        const dimmed = (!matchesFilter) || (focusedMapId && !isFocused);
+
+        const filteredPoints = m.points.map((pt, idx) => {
+          const pointMatchesDoc = activeDocFilter === "ALL" || pt.cites.some(c => c.label.startsWith(activeDocFilter));
+          return `
+            <li class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-2 transition-opacity ${pointMatchesDoc ? "" : "opacity-35"}">
+              <div class="flex items-start gap-2">
+                <span class="shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold mt-0.5 border ${toneClass(m.tone)}">${idx + 1}</span>
+                <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed flex-1 min-w-0">${hydrateRichText(pt.text)}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 pl-7">
+                <span class="text-xs text-[var(--muted-foreground)] font-semibold">出處段落：</span>
+                ${pt.cites.map(c => `<button type="button" class="cite-pill" data-jump="${escapeHtml(c.pid)}" data-return-label="↩ 返回完整地圖 (${escapeHtml(m.code)})" data-return-id="${escapeHtml(m.id)}">${escapeHtml(c.label)} ↗</button>`).join("")}
+              </div>
+            </li>
+          `;
+        }).join("");
+
+        return `
+          <section id="${escapeHtml(m.id)}" class="map-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3 transition-all ${dimmed ? "dimmed" : ""} ${isFocused ? "focused" : ""}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="badge-doc border ${toneClass(m.tone)}">${escapeHtml(m.code)}</span>
+                <h3 class="text-base sm:text-lg font-extrabold truncate">${escapeHtml(m.title)}</h3>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                ${m.docIds.map(d => `<span class="badge-doc border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]">${escapeHtml(d)}</span>`).join("")}
+              </div>
+            </div>
+            <ol class="space-y-2">${filteredPoints}</ol>
+          </section>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 8. INTERACTIONS: JUMP TO PARAGRAPH, BACK-TO-MAP, LANG MODE, TERM SHEET, GLOSSARY
+    // =========================================================================
+    let lastReturnTarget = null;
+    let lastModalAnchorY = null;
+    const backBtn = document.getElementById("btn-back-to-map");
+    const termSheet = document.getElementById("term-sheet");
+    const termSheetPanel = document.getElementById("term-sheet-panel");
+    const glossaryModal = document.getElementById("glossary-modal");
+    const glossaryModalPanel = document.getElementById("glossary-modal-panel");
+
+    function isAutoHeightHost() {
+      const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      const winH = window.innerHeight || 0;
+      return (docH <= winH + 240 && docH > 1200) || (window.innerWidth < 640 && winH > 1100) || winH > 2200;
+    }
+
+    function positionAndShowModal(backdrop, panel, triggerEl, preserveAnchor = false) {
+      if (isAutoHeightHost()) {
+        backdrop.classList.add("anchored-mode");
+        const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        if (!preserveAnchor || lastModalAnchorY === null) {
+          if (triggerEl && triggerEl.isConnected && typeof triggerEl.getBoundingClientRect === "function") {
+            const rect = triggerEl.getBoundingClientRect();
+            lastModalAnchorY = rect.top + window.scrollY;
+          } else {
+            lastModalAnchorY = window.scrollY + 80;
+          }
+        }
+        backdrop.classList.add("open");
+        const panelH = panel.offsetHeight || 420;
+        const targetTop = Math.max(16, Math.min(lastModalAnchorY - 48, Math.max(16, docH - panelH - 24)));
+        panel.style.top = `${Math.round(targetTop)}px`;
+        requestAnimationFrame(() => {
+          panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      } else {
+        backdrop.classList.remove("anchored-mode");
+        panel.style.top = "";
+        backdrop.classList.add("open");
+        backdrop.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+      }
+    }
+
+    function returnToOrigin() {
+      if (lastReturnTarget) {
+        const el = document.getElementById(lastReturnTarget);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      backBtn.classList.add("hidden");
+      backBtn.classList.remove("inline-flex");
+      document.querySelectorAll(".inline-return-btn").forEach(b => b.remove());
+      lastReturnTarget = null;
+    }
+
+    function jumpToParagraph(pid, returnId, returnLabel) {
+      const target = document.getElementById(pid);
+      if (!target) return;
+
+      // Auto-expand parent document card if collapsed
+      const docCard = target.closest(".doc-card");
+      if (docCard) {
+        const docId = docCard.getAttribute("data-doc-id");
+        const body = document.getElementById(`doc-body-${docId}`);
+        const toggle = docCard.querySelector(`[data-doc-toggle="${docId}"]`);
+        if (body && body.classList.contains("hidden")) {
+          body.classList.remove("hidden");
+          if (toggle) {
+            toggle.setAttribute("aria-expanded", "true");
+            toggle.textContent = "收合內文 ▴";
+          }
+        }
+      }
+
+      // Smooth scroll & flash highlight
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.remove("para-highlight");
+      void target.offsetWidth; // trigger reflow
+      target.classList.add("para-highlight");
+
+      document.querySelectorAll(".inline-return-btn").forEach(b => b.remove());
+      if (returnId) {
+        lastReturnTarget = returnId;
+        const label = returnLabel || "↩ 返回完整地圖";
+        // Always place an inline return pill right inside the target paragraph header
+        const headerRow = target.firstElementChild;
+        if (headerRow) {
+          const inlineBtn = document.createElement("button");
+          inlineBtn.type = "button";
+          inlineBtn.className = "inline-return-btn px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold";
+          inlineBtn.textContent = label;
+          inlineBtn.addEventListener("click", returnToOrigin);
+          headerRow.appendChild(inlineBtn);
+        }
+        // Only show floating fixed button in normal scrollable viewports
+        if (!isAutoHeightHost()) {
+          backBtn.textContent = label;
+          backBtn.classList.remove("hidden");
+          backBtn.classList.add("inline-flex");
+        } else {
+          backBtn.classList.add("hidden");
+          backBtn.classList.remove("inline-flex");
+        }
+      }
+    }
+
+    backBtn.addEventListener("click", returnToOrigin);
+
+    // Global display mode toggle (both / zh-only / orig-only)
+    const LANG_MODES = [
+      { id: "both", label: "對照模式" },
+      { id: "zh", label: "僅繁中翻譯" },
+      { id: "orig", label: "僅原始全文" }
+    ];
+    let langModeIdx = 0;
+
+    function applyLangMode() {
+      const mode = LANG_MODES[langModeIdx];
+      document.getElementById("btn-lang-mode").textContent = mode.label;
+      document.querySelectorAll(".para-orig").forEach(el => {
+        el.classList.toggle("hidden", mode.id === "zh");
+      });
+      document.querySelectorAll(".para-zh").forEach(el => {
+        el.classList.toggle("hidden", mode.id === "orig");
+      });
+    }
+
+    document.getElementById("btn-lang-mode").addEventListener("click", () => {
+      langModeIdx = (langModeIdx + 1) % LANG_MODES.length;
+      applyLangMode();
+    });
+
+    // Term Detail Modal
+    function openTermSheet(key, triggerEl) {
+      const item = GLOSSARY[key];
+      if (!item) return;
+      const fromInsideModal = Boolean(triggerEl && (triggerEl.closest("#term-sheet") || triggerEl.closest("#glossary-modal")));
+      document.getElementById("term-sheet-cat").textContent = item.cat;
+      document.getElementById("term-sheet-en").textContent = item.en;
+      document.getElementById("term-sheet-zh").textContent = item.zh;
+      document.getElementById("term-sheet-desc").textContent = item.desc;
+      document.getElementById("term-sheet-role").textContent = item.role;
+
+      const relWrap = document.getElementById("term-sheet-related-wrap");
+      const relBox = document.getElementById("term-sheet-related");
+      if (item.related && item.related.length) {
+        relWrap.classList.remove("hidden");
+        relBox.innerHTML = item.related
+          .filter(rk => GLOSSARY[rk])
+          .map(rk => `<button type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold hover:border-[var(--primary)]" data-term="${rk}">${escapeHtml(INLINE_LABELS[rk] || GLOSSARY[rk].en)}</button>`)
+          .join("");
+      } else {
+        relWrap.classList.add("hidden");
+        relBox.innerHTML = "";
+      }
+
+      glossaryModal.classList.remove("open");
+      positionAndShowModal(termSheet, termSheetPanel, triggerEl, fromInsideModal);
+      termSheetPanel.scrollTop = 0;
+    }
+
+    function closeTermSheet() {
+      termSheet.classList.remove("open");
+      if (!glossaryModal.classList.contains("open")) {
+        document.body.style.overflow = "";
+        lastModalAnchorY = null;
+      }
+    }
+
+    document.getElementById("term-sheet-close").addEventListener("click", closeTermSheet);
+    termSheet.addEventListener("click", e => {
+      if (e.target === termSheet) closeTermSheet();
+    });
+
+    // Full Glossary Modal
+    const glossarySearch = document.getElementById("glossary-search");
+    let glossaryCat = "全部";
+
+    function renderGlossaryCategories() {
+      const cats = ["全部", ...new Set(Object.values(GLOSSARY).map(v => v.cat))];
+      document.getElementById("glossary-cat-pills").innerHTML = cats.map(c => {
+        const active = c === glossaryCat;
+        return `<button type="button" data-glossary-cat="${escapeHtml(c)}" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold border min-h-[30px] ${active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]"}">${escapeHtml(c)}</button>`;
+      }).join("");
+    }
+
+    function renderGlossaryList() {
+      const q = (glossarySearch.value || "").trim().toLowerCase();
+      const entries = Object.entries(GLOSSARY).filter(([k, v]) => {
+        if (glossaryCat !== "全部" && v.cat !== glossaryCat) return false;
+        if (!q) return true;
+        return (
+          v.en.toLowerCase().includes(q) ||
+          v.zh.toLowerCase().includes(q) ||
+          v.desc.toLowerCase().includes(q) ||
+          v.role.toLowerCase().includes(q) ||
+          k.includes(q)
+        );
+      });
+
+      const listEl = document.getElementById("glossary-list");
+      if (!entries.length) {
+        listEl.innerHTML = `<p class="text-sm text-[var(--muted-foreground)] text-center py-8">找不到符合「${escapeHtml(q)}」的專有名詞</p>`;
+        return;
+      }
+
+      listEl.innerHTML = entries.map(([k, v]) => `
+        <button type="button" data-term="${k}" class="w-full text-left rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 hover:border-[var(--primary)] transition-colors space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-extrabold text-[var(--foreground)] break-words">${escapeHtml(v.en)}</span>
+            <span class="badge-doc border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] shrink-0">${escapeHtml(v.cat)}</span>
+          </div>
+          <div class="text-xs font-semibold text-[var(--primary)]">${escapeHtml(v.zh)}</div>
+          <p class="text-xs text-[var(--muted-foreground)] line-clamp-2">${escapeHtml(v.desc)}</p>
+        </button>
+      `).join("");
+    }
+
+    function openGlossaryModal(triggerEl) {
+      termSheet.classList.remove("open");
+      renderGlossaryCategories();
+      renderGlossaryList();
+      positionAndShowModal(glossaryModal, glossaryModalPanel, triggerEl);
+    }
+
+    function closeGlossaryModal() {
+      glossaryModal.classList.remove("open");
+      if (!termSheet.classList.contains("open")) {
+        document.body.style.overflow = "";
+        lastModalAnchorY = null;
+      }
+    }
+
+    document.getElementById("btn-open-glossary").addEventListener("click", e => openGlossaryModal(e.currentTarget));
+    document.getElementById("glossary-modal-close").addEventListener("click", closeGlossaryModal);
+    glossaryModal.addEventListener("click", e => {
+      if (e.target === glossaryModal) closeGlossaryModal();
+    });
+    glossarySearch.addEventListener("input", renderGlossaryList);
+
+    // Unified delegated click handler
+    document.addEventListener("click", e => {
+      const termBtn = e.target.closest("[data-term]");
+      if (termBtn) {
+        openTermSheet(termBtn.getAttribute("data-term"), termBtn);
+        return;
+      }
+
+      const jumpBtn = e.target.closest("[data-jump]");
+      if (jumpBtn) {
+        jumpToParagraph(
+          jumpBtn.getAttribute("data-jump"),
+          jumpBtn.getAttribute("data-return-id"),
+          jumpBtn.getAttribute("data-return-label")
+        );
+        return;
+      }
+
+      const toggleBtn = e.target.closest("[data-doc-toggle]");
+      if (toggleBtn) {
+        const docId = toggleBtn.getAttribute("data-doc-toggle");
+        const body = document.getElementById(`doc-body-${docId}`);
+        const isHidden = body.classList.toggle("hidden");
+        const count = body.querySelectorAll(".para-card").length;
+        toggleBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+        toggleBtn.textContent = isHidden ? `展開 ${count} 段全文 ▾` : "收合內文 ▴";
+        return;
+      }
+
+      const filterBtn = e.target.closest("[data-map-filter]");
+      if (filterBtn) {
+        activeDocFilter = filterBtn.getAttribute("data-map-filter");
+        focusedMapId = null;
+        renderMapFilters();
+        renderKnowledgeMapSvg();
+        renderMapCards();
+        return;
+      }
+
+      const mapNode = e.target.closest("[data-map-node]");
+      if (mapNode) {
+        const id = mapNode.getAttribute("data-map-node");
+        focusedMapId = focusedMapId === id ? null : id;
+        renderKnowledgeMapSvg();
+        renderMapCards();
+        if (focusedMapId) {
+          const card = document.getElementById(focusedMapId);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+
+      const gCatBtn = e.target.closest("[data-glossary-cat]");
+      if (gCatBtn) {
+        glossaryCat = gCatBtn.getAttribute("data-glossary-cat");
+        renderGlossaryCategories();
+        renderGlossaryList();
+        return;
+      }
+    });
+
+    document.getElementById("btn-reset-map-focus").addEventListener("click", () => {
+      focusedMapId = null;
+      renderKnowledgeMapSvg();
+      renderMapCards();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeTermSheet();
+        closeGlossaryModal();
+      }
+    });
+
+    // Theme toggle (persisted in localStorage)
+    (function initThemeToggle() {
+      const root = document.documentElement;
+      const btn = document.getElementById("btn-theme-toggle");
+      const saved = (() => { try { return localStorage.getItem("uf-theme"); } catch { return null; } })();
+      if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
+      function isDarkNow() {
+        const t = root.getAttribute("data-theme");
+        if (t === "dark") return true;
+        if (t === "light") return false;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+      function syncIcon() { btn.textContent = isDarkNow() ? "☀️" : "🌙"; }
+      syncIcon();
+      btn.addEventListener("click", () => {
+        const next = isDarkNow() ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("uf-theme", next); } catch {}
+        syncIcon();
+      });
+    })();
+
+    // =========================================================================
+    // 9. INITIALIZE
+    // =========================================================================
+    renderOverviewAndTimeline();
+    renderAllDocuments();
+    renderComparisons();
+    renderMapFilters();
+    renderKnowledgeMapSvg();
+    renderMapCards();
+    applyLangMode();
+  </script>
+</body>
+</html>
