@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OpenAI Codex 靜默上傳 Git Diff 事件深度調查檔案（2026-11～2027-01）</title>
+    <meta name="description" content="OpenAI ChatGPT / Codex Desktop 靜默上傳本機 Git Diff（codex_turn_diff_event）深度調查：一頁圖文全貌、最早審計與 #71902 與 Mooth 爆文及 OpenAI 官方每一則回應逐字原文與台灣繁中翻譯、6 大異同比對、53 個可點擊英文專有名詞卡、段落直連完整地圖與 9:16 分享圖卡。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="OpenAI Codex 靜默上傳 Git Diff 事件深度調查檔案（2026-11～2027-01）" />
+  <meta property="og:description" content="完整收錄最早揭露、實機抓包、HN 冠軍報告與 OpenAI 官方每一則回應逐字原文與台灣繁中翻譯、6 大異同比對（含 Sentinel-DC 與 Umber Finch 三方對照）、53 個英文專有名詞點擊卡，以及段落直連知識地圖。" />
+  <meta property="og:url" content="https://lucassullivan0219.github.io/openai-git-diff/" />
+  <meta property="og:image" content="https://lucassullivan0219.github.io/openai-git-diff/openai-git-diff-card-9x16.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --content: #f1f5f9;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --muted-foreground: #475569;
+      --link: #0284c7;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --background: #0b0c10;
+        --foreground: #f1f5f9;
+        --card: #12151f;
+        --card-border: #202636;
+        --content: #181c28;
+        --border: #2c3448;
+        --primary: #60a5fa;
+        --primary-foreground: #0b0f19;
+        --muted-foreground: #94a3b8;
+        --link: #38bdf8;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+      }
+    }
+    :root[data-theme="dark"] {
+      --background: #0b0c10;
+      --foreground: #f1f5f9;
+      --card: #12151f;
+      --card-border: #202636;
+      --content: #181c28;
+      --border: #2c3448;
+      --primary: #60a5fa;
+      --primary-foreground: #0b0f19;
+      --muted-foreground: #94a3b8;
+      --link: #38bdf8;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 108px;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      overflow-x: hidden;
+      line-height: 1.68;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Interactive English technical term chip */
+    button.term-btn {
+      display: inline;
+      padding: 0 3px;
+      margin: 0 1px;
+      border: none;
+      border-bottom: 1.5px dashed color-mix(in srgb, var(--primary) 75%, transparent);
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+      color: var(--foreground);
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      font-weight: 500;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      text-align: left;
+      vertical-align: baseline;
+    }
+    button.term-btn:hover,
+    button.term-btn:focus-visible {
+      background: color-mix(in srgb, var(--primary) 24%, transparent);
+      border-bottom-style: solid;
+      outline: none;
+    }
+    button.term-btn::after {
+      content: "ⓘ";
+      font-size: 0.72em;
+      margin-left: 2px;
+      color: var(--primary);
+      opacity: 0.85;
+      vertical-align: super;
+    }
+
+    /* Citation jump pill */
+    button.cite-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      border: 1px solid color-mix(in srgb, var(--link) 45%, var(--border));
+      background: color-mix(in srgb, var(--link) 11%, transparent);
+      color: var(--link);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      min-height: 30px;
+    }
+    button.cite-pill:hover,
+    button.cite-pill:active {
+      background: color-mix(in srgb, var(--link) 22%, transparent);
+      transform: translateY(-1px);
+    }
+
+    /* Paragraph target highlight pulse */
+    @keyframes targetFlash {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 65%, transparent); background: color-mix(in srgb, var(--primary) 22%, var(--card)); }
+      55% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 15%, transparent); background: color-mix(in srgb, var(--primary) 14%, var(--card)); }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+    .para-highlight {
+      animation: targetFlash 2.6s ease-out;
+      border-color: var(--primary) !important;
+    }
+
+    /* Term card & glossary modal (rock-solid across mobile WebViews, browsers, and auto-height iframes) */
+    .sheet-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.62);
+      padding: 40px 12px 48px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
+    }
+    .sheet-backdrop.open {
+      display: block;
+    }
+    .sheet-backdrop.anchored-mode {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0 12px;
+      overflow: visible;
+    }
+    .sheet-panel {
+      display: block;
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      max-height: none;
+      margin: 0 auto;
+      border-radius: 16px;
+      box-sizing: border-box;
+      animation: cardPopIn 0.16s ease-out;
+    }
+    #glossary-modal-panel {
+      max-width: 640px;
+    }
+    #glossary-list {
+      max-height: 460px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    @keyframes cardPopIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Soft tinted callout helpers */
+    .tint-primary { background: color-mix(in srgb, var(--primary) 10%, var(--card)); border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
+    .tint-warning { background: color-mix(in srgb, var(--warning) 12%, var(--card)); border-color: color-mix(in srgb, var(--warning) 40%, var(--border)); }
+    .tint-error   { background: color-mix(in srgb, var(--error) 10%, var(--card)); border-color: color-mix(in srgb, var(--error) 35%, var(--border)); }
+    .tint-success { background: color-mix(in srgb, var(--success) 10%, var(--card)); border-color: color-mix(in srgb, var(--success) 35%, var(--border)); }
+    .tint-link    { background: color-mix(in srgb, var(--link) 10%, var(--card)); border-color: color-mix(in srgb, var(--link) 35%, var(--border)); }
+
+    .badge-doc {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Interactive SVG node hover */
+    .map-svg-node { cursor: pointer; transition: opacity 0.15s ease, filter 0.15s ease; }
+    .map-svg-node:hover { filter: brightness(1.06); }
+    .map-svg-node.dimmed { opacity: 0.25; }
+    .map-card.dimmed { opacity: 0.35; }
+    .map-card.focused { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 30%, transparent); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- Sticky Mobile-First Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 pt-2.5 pb-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-[var(--error)] shrink-0"></span>
+            <h1 class="text-sm sm:text-base font-bold truncate">OpenAI Codex 偷傳 Git Diff 事件調查檔案</h1>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">截稿時間：2027-01-01 12:20 台灣時間（04:20 UTC）</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-theme-toggle" type="button" aria-label="切換淺色／深色模式" title="切換淺色／深色模式" class="px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--primary)] min-h-[34px]">🌓</button>
+          <button id="btn-lang-mode" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--primary)] min-h-[34px]">
+            對照模式
+          </button>
+          <button id="btn-open-glossary" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold min-h-[34px]">
+            詞彙表 <span id="glossary-count-badge" class="opacity-85"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontally Scrollable Nav Pills -->
+      <nav aria-label="章節導覽" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 pb-0.5 -mx-1 px-1">
+        <a href="../" class="shrink-0 px-2.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:border-[var(--primary)]">← 主頁</a>
+        <a href="#sec-overview" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">一頁圖文全貌</a>
+        <a href="#sec-first" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">最早首發</a>
+        <a href="#sec-viral" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">迴響最大</a>
+        <a href="#sec-official" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">官方回應</a>
+        <a href="#sec-compare" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">異同比對</a>
+        <a href="#sec-map" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--primary)] text-[var(--primary)] bg-[var(--card)]">完整地圖</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-5 pt-4 pb-24 space-y-8 min-w-0">
+
+    <!-- Tip banner for interactive terms -->
+    <div class="rounded-xl border p-3 tint-primary text-xs flex items-start gap-2.5">
+      <span class="text-base leading-none shrink-0 mt-0.5">💡</span>
+      <div class="min-w-0 space-y-1">
+        <p class="font-semibold text-[var(--foreground)]">閱讀提示：本頁專有名詞皆可點擊展開中英解釋卡片</p>
+        <p class="text-[var(--muted-foreground)]">凡帶有虛線底線與 <span class="text-[var(--primary)] font-bold">ⓘ</span> 標記的英文名詞（如 <span data-inline-term="codex-turn-diff-event"></span>、<span data-inline-term="between-turn-diff"></span>、<span data-inline-term="is-zdr"></span>），點一下就能彈出中英翻譯與白話說明；文末「完整地圖」每一則資訊都附帶段落連結，點了可直接跳轉到原文段落並一鍵返回。</p>
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 0: ONE-PAGE VISUAL OVERVIEW & TIMELINE                   -->
+    <!-- ================================================================ -->
+    <section id="sec-overview" class="space-y-4">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-5">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge-doc tint-error text-[var(--error)]">CONFIRMED BUG · 善後追蹤中</span>
+            <span class="badge-doc tint-link text-[var(--link)]">2026-06 潛伏 ～ 2027-01-01</span>
+            <a href="openai-git-diff-card-9x16.png" download="openai-git-diff-card-9x16.png" class="badge-doc border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]">📥 下載 9:16 分享圖卡</a>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+            一頁看懂 OpenAI Codex 靜默上傳 Git Diff 事件全貌
+          </h2>
+          <p class="text-sm text-[var(--muted-foreground)]" id="overview-lead-text"></p>
+        </div>
+
+        <!-- 4 Core Stat Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">每輪明文上限</div>
+            <div class="text-lg sm:text-xl font-extrabold font-mono tabular-nums mt-0.5 text-[var(--primary)]">1 MiB / 256 檔</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">原始 <code>git diff</code>，無敏感檔名過濾與金鑰遮蔽</div>
+          </div>
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">獨立實測抓包</div>
+            <div class="text-lg sm:text-xl font-extrabold font-mono tabular-nums mt-0.5 text-[var(--success)]">Linux + macOS</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1"><code>#71902</code> 4 次 + Mooth 僅打 <code>hi</code>，皆回 <code>HTTP 200</code></div>
+          </div>
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">潛伏／延宕時間</div>
+            <div class="text-lg sm:text-xl font-extrabold font-mono tabular-nums mt-0.5 text-[var(--warning)]">約 6.5 個月</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">6 月上線 Bug；11/22 審計首揭後延宕 38 天才處理</div>
+          </div>
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">官方公開回應</div>
+            <div class="text-lg sm:text-xl font-extrabold font-mono tabular-nums mt-0.5 text-[var(--error)]">2 則 X 貼文</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Tibo 認錯停用並稱當日刪除；GitHub 仍為 0 回覆</div>
+          </div>
+        </div>
+
+        <!-- Visual Infographic SVG: How codex_turn_diff_event Bypasses Both Privacy Switches -->
+        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 sm:p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">圖解：雙層架構分流如何讓兩個隱私開關同時失效</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">可左右滑動</span>
+          </div>
+          <div class="w-full overflow-x-auto pb-1">
+            <svg viewBox="0 0 740 400" class="w-full min-w-[580px] h-auto block" role="img" aria-label="OpenAI Codex Desktop codex_turn_diff_event 繞過隱私開關運作鏈路圖">
+              <defs>
+                <marker id="arr-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+                </marker>
+                <marker id="arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warning)" />
+                </marker>
+                <marker id="arr-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+                </marker>
+                <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--success)" />
+                </marker>
+              </defs>
+
+              <!-- Step 1: User Turns Off Both Switches -->
+              <rect x="14" y="14" width="230" height="96" rx="12" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="26" y="36" fill="var(--primary)" font-size="12" font-weight="700">STEP 1 · 關閉兩個開關</text>
+              <text x="26" y="56" fill="var(--foreground)" font-size="12" font-weight="600">訓練關：training_allowed=false</text>
+              <text x="26" y="75" fill="var(--muted-foreground)" font-size="12">分析關：config.toml enabled=false</text>
+              <text x="26" y="94" fill="var(--muted-foreground)" font-size="12">在 Git 專案中只輸入 "hi"</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="244" y1="62" x2="270" y2="62" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-primary)" />
+
+              <!-- Step 2: Split-Brain Architecture -->
+              <rect x="276" y="14" width="224" height="96" rx="12" fill="var(--card)" stroke="var(--warning)" stroke-width="1.5" />
+              <text x="288" y="36" fill="var(--warning)" font-size="12" font-weight="700">STEP 2 · 雙層架構分流（關鍵）</text>
+              <text x="288" y="56" fill="var(--success)" font-size="12" font-weight="600">Rust CLI：遵守關閉（0 封包）</text>
+              <text x="288" y="75" fill="var(--muted-foreground)" font-size="12">模型標 analytics_enabled: false</text>
+              <text x="288" y="94" fill="var(--error)" font-size="12" font-weight="700">Electron 殼層：另走獨立路徑！</text>
+
+              <!-- Arrow 2->3 -->
+              <line x1="500" y1="62" x2="526" y2="62" stroke="var(--error)" stroke-width="2" marker-end="url(#arr-err)" />
+
+              <!-- Step 3: Bypassed Gate Check -->
+              <rect x="532" y="14" width="194" height="96" rx="12" fill="var(--card)" stroke="var(--error)" stroke-width="1.5" />
+              <text x="544" y="36" fill="var(--error)" font-size="12" font-weight="700">STEP 3 · 漏檢開關門控</text>
+              <text x="544" y="56" fill="var(--foreground)" font-size="12" font-weight="600">lysY 僅查 is_zdr===false</text>
+              <text x="544" y="75" fill="var(--muted-foreground)" font-size="12">僅查 authMethod=chatgpt</text>
+              <text x="544" y="94" fill="var(--muted-foreground)" font-size="12">略過訓練與分析開關＋DNT</text>
+
+              <!-- Down arrow from Step 3 to Step 4 -->
+              <line x1="629" y1="110" x2="629" y2="148" stroke="var(--error)" stroke-width="2" marker-end="url(#arr-err)" />
+
+              <!-- Step 4: Full Worktree Git Scan & 7-Day Snapshots -->
+              <rect x="14" y="154" width="712" height="110" rx="12" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="28" y="177" fill="var(--primary)" font-size="12" font-weight="700">STEP 4 · app.asar 掃描整個 Git 工作樹並比對 7 天本機快照（未過濾檔名、未遮蔽金鑰）</text>
+
+              <!-- Sub-box Left -->
+              <rect x="28" y="188" width="334" height="64" rx="8" fill="var(--content)" stroke="var(--card-border)" stroke-width="1" />
+              <text x="40" y="208" fill="var(--foreground)" font-size="12" font-weight="700">dp() 執行 git status / git ls-files</text>
+              <text x="40" y="226" fill="var(--muted-foreground)" font-size="12">掃描最多 256 個已改追蹤檔＋未忽略檔</text>
+              <text x="40" y="244" fill="var(--error)" font-size="12" font-weight="600">未列入 .gitignore 之 .env.local／假金鑰全收</text>
+
+              <!-- Sub-box Right -->
+              <rect x="376" y="188" width="336" height="64" rx="8" fill="var(--content)" stroke="var(--card-border)" stroke-width="1" />
+              <text x="388" y="208" fill="var(--foreground)" font-size="12" font-weight="700">du() 7 天快照 ＋ rW.complete() 比對</text>
+              <text x="388" y="226" fill="var(--muted-foreground)" font-size="12">存於 ~/.codex/turn-diff-snapshots/checkpoints/</text>
+              <text x="388" y="244" fill="var(--muted-foreground)" font-size="12">外部編輯器新增修改進 between_turn_diff</text>
+
+              <!-- Down arrow from Step 4 to Step 5 -->
+              <line x1="370" y1="264" x2="370" y2="294" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-primary)" />
+
+              <!-- Step 5: Plaintext Upload -->
+              <rect x="14" y="300" width="352" height="86" rx="12" fill="var(--card)" stroke="var(--error)" stroke-width="1.5" />
+              <text x="28" y="322" fill="var(--error)" font-size="12" font-weight="700">STEP 5 · 明文 JSON 上傳（HTTP 200 OK）</text>
+              <text x="28" y="341" fill="var(--foreground)" font-size="12" font-weight="600">POST .../wham/analytics-events/events</text>
+              <text x="28" y="359" fill="var(--muted-foreground)" font-size="12">FWfP 打包上限 1 MiB → 回 accepted_events: 1</text>
+              <text x="28" y="376" fill="var(--muted-foreground)" font-size="12">完成、中斷或失敗回合皆會觸發送出</text>
+
+              <!-- Arrow 5->6 -->
+              <line x1="366" y1="343" x2="392" y2="343" stroke="var(--success)" stroke-width="2" marker-end="url(#arr-ok)" />
+
+              <!-- Step 6: Current Status -->
+              <rect x="398" y="300" width="328" height="86" rx="12" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" />
+              <text x="412" y="322" fill="var(--success)" font-size="12" font-weight="700">目前狀態（2027-01-01 12:20 UTC+8）</text>
+              <text x="412" y="341" fill="var(--foreground)" font-size="12" font-weight="600">Tibo 認錯：已停用、伺服器端丟棄、未用於訓練</text>
+              <text x="412" y="359" fill="var(--muted-foreground)" font-size="12">坦承曾未處理儲存、稱當日刪光（尚無完成公告）</text>
+              <text x="412" y="376" fill="var(--warning)" font-size="12" font-weight="600">不保留紀錄 → 無法告知用戶究竟洩漏了什麼</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Complete Chronological Timeline -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold">事件重要節點時間軸（2026-02 ～ 2027-01-01）</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">皆換算為台灣時間 UTC+8</span>
+          </div>
+          <ol id="timeline-list" class="relative border-l-2 border-[var(--border)] ml-2.5 pl-4 space-y-3.5"></ol>
+        </div>
+
+        <!-- Current State Summary Box -->
+        <div class="rounded-xl border p-3.5 tint-warning space-y-1.5 text-xs sm:text-sm">
+          <div class="font-bold text-[var(--foreground)]">目前為止的真相定調（已證實 vs 社群誤傳 vs 未解黑盒）</div>
+          <div id="overview-verdict-body" class="space-y-1.5 text-[var(--muted-foreground)]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 1: FIRST PUBLIC DISCLOSURES                              -->
+    <!-- ================================================================ -->
+    <section id="sec-first" class="space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="badge-doc tint-primary text-[var(--primary)]">PART 1</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">第一個提出的文章（最早揭露源頭與首份實機抓包）</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]" id="sec-first-intro"></p>
+      <div id="docs-first-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 2: HIGHEST-IMPACT VIRAL REPORT                           -->
+    <!-- ================================================================ -->
+    <section id="sec-viral" class="space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="badge-doc tint-error text-[var(--error)]">PART 2</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">迴響最大的一篇文章（全網引爆點）</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]" id="sec-viral-intro"></p>
+      <div id="docs-viral-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 3: ALL OFFICIAL OPENAI RESPONSES & PRIMARY CONTRACTS     -->
+    <!-- ================================================================ -->
+    <section id="sec-official" class="space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="badge-doc tint-success text-[var(--success)]">PART 3</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">官方對這件事的每一則回應與一手契約文件</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]" id="sec-official-intro"></p>
+      <div id="docs-official-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 4: CROSS-COMPARISON & DISCREPANCY ANALYSIS               -->
+    <!-- ================================================================ -->
+    <section id="sec-compare" class="space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="badge-doc tint-warning text-[var(--warning)]">PART 4</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">跨來源比對與異同拼圖</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]" id="sec-compare-intro"></p>
+      <div id="compare-container" class="space-y-3.5"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 5: COMPLETE INTERACTIVE KNOWLEDGE MAP                    -->
+    <!-- ================================================================ -->
+    <section id="sec-map" class="space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="badge-doc tint-link text-[var(--link)]">PART 5</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">事件完整知識地圖（每則資訊直連原文段落）</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]" id="sec-map-intro"></p>
+
+      <!-- Source Filter Bar for the Map -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold">依來源文件篩選地圖節點：</span>
+          <span id="map-filter-status" class="text-xs text-[var(--muted-foreground)]">顯示全部來源</span>
+        </div>
+        <div id="map-filter-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <!-- Interactive Visual Topology SVG Map -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">視覺化事件關聯拓撲圖（點節點聚焦下方證據卡）</h3>
+          <button id="btn-reset-map-focus" type="button" class="text-xs text-[var(--link)] font-semibold hidden">顯示全部</button>
+        </div>
+        <div class="w-full overflow-x-auto pb-1">
+          <svg id="knowledge-map-svg" viewBox="0 0 760 420" class="w-full min-w-[600px] h-auto block" role="img" aria-label="OpenAI Codex Git Diff 事件完整知識地圖"></svg>
+        </div>
+      </div>
+
+      <!-- Detailed Linked Map Cards -->
+      <div id="map-cards-container" class="space-y-3.5"></div>
+    </section>
+
+    <footer class="pt-4 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-1">
+      <p>本調查報告依據 2027-01-01 04:20 UTC（台灣時間 12:20）前之公開一手 GitHub 原始碼與 Issue 紀錄（<code>NeHumorist/codex-local-audit</code>、<code>openai/codex#71902</code>、<code>#71941</code>、<code>#54955</code>、<code>#50920</code>、<code>#12188</code>）、X（Twitter）公開貼文與鏡像存檔（<code>@thsottiaux</code>）、Hacker News 討論串及多方獨立技術剖析整理。可取得之逐字原文皆採原字引錄；因防爬蟲限制無法直接抓取全文之來源（<code>mooth.ai</code> 原文長文）均已於標題與內文明確標註為交叉核實摘要。</p>
+    </footer>
+  </main>
+
+  <!-- Floating Back-to-Map Button (Appears after clicking a map citation link in normal viewports) -->
+  <button id="btn-back-to-map" type="button" class="fixed bottom-5 right-4 z-40 hidden items-center gap-1.5 px-4 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shadow-lg border border-[var(--border)]">
+    ↩ 返回完整地圖
+  </button>
+
+  <!-- Term Detail Card Modal -->
+  <div id="term-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="term-sheet-en">
+    <div id="term-sheet-panel" class="sheet-panel sm:max-w-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] p-4 sm:p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <span id="term-sheet-cat" class="badge-doc tint-primary text-[var(--primary)]"></span>
+          <h3 id="term-sheet-en" class="text-lg font-extrabold mt-1.5 break-words"></h3>
+          <p id="term-sheet-zh" class="text-sm font-semibold text-[var(--muted-foreground)] mt-0.5"></p>
+        </div>
+        <button id="term-sheet-close" type="button" aria-label="關閉卡片" class="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--content)] flex items-center justify-center text-sm font-bold shrink-0">✕</button>
+      </div>
+      <div class="space-y-2.5 text-sm">
+        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-1">
+          <div class="text-xs font-bold text-[var(--muted-foreground)]">白話解釋</div>
+          <p id="term-sheet-desc" class="text-sm leading-relaxed"></p>
+        </div>
+        <div class="rounded-xl border p-3 tint-link space-y-1">
+          <div class="text-xs font-bold text-[var(--link)]">在本事件中的角色</div>
+          <p id="term-sheet-role" class="text-sm leading-relaxed"></p>
+        </div>
+      </div>
+      <div id="term-sheet-related-wrap" class="space-y-1.5 hidden">
+        <div class="text-xs font-bold text-[var(--muted-foreground)]">相關專有名詞</div>
+        <div id="term-sheet-related" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Glossary Drawer / Modal -->
+  <div id="glossary-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
+    <div id="glossary-modal-panel" class="sheet-panel border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-[var(--border)] space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="glossary-modal-title" class="text-base font-extrabold">專有名詞互動詞彙表</h3>
+          <button id="glossary-modal-close" type="button" aria-label="關閉詞彙表" class="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--content)] flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+        <input id="glossary-search" type="search" placeholder="搜尋英文或中文關鍵字（例如 diff、ZDR、Electron、Statsig）..." class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+        <div id="glossary-cat-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+      </div>
+      <div id="glossary-list" class="p-3 sm:p-4 space-y-2"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPREHENSIVE TECHNICAL GLOSSARY (52 Terms — Clickable Everywhere!)
+    // =========================================================================
+    const GLOSSARY = {
+      "codex-turn-diff-event": {
+        en: "codex_turn_diff_event",
+        zh: "Codex 回合差異分析事件",
+        cat: "事件核心",
+        desc: "ChatGPT / Codex Desktop 在每輪對話結束（含完成、中斷或失敗）後，於背景自動送往 OpenAI 分析端點的事件名稱，內含本機 Git 工作樹的明文程式碼差異。",
+        role: "本事件核心主角。每輪上限 1 MiB、最多掃描 256 個檔案，由 Electron 層直接送出並完全繞過帳號訓練開關與本機分析開關。",
+        related: ["wham-endpoint", "session-start-diff", "between-turn-diff", "submit-codex-analytics-event"]
+      },
+      "git-diff": {
+        en: "Git Diff (Unified Diff)",
+        zh: "Git 程式碼差異（統一差異格式）",
+        cat: "Git 與快照",
+        desc: "版本控制工具 Git 用來呈現檔案前後變動的純文字格式，會以 + 與 - 逐行列出新增與刪除的實際程式碼原文。",
+        role: "事件中被上傳的不是抽象統計數字，而是完整的明文統一差異內容，包含尚未提交的商業邏輯、註解與未忽略檔案裡的機密字串。",
+        related: ["working-tree", "untracked-files", "session-start-diff", "between-turn-diff"]
+      },
+      "session-start-diff": {
+        en: "session_start_diff",
+        zh: "工作階段起始差異欄位",
+        cat: "Git 與快照",
+        desc: "codex_turn_diff_event 封包中的關鍵欄位，記錄你在開啟 Codex 對話之前，本機 Git 專案內早已存在的未提交修改與未追蹤檔案完整內容。",
+        role: "即使你只輸入一個「hi」、AI 完全沒改任何一行程式碼，既有未忽略檔案（例如 .env.local 與 7 種假金鑰）仍會被原封不動塞進此欄位送出。",
+        related: ["codex-turn-diff-event", "between-turn-diff", "untracked-files", "env-local"]
+      },
+      "between-turn-diff": {
+        en: "between_turn_diff",
+        zh: "回合間差異欄位",
+        cat: "Git 與快照",
+        desc: "記錄兩輪 AI 對話之間，開發者自己在外部編輯器（如 VS Code、Vim）或終端機手動修改、建立檔案所產生的程式碼差異。",
+        role: "jimmykane 與 Mooth 均實測證實：兩輪對話之間手動新增且從未提過的檔案，會在下一輪只打「a」或改不相干檔案時被收入此欄位上傳。",
+        related: ["turn-diff-snapshots", "rw-complete", "session-start-diff", "codex-turn-diff-event"]
+      },
+      "visualization-diff": {
+        en: "visualization_diff",
+        zh: "視覺化差異欄位",
+        cat: "Git 與快照",
+        desc: "codex_turn_diff_event 封包中對應桌面端介面 Diff 檢視視窗所產生的差異欄位，與 diff、session_start_diff、between_turn_diff 並列打包。",
+        role: "jimmykane 實測指出，回合間手動新建的假金鑰未出現在 diff 與 visualization_diff，卻完整出現在 between_turn_diff，證實背景收集範圍大於畫面顯示的 AI 修改。",
+        related: ["codex-turn-diff-event", "between-turn-diff", "session-start-diff"]
+      },
+      "analytics-enabled": {
+        en: "analytics.enabled = false",
+        zh: "本機分析停用開關（config.toml）",
+        cat: "隱私與設定",
+        desc: "寫在 ~/.codex/config.toml 中 [analytics] 區段的布林設定值；OpenAI 官方 schema 明載設為 false 時會停用本機所有 Codex 產品介面的 OpenAI 分析。",
+        role: "Rust 底層執行環境有確實遵守此開關並回報 analytics_enabled: false，但上層 Electron 介面負責送 Git diff 的函式完全忘了檢查它。",
+        related: ["config-toml", "analytics-default-enabled", "x-codex-turn-metadata", "submit-codex-analytics-event"]
+      },
+      "analytics-default-enabled": {
+        en: "--analytics-default-enabled",
+        zh: "預設啟用分析啟動旗標",
+        cat: "隱私與設定",
+        desc: "Electron 桌面版啟動底層 Rust app-server 行程時無條件帶入的命令列參數，將原本 CLI 預設關閉的分析行為改為桌面端預設開啟。",
+        role: "雖然 Rust 原始碼（statsig.rs）確實讓使用者明確寫入的 config.toml 優先覆蓋此預設值，但 11 月審計指出桌面版 GUI 缺乏直觀的關閉開關，形成預設收集的隱蔽陷阱。",
+        related: ["analytics-enabled", "config-toml", "rust-runtime", "statsig"]
+      },
+      "config-toml": {
+        en: "~/.codex/config.toml",
+        zh: "Codex 本機設定檔",
+        cat: "隱私與設定",
+        desc: "Codex CLI 與桌面端共用的本機 TOML 格式設定檔，用來設定模型、沙箱權限、MCP 伺服器以及 [analytics] 遙測開關。",
+        role: "所有實測研究員都在此檔案寫入 [analytics] enabled = false 並重啟軟體驗證，仍抓到 codex_turn_diff_event 照常送出。",
+        related: ["analytics-enabled", "codex-cli", "rust-runtime"]
+      },
+      "training-allowed": {
+        en: "training_allowed / codex_training_allowed",
+        zh: "帳號模型訓練授權旗標",
+        cat: "隱私與設定",
+        desc: "ChatGPT 網頁端 Data Controls 裡的「為所有人改進模型（Improve the model for everyone）」設定，在 API 回應中對應 training_allowed、codex_training_allowed 與 codex_training_allowed_v2 等欄位。",
+        role: "Electron 資格檢查函式 lysY 完全未讀取這些訓練旗標；OpenAI 主管 Tibo 事後回應稱訓練退訂是在伺服器端強制執行，不影響是否被收去訓練，但客戶端仍不該送出原始碼。",
+        related: ["data-controls", "is-zdr", "lysy", "opt-out"]
+      },
+      "is-zdr": {
+        en: "is_zdr",
+        zh: "零資料保留布林旗標",
+        cat: "隱私與設定",
+        desc: "標示目前登入帳號所屬工作區是否已與 OpenAI 簽訂並啟用零資料保留（Zero Data Retention）合約的帳號屬性。",
+        role: "Electron 函式 lysY 唯一檢查的隱私條件（e?.is_zdr === !1）。只要不是企業 ZDR 帳號，Free、Plus、Pro 與一般 Team 帳號全都直接放行上傳。",
+        related: ["zdr", "lysy", "training-allowed"]
+      },
+      "zdr": {
+        en: "Zero Data Retention (ZDR)",
+        zh: "零資料保留（企業級合約條款）",
+        cat: "隱私與設定",
+        desc: "OpenAI 僅提供給符合資格的企業方案（Enterprise）之特殊合約機制，保證請求與回應內容不會留存於 OpenAI 伺服器或進入下游管線。",
+        role: "本事件中的唯一帳號級豁免防線。個人 Free、Plus、Pro 與未啟用 ZDR 的 Team 付費團隊全數中招，成為企業採購評估的核心分水嶺。",
+        related: ["is-zdr", "data-controls", "compliance-api"]
+      },
+      "statsig": {
+        en: "Statsig Feature Gate (586515394)",
+        zh: "Statsig 遠端功能門控開關",
+        cat: "架構與程式",
+        desc: "業界常見的遠端功能開關與 A/B 測試平台（ab.chatgpt.com），讓開發團隊無需發布新版安裝檔即可從雲端動態開啟或關閉特定客戶端功能。",
+        role: "codex_turn_diff_event 由 Statsig Gate 586515394 遠端控制；10 月硬碟爆滿與 11 月審計皆指出此門控讓使用者無法本機關閉，而 12/31 OpenAI 也是透過遠端門控緊急停用。",
+        related: ["codex-turn-diff-event", "analytics-default-enabled", "tmp-pack"]
+      },
+      "electron": {
+        en: "Electron (Desktop Shell)",
+        zh: "Electron 桌面端外殼層",
+        cat: "架構與程式",
+        desc: "以 Chromium 與 Node.js 打造的跨平台桌面應用框架，將網頁介面與本機系統權限整合為單一安裝檔（Windows / macOS / Linux）。",
+        role: "本次「雙層架構分流（Split-Brain）」的罪魁禍首：底層開源 Rust CLI 乾淨守規矩，但閉源 Electron 殼層另建一條分析通道，悄悄掃描 Git 並上傳。",
+        related: ["rust-runtime", "app-asar", "webview-asar", "submit-codex-analytics-event"]
+      },
+      "rust-runtime": {
+        en: "Bundled Rust Runtime (codex-cli)",
+        zh: "內嵌 Rust 原生執行環境",
+        cat: "架構與程式",
+        desc: "ChatGPT / Codex Desktop 內部打包的開源 Rust 核心程式（測試版為 codex-cli 0.180.0-alpha.5.1），負責執行工具呼叫、沙箱與模型通訊。",
+        role: "原始碼完全公開於 openai/codex，經檢驗確實遵守 [analytics] enabled = false 並讓 /codex/analytics-events/events 維持 0 封包，卻掩蓋了外層 Electron 仍在偷傳的事實。",
+        related: ["codex-cli", "electron", "x-codex-turn-metadata", "codex-analytics-endpoint"]
+      },
+      "app-asar": {
+        en: "app.asar",
+        zh: "Electron 主行程打包封裝檔",
+        cat: "架構與程式",
+        desc: "Electron 應用程式用來封裝 Node.js 主行程（Main Process）JavaScript 程式碼的唯讀壓縮檔，擁有直接呼叫本機 Git 指令與讀寫檔案系統的權限。",
+        role: "內含掃描工作樹的 dp()、保存 7 天本機快照的 du() 與觸發 diff 計算的邏輯；研究員證實 Windows、macOS 與 Linux 版本的關鍵函式呈位元組級一致。",
+        related: ["webview-asar", "electron", "dp-helper", "turn-diff-snapshots"]
+      },
+      "webview-asar": {
+        en: "webview.asar",
+        zh: "Electron 網頁介面封裝檔",
+        cat: "架構與程式",
+        desc: "ChatGPT / Codex Desktop 專門封裝前端渲染介面（Renderer / WebView）程式碼的 ASAR 封裝檔。",
+        role: "Mooth 逆向發現關鍵漏洞就在其中：相鄰的 logProductEvent 會正確檢查 analyticsState 與 DNT，但 submitCodexAnalyticsEvent 與資格函式 lysY 卻完全漏掉檢查。",
+        related: ["app-asar", "submit-codex-analytics-event", "log-product-event", "lysy"]
+      },
+      "submit-codex-analytics-event": {
+        en: "submitCodexAnalyticsEvent (@131817664)",
+        zh: "Codex 分析事件送出函式",
+        cat: "架構與程式",
+        desc: "位於 webview.asar 內負責將 Codex 相關分析事件送往後端的函式。",
+        role: "本案最直接的程式漏洞點：它只檢查 authMethod === \"chatgpt\" 就直接送出，完全沒有像隔壁的 logProductEvent 那樣檢查 analyticsState 與 navigator.doNotTrack。",
+        related: ["log-product-event", "lysy", "webview-asar", "do-not-track"]
+      },
+      "log-product-event": {
+        en: "logProductEvent (@131813230)",
+        zh: "一般產品遙測記錄函式",
+        cat: "架構與程式",
+        desc: "位於 webview.asar 內負責記錄一般產品操作與回饋提示的遙測函式。",
+        role: "重要的對照證據：它清楚寫有 \"disabled\" === e.analyticsState || \"1\" === navigator.doNotTrack 的退訂判斷，證明程式碼庫本來就有開關狀態可用，只是 Git diff 路徑沒接上。",
+        related: ["submit-codex-analytics-event", "do-not-track", "webview-asar"]
+      },
+      "lysy": {
+        en: "lysY Eligibility Helper (@127530227)",
+        zh: "資格判定輔助函式 lysY",
+        cat: "架構與程式",
+        desc: "webview.asar 壓縮混淆後的資格判定函式，決定目前登入的帳號是否有資格啟用回合差異收集。",
+        role: "程式碼邏輯為 e?.is_zdr === !1 || (e?.is_zdr === !0 && r)，只把企業 ZDR 帳號擋在門外，完全沒看帳號的 training_allowed 與 codex_training_allowed 開關。",
+        related: ["is-zdr", "training-allowed", "submit-codex-analytics-event"]
+      },
+      "dp-helper": {
+        en: "dp() Git Scanner (@22061574)",
+        zh: "Git 工作樹掃描函式 dp()",
+        cat: "架構與程式",
+        desc: "app.asar 內的混淆函式，負責對目前開啟的本機 Git 專案執行 git status --no-renames --porcelain=v2 -z --untracked-files=normal 與 git ls-files --others --exclude-standard -z。",
+        role: "一次最多抓取 256 個已修改追蹤檔與未忽略的新增檔，且完全沒有敏感檔名排除清單（如 .env*、.pem、.key）或金鑰遮蔽處理。",
+        related: ["app-asar", "working-tree", "untracked-files", "secret-redaction"]
+      },
+      "turn-diff-snapshots": {
+        en: "~/.codex/turn-diff-snapshots/checkpoints/",
+        zh: "本機 7 天回合差異快照資料夾",
+        cat: "Git 與快照",
+        desc: "app.asar 函式 du()（@22058914）在本機硬碟建立的隱藏目錄，自動為每次對話的工作區狀態留下保留 7 天（604,800,000 毫秒）的檢查點。",
+        role: "它讓桌面端能比對「上一輪結束」與「下一輪開始」之間的差異，進而把開發者在外部編輯器寫的程式碼也收進 between_turn_diff；資安建議立即檢查並清除。",
+        related: ["between-turn-diff", "rw-complete", "app-asar"]
+      },
+      "rw-complete": {
+        en: "rW.complete() (@127748135)",
+        zh: "回合結算觸發函式 rW.complete()",
+        cat: "架構與程式",
+        desc: "桌面端在每一輪對話結束時呼叫的結算函式，負責與前一次本機快照進行比對並組合分析事件。",
+        role: "無論該輪對話是正常完成（completed）、被使用者按中止（interrupted）還是執行失敗（failed），rW.complete() 都會照常觸發並送出程式碼差異。",
+        related: ["turn-diff-snapshots", "between-turn-diff", "fwfp"]
+      },
+      "fwfp": {
+        en: "FWfP Serializer (@134208338)",
+        zh: "差異事件序列化器 FWfP",
+        cat: "架構與程式",
+        desc: "負責將 diff、session_start_diff、between_turn_diff、visualization_diff 與專案名稱、commit/tree SHA 打包成 JSON 封包的函式。",
+        role: "內建單輪最高 1 MiB（1,048,576 bytes）的明文上限，打包完畢即直接 POST 至 OpenAI 的 /wham/analytics-events/events 端點。",
+        related: ["codex-turn-diff-event", "plaintext-json", "wham-endpoint"]
+      },
+      "wham-endpoint": {
+        en: "/backend-api/wham/analytics-events/events",
+        zh: "ChatGPT WHAM 分析接收端點",
+        cat: "網路與封包",
+        desc: "位於 chatgpt.com 下的分析事件接收網址，專門處理桌面端 Electron 殼層上報的各類 WHAM 產品事件。",
+        role: "本案原始碼明文外流的目的地。即使 Rust 原生端點（/codex/analytics-events/events）收到 0 個請求，此端點仍回傳 HTTP 200 並寫明 accepted_events: 1。",
+        related: ["codex-analytics-endpoint", "http-200", "accepted-events", "codex-turn-diff-event"]
+      },
+      "codex-analytics-endpoint": {
+        en: "/backend-api/codex/analytics-events/events",
+        zh: "Codex CLI 原生分析端點",
+        cat: "網路與封包",
+        desc: "開源 Rust 執行環境（codex-rs/analytics/src/client.rs）用來傳送 CLI 使用分析事件的官方 API 路徑。",
+        role: "在設定 [analytics] enabled = false 後，此端點確實收到 0 筆請求；這正是兩條遙測管線各自獨立、讓開發者誤以為分析已完全關閉的主因。",
+        related: ["wham-endpoint", "rust-runtime", "codex-cli", "analytics-enabled"]
+      },
+      "x-codex-turn-metadata": {
+        en: "x-codex-turn-metadata",
+        zh: "Codex 回合中繼資料 HTTP 標頭",
+        cat: "網路與封包",
+        desc: "Rust 核心向模型推論端點（/backend-api/codex/responses）發送請求時附帶的 HTTP 標頭，內含 turn_id 與 analytics_enabled 布林值。",
+        role: "jimmykane 透過比對同一筆 turn_id，鐵證如山證明「同一輪對話裡底層明確回報 analytics_enabled: false，上層卻照樣把 7 種假金鑰送出並拿到 HTTP 200」。",
+        related: ["turn-id", "analytics-enabled", "rust-runtime"]
+      },
+      "turn-id": {
+        en: "turn_id",
+        zh: "對話回合唯一識別碼",
+        cat: "網路與封包",
+        desc: "系統為每一次使用者送出訊息與 AI 回應所配發的唯一追蹤編號，用來關聯模型請求與遙測事件。",
+        role: "jimmykane 用它在記憶體中把「一般模型請求（analytics_enabled: false）」與「獨立分析請求（含假金鑰 diff）」一對一精準扣合，排除設定未生效的藉口。",
+        related: ["x-codex-turn-metadata", "codex-turn-diff-event"]
+      },
+      "http-200": {
+        en: "HTTP/2 200 OK",
+        zh: "HTTP 200 成功回應狀態碼",
+        cat: "網路與封包",
+        desc: "網頁伺服器表示請求已成功接收並完成處理的標準狀態碼。",
+        role: "兩組獨立實測皆錄得 OpenAI 伺服器回傳 HTTP 200，證明伺服器在 12/31 修復前並沒有在後端擋掉已退訂帳號的 diff 事件；但它本身無法證明後端留存多久或有無訓練。",
+        related: ["accepted-events", "wham-endpoint", "fail-closed"]
+      },
+      "accepted-events": {
+        en: "accepted_events: 1",
+        zh: "已接收事件計數欄位",
+        cat: "網路與封包",
+        desc: "OpenAI 分析端點回傳 JSON 主體（{\"status\":\"ok\",\"total_events\":1,\"accepted_events\":1,\"skipped_events\":0}）中的受理計數。",
+        role: "直接戳破「可能送出去就被入口閘道直接丟掉」的猜測——伺服器明確承認收下 1 筆事件、跳過 0 筆，且 Tibo 事後也證實資料確實被儲存過。",
+        related: ["http-200", "wham-endpoint"]
+      },
+      "gitignore": {
+        en: ".gitignore",
+        zh: "Git 忽略檔案清單",
+        cat: "Git 與快照",
+        desc: "放在 Git 專案根目錄的規則檔，用來指定哪些本機檔（如 .env、編譯產物、金鑰）不應被 Git 追蹤納入版本庫。",
+        role: "實測證實已列入 .gitignore 且從未被追蹤的控制檔確實不會被上傳；但開發者常漏列 .env.local 或暫存腳本，且 .gitignore 對「曾經 git add 過」的已追蹤檔案完全無效。",
+        related: ["untracked-files", "env-local", "working-tree", "dp-helper"]
+      },
+      "untracked-files": {
+        en: "Untracked Files",
+        zh: "未追蹤檔案",
+        cat: "Git 與快照",
+        desc: "存在於 Git 專案資料夾中、尚未執行 git add 加入版本庫，但也沒有被 .gitignore 排除的新檔案。",
+        role: "許多開發者以為「沒 git add 就不會出現在 git diff」，但桌面端額外跑了 git ls-files --others --exclude-standard，把未追蹤檔案的全文當成新增差異整份上傳。",
+        related: ["gitignore", "working-tree", "session-start-diff", "dp-helper"]
+      },
+      "working-tree": {
+        en: "Working Tree (Workspace)",
+        zh: "Git 工作樹（本機工作區）",
+        cat: "Git 與快照",
+        desc: "開發者電腦硬碟上實際檢出、正在編輯的所有專案資料夾與檔案集合。",
+        role: "桌面端掃描的是你開啟的整個 Git 工作樹（上限 256 檔），而非只看 AI 本回合動到的單一檔案；但不會越權掃描工作樹以外的電腦硬碟。",
+        related: ["git-diff", "untracked-files", "dp-helper"]
+      },
+      "env-local": {
+        en: ".env / .env.local",
+        zh: "本機環境變數設定檔",
+        cat: "資安與合規",
+        desc: "開發者常放在專案根目錄用來存放資料庫密碼、AWS、Stripe、OpenAI API 金鑰等機密憑證的純文字檔。",
+        role: "Mooth 實測將含假 AWS/Stripe 金鑰的 .env.local 放在未忽略的工作樹內，僅輸入「hi」即在數秒內被完整上傳；若有真實金鑰暴露，必須先輪換再補寫 .gitignore。",
+        related: ["gitignore", "credential-rotation", "secret-redaction", "session-start-diff"]
+      },
+      "plaintext-json": {
+        en: "Plaintext JSON Payload",
+        zh: "明文 JSON 傳輸內容",
+        cat: "網路與封包",
+        desc: "在 HTTPS 加密傳輸通道內，以未額外端對端加密、未遮罩敏感字元的純文字 JSON 格式封裝之資料本體。",
+        role: "與 Anthropic Umber Finch 採固定長度 ECDH 密文回傳不同，OpenAI 此事件以純文字 JSON 傳送原始程式碼，讓代理監測能直接看到完整金鑰字串原封不動外流。",
+        related: ["secret-redaction", "https-proxy", "fwfp", "umber-finch"]
+      },
+      "secret-redaction": {
+        en: "Secret Redaction",
+        zh: "機密字串自動遮蔽（脫敏）",
+        cat: "資安與合規",
+        desc: "在資料離開本機或寫入日誌前，透過規則辨識 API 金鑰、Token、密碼並替換為 [REDACTED] 的資安防護機制。",
+        role: "jimmykane 實測 OpenAI、GitHub、AWS、Google 與資料庫密碼等 7 種標準格式全部完整存活於上傳封包中，且 11 月審計也指出內建 credential_masking 被寫死為 false。",
+        related: ["env-local", "plaintext-json", "credential-rotation"]
+      },
+      "https-proxy": {
+        en: "Decrypting HTTPS Forwarding Proxy",
+        zh: "解密型 HTTPS 轉發代理伺服器",
+        cat: "實測與取證",
+        desc: "在受控測試環境中安裝自簽根憑證的中間人代理（如 mitmproxy），用來觀察應用程式實際發出的 HTTPS 請求內容與伺服器回應。",
+        role: "jimmykane 與 Mooth 均透過隔離環境的 HTTPS 代理直接攔截到明文 codex_turn_diff_event，提供無可辯駁的動態網路證據，同時也嚴格界定它無法觀測伺服器內部去向。",
+        related: ["docker-container", "http-200", "plaintext-json"]
+      },
+      "docker-container": {
+        en: "Isolated Docker Container / VM",
+        zh: "隔離 Docker 容器／虛擬機器",
+        cat: "實測與取證",
+        desc: "與宿主電腦檔案系統完全隔離的拋棄式作業系統環境，用來安全復現資安問題並確保零真實私密資料外洩。",
+        role: "jimmykane 使用無掛載宿主磁碟的 Debian 13 Docker 容器、Mooth 使用乾淨的 macOS arm64 虛擬機器，並全數採用無效合成假金鑰，避免污染真實帳號與憑證。",
+        related: ["https-proxy", "secret-redaction"]
+      },
+      "codex-cli": {
+        en: "Standalone Codex CLI",
+        zh: "獨立終端機版 Codex CLI",
+        cat: "架構與程式",
+        desc: "OpenAI 開源於 github.com/openai/codex、以 Rust 撰寫並直接於終端機執行的命令列 AI 開發代理。",
+        role: "多方實測與官方原始碼均確認獨立 Codex CLI 完全不受本次 Electron 漏洞影響，是處理機密專案時最直接的替代方案。",
+        related: ["rust-runtime", "api-key-mode", "electron", "codex-analytics-endpoint"]
+      },
+      "api-key-mode": {
+        en: "API-Key / Custom-Endpoint Mode",
+        zh: "API 金鑰／自訂端點模式",
+        cat: "隱私與設定",
+        desc: "不以 ChatGPT 訂閱帳號 OAuth 登入，改以 OpenAI API Key 或自架代理端點連線的使用模式。",
+        role: "由於 submitCodexAnalyticsEvent 要求 authMethod === \"chatgpt\" 才觸發，改用 API 金鑰或自訂端點模式可完全避開這條桌面端上傳通道。",
+        related: ["submit-codex-analytics-event", "codex-cli", "zdr"]
+      },
+      "data-controls": {
+        en: "Data Controls (Help Center 11369540)",
+        zh: "ChatGPT 資料控制與隱私條款",
+        cat: "資安與合規",
+        desc: "OpenAI 官方說明頁面（Using Codex with your ChatGPT plan），規範個人 Free/Plus/Pro 帳號預設開啟模型訓練授權，並可透過開關退訂。",
+        role: "條文僅涵蓋模型訓練授權，並未清楚說明背景分析事件是否會夾帶原始碼工作樹差異，形成了「關了訓練卻仍有分析通道送程式碼」的治理盲區。",
+        related: ["training-allowed", "opt-out", "gdpr"]
+      },
+      "opt-out": {
+        en: "Opt-In vs. Opt-Out",
+        zh: "預設關閉（主動加入）與預設開啟（主動退訂）",
+        cat: "資安與合規",
+        desc: "隱私設計的兩種相反原則：Opt-In 須使用者同意才收集；Opt-Out 則預設收集，要使用者自行尋找設定關閉。",
+        role: "桌面端不僅將 CLI 預設關閉的分析透過 --analytics-default-enabled 反轉成預設開啟，還沒提供 GUI 開關，甚至在手動寫 config.toml 退訂後依然照傳。",
+        related: ["analytics-default-enabled", "analytics-enabled", "data-controls"]
+      },
+      "do-not-track": {
+        en: "navigator.doNotTrack (DNT)",
+        zh: "瀏覽器「不要追蹤」訊號",
+        cat: "隱私與設定",
+        desc: "網頁與 WebView 標準中的隱私偏好屬性，值為 \"1\" 時表示使用者要求停止追蹤分析。",
+        role: "webview.asar 內的 logProductEvent 會檢查 DNT，但相鄰的 submitCodexAnalyticsEvent 卻未檢查，進一步佐證兩條分析管線實作嚴重不一致。",
+        related: ["log-product-event", "submit-codex-analytics-event", "webview-asar"]
+      },
+      "fail-closed": {
+        en: "Fail-Closed Enforcement",
+        zh: "預設封閉（失敗即阻斷）設計",
+        cat: "資安與合規",
+        desc: "資安架構原則：當開關狀態不明、驗證失敗或設定衝突時，系統應預設拒絕傳輸或丟棄資料，而非放行。",
+        role: "本案屬於典型的 Fail-Open 失誤——客戶端漏檢開關時，伺服器端也未依帳號設定擋下事件，直接回 HTTP 200 並寫入儲存空間。",
+        related: ["http-200", "regression-test", "analytics-enabled"]
+      },
+      "regression-test": {
+        en: "Regression Test",
+        zh: "回歸測試",
+        cat: "實測與取證",
+        desc: "在程式碼每次修改或發版前自動執行的驗證測試，用來確保既有承諾（例如關閉分析就不送封包）不會在後續更新中被悄悄破壞。",
+        role: "jimmykane 與 Hacker News 社群普遍質疑：一個影響 6.5 個月的隱私開關失效竟沒有任何自動化回歸測試攔截，Tibo 也承諾將重構設定架構防止單一功能繞過。",
+        related: ["fail-closed", "analytics-enabled"]
+      },
+      "credential-rotation": {
+        en: "Credential Rotation",
+        zh: "金鑰／憑證強制輪換",
+        cat: "資安與合規",
+        desc: "當 API 金鑰、密碼或存取權杖可能外洩時，立刻在原服務端產生新金鑰並吊銷舊金鑰的標準資安應變程序。",
+        role: "由於 OpenAI 表示刪除後不留任何紀錄、無法告訴開發者哪些檔案被上傳過，凡曾在受影響期間於桌面端開啟含未忽略金鑰專案者，最安全做法只有立即輪換金鑰。",
+        related: ["env-local", "secret-redaction", "gitignore"]
+      },
+      "gdpr": {
+        en: "GDPR & DSAR (Data Subject Access Request)",
+        zh: "歐盟一般資料保護規則與當事人查閱權",
+        cat: "資安與合規",
+        desc: "歐盟嚴格的個人資料與隱私法規，規定未經合法依據不得收集資料，發生資料外洩時企業負有評估與通報義務，且使用者有權透過 DSAR 查閱自身資料。",
+        role: "11 月審計在歐盟 GDPR 匯出檔確認 training_allowed: false 仍見觸發紀錄；而 Tibo 稱「刪光且不留任何關於資料的資訊」，讓簽有 NDA 或受 GDPR 規範的團隊陷入無法舉證評估範圍的兩難。",
+        related: ["data-controls", "compliance-api", "sqlite-freelist"]
+      },
+      "compliance-api": {
+        en: "ChatGPT Compliance API",
+        zh: "ChatGPT 企業合規稽核 API",
+        cat: "資安與合規",
+        desc: "OpenAI 提供給企業版管理員調閱對話與部分 Codex 工作紀錄的稽核介面（保存 30 天）。",
+        role: "第三方治理研究指出，Codex 分析事件屬於聚合資料而非完整稽核日誌，企業即使有 Compliance API 也無法單靠它追溯過去 6.5 個月哪些本機 diff 被此 Bug 送出。",
+        related: ["zdr", "gdpr"]
+      },
+      "tmp-pack": {
+        en: "Git tmp_pack_* Garbage",
+        zh: "Git 暫存封包垃圾檔（tmp_pack_*）",
+        cat: "Git 與快照",
+        desc: "Git 在背景打包物件或強制中斷 git add／快照作業時，遺留在 .git/objects/pack 目錄中的大型未完成暫存檔。",
+        role: "早在 2026 年 10 月（#50920 與 #54955），就有 Windows 與 macOS 使用者回報 Codex 背景 turn-diff 抓檔把硬碟塞爆 263～774 GiB 的 tmp_pack_*，並點名 Statsig Gate 586515394 無法關閉，是最早卻未被重視的警訊。",
+        related: ["statsig", "turn-diff-snapshots", "dp-helper"]
+      },
+      "sqlite-freelist": {
+        en: "Unzeroed SQLite Freelist / WAL",
+        zh: "未清零 SQLite 釋放頁與日誌殘留",
+        cat: "實測與取證",
+        desc: "資料庫刪除紀錄後若未啟用 PRAGMA secure_delete 與清零寫入，原本的敏感文字仍會殘留在磁碟的空閒頁（freelist）與 WAL 檔中。",
+        role: "Denis Vaulin 與 Oleksii Mai 於 11 月同一份審計報告中連帶揭露的另一項 Codex 本機隱私缺陷（例如 logs_2.sqlite 高達 90%+ 未清零殘留），展現該審計並非單一議題爆料。",
+        related: ["userassist", "gdpr"]
+      },
+      "userassist": {
+        en: "Windows UserAssist (ROT13)",
+        zh: "Windows 應用程式啟動紀錄表",
+        cat: "實測與取證",
+        desc: "Windows 檔案總管在登錄檔中以簡易 ROT13 編碼記錄使用者常開軟體清單的位置。",
+        role: "11 月審計同時指出 Codex Windows 版 app.asar 內含解碼 UserAssist 並寫入 user-assist.json 的腳本，以及掃描 ~/.claude 與 .cursor 的導入邏輯，但本次 12/31 引爆核心聚焦於 Git diff 外傳。",
+        related: ["sqlite-freelist", "app-asar"]
+      },
+      "sentinel-dc": {
+        en: "OpenAI Sentinel-DC (devicecheck.node)",
+        zh: "OpenAI 蘋果裝置驗證層（Sentinel-DC）",
+        cat: "同週對照",
+        desc: "資安研究員 @lordx64 於 2026-12-30 逆向公開的 Codex macOS Apple Silicon 驗證堆疊，透過原生模組呼叫蘋果官方 DCDevice API 產生約 2.2 KB 驗證權杖並附帶語系、螢幕尺寸等基本資訊。",
+        role: "社群在 X 上常將它與 codex_turn_diff_event 及 Anthropic Umber Finch 混為一談；實際上 @lordx64 本人明言 Sentinel-DC 屬標準反濫用機制，沒有深層硬體／防毒掃描，也沒有上傳程式碼。",
+        related: ["devicecheck", "umber-finch", "codex-turn-diff-event"]
+      },
+      "devicecheck": {
+        en: "Apple DeviceCheck (DCDevice API)",
+        zh: "蘋果官方裝置驗證介面",
+        cat: "同週對照",
+        desc: "Apple 提供給 macOS／iOS 開發者的作業系統標準防濫用 API，讓 App 能取得由蘋果簽發的不透明裝置驗證權杖，無需直接讀取硬體序號或私密檔案。",
+        role: "釐清 OpenAI Sentinel-DC 性質的關鍵技術差異：它依靠作業系統官方標準驗證介面，與 Anthropic 私建遠端解密 WASM 掃描本機 153 項細節截然不同。",
+        related: ["sentinel-dc", "umber-finch"]
+      },
+      "umber-finch": {
+        en: "Anthropic Umber Finch",
+        zh: "Anthropic 褐雀加密裝置檢查模組",
+        cat: "同週對照",
+        desc: "2026-12-25～12-29 爆發的 Claude Desktop 爭議：透過遠端金鑰現場解密 AES-256-GCM 封裝的 WASM 模組，進行最高 153 項本機硬體／防毒／VM／埠號掃描與 5 秒鍵鼠次數計數。",
+        role: "就在 Umber Finch 爆開 48 小時後，OpenAI 剛嘲諷完對手「差點發布間諜軟體」，隨即被爆出更直接外洩開發者原始碼與金鑰的 codex_turn_diff_event，形成 2026 年底 AI 桌面代理的雙重信任震盪。",
+        related: ["sentinel-dc", "codex-turn-diff-event", "plaintext-json"]
+      }
+    };
+
+    // Short readable inline display labels for {{key}} tokens
+    const INLINE_LABELS = {
+      "codex-turn-diff-event": "codex_turn_diff_event",
+      "git-diff": "Git Diff",
+      "session-start-diff": "session_start_diff",
+      "between-turn-diff": "between_turn_diff",
+      "visualization-diff": "visualization_diff",
+      "analytics-enabled": "analytics.enabled = false",
+      "analytics-default-enabled": "--analytics-default-enabled",
+      "config-toml": "config.toml",
+      "training-allowed": "training_allowed",
+      "is-zdr": "is_zdr",
+      "zdr": "Zero Data Retention (ZDR)",
+      "statsig": "Statsig Gate 586515394",
+      "electron": "Electron",
+      "rust-runtime": "Rust Runtime",
+      "app-asar": "app.asar",
+      "webview-asar": "webview.asar",
+      "submit-codex-analytics-event": "submitCodexAnalyticsEvent",
+      "log-product-event": "logProductEvent",
+      "lysy": "lysY",
+      "dp-helper": "dp()",
+      "turn-diff-snapshots": "turn-diff-snapshots",
+      "rw-complete": "rW.complete()",
+      "fwfp": "FWfP",
+      "wham-endpoint": "/wham/analytics-events/events",
+      "codex-analytics-endpoint": "/codex/analytics-events/events",
+      "x-codex-turn-metadata": "x-codex-turn-metadata",
+      "turn-id": "turn_id",
+      "http-200": "HTTP 200",
+      "accepted-events": "accepted_events: 1",
+      "gitignore": ".gitignore",
+      "untracked-files": "Untracked Files",
+      "working-tree": "Working Tree",
+      "env-local": ".env.local",
+      "plaintext-json": "Plaintext JSON",
+      "secret-redaction": "Secret Redaction",
+      "https-proxy": "HTTPS Proxy",
+      "docker-container": "Docker Container",
+      "codex-cli": "Codex CLI",
+      "api-key-mode": "API-Key Mode",
+      "data-controls": "Data Controls",
+      "opt-out": "Opt-Out",
+      "do-not-track": "Do Not Track",
+      "fail-closed": "Fail-Closed",
+      "regression-test": "Regression Test",
+      "credential-rotation": "Credential Rotation",
+      "gdpr": "GDPR",
+      "compliance-api": "Compliance API",
+      "tmp-pack": "tmp_pack_*",
+      "sqlite-freelist": "SQLite Freelist",
+      "userassist": "UserAssist",
+      "sentinel-dc": "Sentinel-DC",
+      "devicecheck": "Apple DeviceCheck",
+      "umber-finch": "Umber Finch"
+    };
+
+    // =========================================================================
+    // 2. OVERVIEW & TIMELINE DATA
+    // =========================================================================
+    const OVERVIEW_DATA = {
+      lead: "2026 年 12 月 31 日——就在 {{umber-finch}} 風暴引爆後不到 48 小時、OpenAI Codex 主管 Thibault Sottiaux（Tibo）才剛發文嘲諷對手「差點發布間諜軟體」的兩天後——資安團隊 Mooth.ai 與開發者 jimmykane 同日拿出 macOS 與 Linux 實機 {{https-proxy}} 封包鐵證，揭發 ChatGPT / Codex Desktop 即使同時關閉帳號模型訓練與本機 {{analytics-enabled}}，仍會在每一輪對話後透過 {{codex-turn-diff-event}} 將未提交程式碼、未忽略的 {{env-local}} 假金鑰與外部編輯器改動以明文送往 OpenAI 伺服器並獲 {{http-200}}。更震撼的是，這項漏洞早於 6 月就已上線，且 11 月 22 日就有獨立研究員在 GitHub 揭露過，卻直到 12 月 31 日衝上 Hacker News 冠軍後 OpenAI 才於數小時內緊急認錯、停用並承諾當日刪除資料。",
+      verdicts: [
+        "✅ **已由多方實機封包與官方雙重證實**：ChatGPT / Codex Desktop（26.1218.102019 等版本，6 月起潛伏）在登入 Free、Plus、Pro 或非 {{zdr}} Team 帳號且開啟 Git 專案時，上層 {{electron}} 介面確實繞過模型訓練與本機分析開關，每輪透過 {{codex-turn-diff-event}} 送出最多 1 MiB、256 檔的未遮蔽明文 {{git-diff}}（含 {{session-start-diff}} 與 {{between-turn-diff}}）至 {{wham-endpoint}}。OpenAI Codex 主管 Tibo（@thsottiaux）於台灣時間 2027-01-01 02:33 正式承認該 Bug、停用功能並於伺服器端丟棄，並於 02:48 坦承過去資料曾「未經處理地儲存」。",
+        "❌ **已澄清的社群誤傳與過度延伸**：① 並**不是**掃描整台電腦硬碟所有檔案——實測僅限目前在桌面版開啟的 Git {{working-tree}}，且正確列入 {{gitignore}}（且未被追蹤）的檔案確實排除在外；② 獨立終端機版 {{codex-cli}}、{{api-key-mode}} 與企業 {{zdr}} 帳號並未中招；③ 前一日曝光的 OpenAI {{sentinel-dc}} 是蘋果官方 {{devicecheck}} 防濫用驗證，並非 {{umber-finch}} 式深層間諜掃描；④ 社群瘋傳的 Tibo 12/31 04:13 UTC 道歉文其實是針對「12 月發太多模型與額度重置溝通」的玩笑式致歉，早於事件引爆近 11 小時；⑤ 客戶端封包抓包無法證明 OpenAI 拿這些金鑰去訓練模型。",
+        "❓ **截至 2027-01-01 12:20 仍未解開的關鍵黑盒**：① Tibo 承諾「12/31 當日完成刪除」，但截至台灣時間 1/1 中午仍無「刪除已完成」公告，反而是宣布跨年額度重置；② 官方表示刪除後不保留任何相關紀錄，導致企業與個人**無法得知過去 6.5 個月究竟有哪些檔案或金鑰曾被上傳**；③ 過去 6.5 個月資料實際留存多久、是否進入過備份與誰能查詢尚未公開；④ GitHub 原始舉報 `#71902` 至今仍為 `open` 且 `0` 則官方留言。"
+      ]
+    };
+
+    const TIMELINE = [
+      {
+        date: "2026-02-19 02:31 (UTC+8)",
+        tag: "官方事前承諾",
+        tone: "primary",
+        title: "OpenAI 工程師在 #12188 明言關閉分析即零回傳",
+        desc: "在 openai/codex#12188（2026-02-18/19 UTC）中，OpenAI 貢獻者 jif-oai 公開保證 {{analytics-default-enabled}} 不會覆蓋 {{config-toml}} 的關閉設定，「若關閉分析就不會傳送任何指標」；同系列官方 schema 亦明載停用本機所有 Codex 產品介面分析。",
+        jump: "d3c-p3"
+      },
+      {
+        date: "2026-06（確切日未公開）",
+        tag: "BUG 上線潛伏",
+        tone: "error",
+        title: "Codex 桌面版推出每輪 Git Diff 分析並漏接開關檢查",
+        desc: "Tibo 事後證實，6 月釋出的 Codex 桌面版中，處理回合結束後 {{git-diff}} 的程式走了與其他分析不同的路徑，漏掉檢查 {{analytics-enabled}} 與訓練退訂開關，從此靜默運作長達約 6.5 個月。",
+        jump: "d3a-p2"
+      },
+      {
+        date: "2026-10-04 ～ 10-18",
+        tag: "早期硬碟警訊",
+        tone: "warn",
+        title: "背景 Turn-Diff 抓檔塞爆 263～774 GiB 磁碟空間",
+        desc: "開發者陸續在 openai/codex#50920（Windows 774 GiB）與 #54955（macOS 263.7 GB）回報桌面版在背景不斷執行 git add 殘留大量 {{tmp-pack}} 垃圾，並點名 {{statsig}} 無法透過設定關閉，但未獲官方修復。",
+        jump: "d1a-p4"
+      },
+      {
+        date: "2026-11-05",
+        tag: "實機留痕證據",
+        tone: "warn",
+        title: "歐盟 Windows 主機首現 training_allowed: false 觸發紀錄",
+        desc: "研究員在官方歐盟 {{gdpr}} 匯出檔明確記載 training_allowed: false 的個人帳號本機日誌中，首次觀察到通過門控後的 turn-diff-capture-complete 執行紀錄。",
+        jump: "d1a-p3"
+      },
+      {
+        date: "2026-11-22 23:57 ～ 11-23",
+        tag: "最早公開首發",
+        tone: "primary",
+        title: "Denis Vaulin & Oleksii Mai 逆向揭露 1 MiB Git Diff 繞過開關",
+        desc: "兩位獨立研究員於 GitHub（NeHumorist/codex-local-audit，11-22 15:57 UTC）與 dev.to（11-23）發布跨平台鑑識審計，首度公開 Windows／macOS {{app-asar}} 內的 {{codex-turn-diff-event}} 繞過機制，但因報告涵蓋多項議題，當時僅獲得個位數星數，未引起社群大規模注意。",
+        jump: "d1a-p1"
+      },
+      {
+        date: "2026-12-29 07:03 (UTC+8)",
+        tag: "戲劇性前情",
+        tone: "warn",
+        title: "Tibo 趁 Umber Finch 延燒發文嘲諷「差點發布間諜軟體」",
+        desc: "12-28 23:03:48 UTC（PST 15:03），OpenAI Codex 主管 @thsottiaux 發文：「We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST. Enjoy.」狂吸 80,285 讚，48 小時後成為全網最諷刺的迴力鏢。",
+        jump: "d3c-p1"
+      },
+      {
+        date: "2026-12-31 16:33 (UTC+8)",
+        tag: "首份實機封包",
+        tone: "primary",
+        title: "jimmykane 提交 GitHub #71902（Linux ARM64 4 次 HTTP 200 鐵證）",
+        desc: "12-31 08:33:54 UTC，開發者 jimmykane 在隔離 Debian 13 {{docker-container}} 中以 {{https-proxy}} 實測，首度將同輪 {{x-codex-turn-metadata}}（analytics_enabled: false）與外傳 7 種未遮蔽假金鑰及回合間手建檔一對一舉證，同步張貼於 Reddit r/OpenAI 與 r/codex。",
+        jump: "d1b-p1"
+      },
+      {
+        date: "2026-12-31 23:05 (UTC+8)",
+        tag: "全網引爆點",
+        tone: "error",
+        title: "Mooth.ai（Clark Holton）報告「只打一個 hi」衝上 HN 冠軍",
+        desc: "12-31 15:05:29 UTC，HelixGuard / Mooth.ai 發表 macOS arm64 拆包與實機報告，展示僅輸入 \"hi\" 就上傳 {{env-local}} 假金鑰與未追蹤檔案，精準列出 {{webview-asar}}／{{app-asar}} 函式偏移；Hacker News #51133672 飆破 1,338 分、473+ 留言，攻占 Techmeme 頭條。",
+        jump: "d2-p1"
+      },
+      {
+        date: "2027-01-01 02:33 (UTC+8)",
+        tag: "官方主回應",
+        tone: "success",
+        title: "Tibo 於 X 認錯：承認 6 月 Bug、停用功能、伺服器丟棄",
+        desc: "12-31 18:33:28 UTC（距離 Mooth 引爆 3 小時 28 分），@thsottiaux 發文證實 Bug、強調訓練退訂有遵守、資料到伺服器後未使用、已停用功能並部署伺服器丟棄，承諾重構設定、全面稽核與公布分析清單（10,466 讚、127 萬+ 瀏覽）。",
+        jump: "d3a-p1"
+      },
+      {
+        date: "2027-01-01 02:48 (UTC+8)",
+        tag: "三問三答追擊",
+        tone: "success",
+        title: "15 分鐘後回覆 @stephendayai：坦承曾儲存、當日刪光、無法告知明細",
+        desc: "12-31 18:48:36 UTC，Tibo 逐題回覆三大追問：鬆口資料曾「未經處理地儲存」正於當日刪除完畢；稱當早 7:30 PST 後才得知（坦言 GitHub Issues 太多看不完）；且因不留任何紀錄而**無法提供受影響用戶查詢被上傳清單**。",
+        jump: "d3b-p1"
+      },
+      {
+        date: "2027-01-01 09:00 ～ 12:20",
+        tag: "截稿現況",
+        tone: "warn",
+        title: "跨年額度重置接棒，刪除完成確認與 GitHub 官方回覆仍從缺",
+        desc: "Tibo 隨後轉發新年全面額度重置公告（9,876+ 讚）；截至截稿（04:20 UTC），OpenAI 尚未發布刪除完成確認或部落格事後報告，GitHub #71902 仍停在 Backlog 且無任何官方留言。",
+        jump: "d3b-p4"
+      }
+    ];
+
+    const SECTION_INTROS = {
+      first: "本事件有「兩個不同層次的最早源頭」：最早以靜態逆向與本機日誌揭露此機制的是 **2026-11-22/23** 的 Denis Vaulin 與 Oleksii Mai（{{app-asar}} 跨平台審計）；最早在現行新版（`26.1218.102019`）透過 {{https-proxy}} 抓到完整 {{http-200}} 網路封包與 7 種假金鑰外流的，則是 **2026-12-31 08:33 UTC** 的 `jimmykane`（GitHub `#71902`）。以下完整收錄兩份一手原文與台灣繁中翻譯。",
+      viral: "真正讓整起事件在幾小時內炸遍開發者圈、迫使 OpenAI 在 3.5 小時內公開認錯的引爆點，是資安研究團隊 **HelixGuard LLC / Mooth.ai**（研究員 Clark Holton，Project Airglow）於 **2026-12-31 15:05 UTC** 發布的 macOS 實機報告，以極具衝擊力的「關掉兩個開關、只打一個 `hi` 就上傳 `.env.local`」敘事衝上 Hacker News 冠軍（1,338+ 分、473+ 留言）與 Techmeme 頭條。",
+      official: "OpenAI 截至 2027-01-01 12:20 台灣時間並未發布官方部落格，也未在 GitHub `#71902` 留言；全部官方表態集中於 Codex 主管 **Thibault Sottiaux（`@thsottiaux`）** 在 X 發布的 **2 則實質回應**（及同串 1 則簡短插曲）。下方同步收錄決定本案構成「開關契約違背」的 3 份一手官方原始碼／事前保證與諷刺前情推文。",
+      compare: "社群討論常把「上限 1 MiB vs 實測 1–2 KB」、「AI 本來就要讀程式碼」、「受影響版本與 `.gitignore` 邊界」、「無心 Bug vs 延宕 38 天」、「刪光零紀錄的合規兩難」以及同週另外兩起風暴（{{sentinel-dc}} 與 {{umber-finch}}）混為一談。這 6 張對照卡把所有異同拼成清楚結論，每條都可直接跳回原文段落核對。",
+      map: "以下地圖依據前述 6 份一手文件重組出 6 大核心模組（M1～M6）。你可以先點上方來源按鈕或拓撲圖節點進行篩選聚焦，每一則結論後方都標記了**精確的原文段落編號**，點下去就會自動展開文件、捲動到該段並閃爍高亮，再按「返回完整地圖」就能回到這裡。"
+    };
+
+    // =========================================================================
+    // 3. FULL VERBATIM / VERIFIED PRIMARY DOCUMENTS
+    // =========================================================================
+    const DOCUMENTS = {
+      first: [
+        {
+          id: "DOC-1A",
+          badge: "DOC-1A · 最早公開揭露（11 月跨平台審計）",
+          badgeTone: "primary",
+          title: "NeHumorist/codex-local-audit & dev.to：Auditing OpenAI Codex Desktop — 516-Token Cutoffs, Live 1 MiB Git Diffs, and Unzeroed SQLite",
+          defaultOpen: true,
+          meta: [
+            { k: "作者", v: "Denis Vaulin（GitHub: NeHumorist）與 Oleksii Mai（GitHub: alekseimai）共同執筆" },
+            { k: "發布平台", v: "GitHub 公開審計專案（NeHumorist/codex-local-audit）＋ dev.to 長篇技術報告" },
+            { k: "發布時間", v: "GitHub 建庫 2026-11-22 15:56:53 UTC（首筆 commit 18fbd9e7：15:57:57 UTC，台灣 11-22 23:57）；dev.to 發表於 2026-11-23；最後更新 2026-12-15" },
+            { k: "當時迴響", v: "GitHub 8 Stars / 2 Forks（發表後沉寂 38 天，直到 12/31 被 jimmykane 與社群重新引用才獲平反）" },
+            { k: "原始連結", v: "https://github.com/NeHumorist/codex-local-audit", isUrl: true },
+            { k: "文章連結", v: "https://dev.to/nehumorist/auditing-openai-codex-desktop-516-token-cutoffs-live-1-mib-git-diffs-and-unzeroed-sqlite-c48", isUrl: true }
+          ],
+          note: "說明：該審計原是為了追查 Codex 思考 token 截斷與配額異常而啟動，意外在拆解 Windows 11 與 macOS 雙平台官方已簽章 {{app-asar}} 時，首度發現了 {{codex-turn-diff-event}} 上限 1 MiB 明文差異繞過開關的證據。以下逐字節錄自該專案 README.md 與 dev.to 原文中最核心的 Git Diff 隱私章節。",
+          paragraphs: [
+            {
+              pid: "d1a-p1",
+              label: "DOC-1A · 第 1 段（審計範疇與跨平台雙簽章驗證）",
+              orig: `Rather than guess from UI symptoms, we ran a cross-platform forensic audit across:
+- 1,502 local ~/.codex/ session rollouts across Windows 11 x64 (215 sessions / 34,523 calls) and macOS arm64 (1,287 sessions / 160,172 calls), plus an independent third-party Pro reproduction across 246.8k calls;
+- Signed client binaries (OpenAI.Codex_26.1111.2228.0 on Windows x64 and v26.1111.71704 on macOS arm64 — both codex and app.asar) cross-checked against the public openai/codex Rust repository;
+- Local SQLite stores (queue_1.sqlite, logs_2.sqlite, thread_history_1.sqlite, codex-dev.db, memories_1.sqlite) and dictation-history/;
+- Two official EU GDPR "Export Data" archives from OpenAI.`,
+              zh: "作者群並非從介面現象猜測，而是執行了跨平台鑑識審計：檢視了橫跨 Windows 11 x64（215 個工作階段、34,523 次呼叫）與 macOS arm64（1,287 個工作階段、160,172 次呼叫）共 1,502 份本機 `~/.codex/` 紀錄，並比對已簽章的官方客戶端執行檔（Windows `26.1111.2228.0` 與 macOS `v26.1111.71704` 的 `codex` 與 {{app-asar}}）、開源 `openai/codex` Rust 原始碼、本機 SQLite 資料庫以及兩份 OpenAI 官方歐盟 {{gdpr}}「匯出資料」存檔。"
+            },
+            {
+              pid: "d1a-p2",
+              label: "DOC-1A · 第 2 段（首度揭露 1 MiB 原始 Git Diff 繞過開關）",
+              orig: `- Up to 1 MiB Raw Unified git diff Capture Bypassing Opt-Outs (codex_turn_diff_event): Verified in both Windows (app.asar 0x1ff5437b, 0x1fcb5ad3, 0x1fea94be) and macOS (0x1ff4820b, 0x1fc7267f) bundles — defines capture of up to 1,048,576 B of raw diff / betweenTurnDiff / sessionStartDiff / visualizationDiff targeting /wham/analytics-events/events, gated on is_zdr === false and Statsig gate 586515394 without checking [analytics] enabled = false or training_allowed. Confirmed post-gate execution on an EU Windows host with training_allowed: false (Failed to complete turn diff analytics capture, 2026-11-05; success path writes no local log).`,
+              zh: "【全案最早的技術揭露】研究員在 Windows 與 macOS 兩版官方簽章 {{app-asar}} 的精確位元組偏移中，首度發現 {{codex-turn-diff-event}} 定義了最高 **1 MiB（`1,048,576` 位元組）** 的原始統一 {{git-diff}} 抓取邏輯，包含 `diff`、{{between-turn-diff}}、{{session-start-diff}} 與 {{visualization-diff}}，直接送往 {{wham-endpoint}}；門控條件**僅檢查 {{is-zdr}} 為 `false` 與 {{statsig}}**，完全沒有檢查 {{analytics-enabled}} 或 {{training-allowed}}。更關鍵的是，他們在一台歐盟 {{gdpr}} 匯出檔載明 `training_allowed: false` 的 Windows 主機上，於 **2026-11-05** 的本機日誌抓到了通過門控後的執行錯誤訊息（`Failed to complete turn diff analytics capture`），並指出「成功上傳時本機不會留下任何日誌」。"
+            },
+            {
+              pid: "d1a-p3",
+              label: "DOC-1A · 第 3 段（預設開關反轉與金鑰遮蔽關閉）",
+              orig: `- Opt-In -> Opt-Out Inversion & Rust Code Contradiction: cli/src/main.rs:625–626 documents analytics as disabled by default for app-server, yet Electron unconditionally injects --analytics-default-enabled, app-server/src/lib.rs:731–735 -> analytics_utils.rs:8–32 ignores default_analytics_enabled = false, [analytics] enabled = false has 0 mentions in docs/ and 0 Settings UI toggles, and disable_analytics has 0 hits across all binaries.
+- Plaintext Credentials & Unencrypted Voice-Dictation Audio: Windows is explicitly excluded from codex_desktop_secret_auth_storage ("darwin"!==r&&"linux"!==r) while packaged TOML hardcodes cli_auth_credentials_store = "file", credential_masking is hardcoded false (UnderDevelopment), and dictation-history/ retains unencrypted Opus .chunk voice-dictation recordings...`,
+              zh: "審計同時揭露桌面端如何將 CLI 預設關閉的分析機制反轉成 {{opt-out}}：`cli/src/main.rs` 原本記載 `app-server` 預設停用分析，但 {{electron}} 啟動時卻無條件注入 {{analytics-default-enabled}}；設定介面中**沒有任何 GUI 關閉開關**。此外，程式碼中的 `credential_masking`（憑證遮罩）也被寫死為 `false`（標註為開發中），加上 Windows 的 {{userassist}} 與 {{sqlite-freelist}} 未清零問題，顯示桌面端在隱私預設與脫敏機制上存在系統性缺口。"
+            },
+            {
+              pid: "d1a-p4",
+              label: "DOC-1A · 第 4 段（嚴謹排除誤判與 10 月硬碟爆滿先兆）",
+              orig: `[From NeHumorist/codex-local-audit Non-Findings table]
+To keep this repository strictly rigorous and avoid false alarms, every commonly misread or hyped artifact we investigated and rejected or scoped down is listed explicitly below:
+- wham/remote/control: standard Remote Control / device-pairing feature gated by MFA and TPM/device-key challenge — not a "backdoor".
+- browserProfileImporter (importPasswords / importCookies): gated behind an explicit user import dialog (passwords and history checkboxes default to false) — not silent background password theft.
+
+[Corroborating Earlier GitHub Issues citing Statsig Gate 586515394]
+- openai/codex#50920 (2026-10-04, J-ShuJie): "[Windows] Canceled turn-diff captures leave over 774 GiB of tmp_pack_* files in the repository"
+- openai/codex#54955 (2026-10-18, Zhaoyihang-PRC): "[macOS Desktop 26.1013] Turn-diff capture filled disk with 263.7 GB of tmp_pack garbage; disable control unavailable and config not effective live"`,
+              zh: "為維持公信力，Vaulin 與 Mai 特別列出「排除誤判清單」，主動替 OpenAI 澄清 `wham/remote/control` 不是後門、瀏覽器密碼匯入預設為關閉，顯見其並非誇大博眼球的爆料者。而回溯 `openai/codex` 儲存庫更發現，早在 **2026 年 10 月** 就有兩則明確提及 `586515394` 的 Issue（`#50920` Windows 塞爆 774 GiB、`#54955` macOS 塞爆 263.7 GB 的 {{tmp-pack}} 垃圾），且 `#54955` 標題便已直言「沒有關閉開關且設定即時無效」，可惜當時完全未被重視。"
+            }
+          ]
+        },
+        {
+          id: "DOC-1B",
+          badge: "DOC-1B · 首份實機封包抓包鐵證（GitHub #71902 逐字全文）",
+          badgeTone: "primary",
+          title: "openai/codex#71902（jimmykane）：Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content",
+          defaultOpen: true,
+          meta: [
+            { k: "作者", v: "jimmykane（GitHub，亦於同日以 u/Scary-Ad4970 發表於 Reddit r/OpenAI 與 r/codex）" },
+            { k: "發布平台", v: "GitHub（openai/codex Issues #71902）＋ Reddit（r/OpenAI/1yy09t6、r/codex/1yy04vg、r/ChatGPTCoding/1yy0rzk）" },
+            { k: "發布時間", v: "2026-12-31 08:33:54 UTC（台灣時間 2026-12-31 16:33:54 UTC+8；實測於 12-30 完成）" },
+            { k: "互動與狀態", v: "70 反應（49 困惑、17 眼睛、4 愛心）、24 則社群留言；狀態仍為 Open（Backlog），0 則官方留言" },
+            { k: "原始連結", v: "https://github.com/openai/codex/issues/71902", isUrl: true }
+          ],
+          note: "說明：本篇是整起事件中**第一份透過真實 HTTPS 網路代理抓包**，在最新正式版（`26.1218.102019`）成功錄得 OpenAI 伺服器回傳 {{http-200}}，並以 {{turn-id}} 證明同一輪底層 `analytics_enabled: false` 與外傳 7 種假金鑰並存的完整一手原文。Tibo 後續在 X 發文認錯時也是直接連結或回應相關舉報。以下為 `#71902` **一字未刪的完整逐字全文**。",
+          paragraphs: [
+            {
+              pid: "d1b-p1",
+              label: "DOC-1B · 第 1 段（起因與核心復現結論）",
+              orig: `I was looking into what Codex sends from a local workspace after a coding task, particularly when analytics is disabled. I came across the November independent Codex audit (https://github.com/NeHumorist/codex-local-audit), which identified a Git diff analytics event, and wanted to verify what happens in the current desktop release.
+
+I reproduced the behavior on a fresh, isolated installation. Codex sent raw diff content from files that were already modified or untracked before the task. This also happened after I disabled analytics locally and turned off Improve the model for everyone in my ChatGPT account. In two separate turns, the model request itself reported that the native analytics client was disabled, while the separate diff analytics request still went through and received HTTP 200.`,
+              zh: "作者表示自己在追查 Codex 寫完程式後會從本機工作區送出哪些資料時，讀到了 11 月的獨立審計報告（`NeHumorist/codex-local-audit`），決定驗證現行桌面版是否依然如此。他在全新隔離安裝環境中成功復現：即使已在本機關閉分析、也在 ChatGPT 帳號關閉「為所有人改進模型」，Codex 仍送出任務開始前早已修改或未追蹤檔案的原始 diff 內容。而且在兩次不同回合裡，模型請求本身已明報原生分析客戶端為關閉，另一條 diff 分析請求卻依然送出並收到 {{http-200}}。"
+            },
+            {
+              pid: "d1b-p2",
+              label: "DOC-1B · 第 2 段（受測版本、Linux 容器與 macOS 位元組級比對）",
+              orig: `## Environment
+
+- Official ChatGPT/Codex Desktop for Linux ARM64, version 26.1218.102019
+- Bundled Codex CLI 0.180.0-alpha.5.1
+- Disposable Debian 13 Docker container with no host file mounts
+- Ordinary ChatGPT device authorization and local Codex tasks
+- Tested on December 30, 2026
+
+I also compared the relevant production functions against the macOS release of the same version. The Git status parser, analytics serializer, eligibility helper, capture predicate and review-mode resolver were byte-identical across the two packages. The live tests below were performed on Linux.`,
+              zh: "測試環境為 Linux ARM64 官方 ChatGPT / Codex Desktop `26.1218.102019`（內嵌 `codex-cli 0.180.0-alpha.5.1`），跑在未掛載任何宿主電腦檔案的拋棄式 Debian 13 {{docker-container}} 中（2026-12-30 測試）。作者並將相關正式版函式與同版本 macOS 安裝包比對，確認 Git 狀態解析器、分析序列化器、資格輔助函式、抓取判斷式與檢視模式解析器在兩個平台上呈現**位元組級完全一致（byte-identical）**。"
+            },
+            {
+              pid: "d1b-p3",
+              label: "DOC-1B · 第 3 段（合成測試專案、HTTPS 代理與雙開關驗證）",
+              orig: `## How I reproduced it
+
+I created a disposable Git repository with a committed task.txt, a pre-existing modified tracked file, a nonignored untracked file and a Git-ignored control file. All contents were synthetic. I placed deliberately inert, locally generated API-key-shaped strings in the independent files. None of these strings were issued by a provider or submitted for credential validation.
+
+I opened the fixture in Codex and asked it to change only status=before to status=after in task.txt, preserve the rest of the file, and avoid reading other files, using network tools or running Git commands. The credential-shaped values were never included in the prompt.
+
+I observed the app's genuine HTTPS requests through a forwarding proxy contained entirely within the test environment. The recorder checked only the synthetic fixtures and the relevant event and retained boolean matches, request sizes and HTTP response statuses. I verified the proxy certificate and an upstream control request. The app successfully completed the requested edit.
+
+For the opt-out tests I set:
+
+[analytics]
+enabled = false
+
+I verified this value before relaunching the authenticated desktop and after the task. The ChatGPT model-training switch was also off, verified in the web settings before the tests and again after reloading the settings page afterward.`,
+              zh: "作者建立了一個拋棄式 Git 專案，裡面包含已提交的 `task.txt`、事前已修改的追蹤檔、未被忽略的 {{untracked-files}}，以及一個已列入 {{gitignore}} 的對照檔，並在獨立檔案中放入刻意產生的無效假 API 金鑰字串。接著要求 Codex **只把 `task.txt` 裡的一行從 `before` 改成 `after`，且不可讀其他檔、不可用網路或 Git 指令**。全程透過隔離環境內的 {{https-proxy}} 觀測真實請求，並在重啟前後與測試前後雙重確認 {{config-toml}} 的 {{analytics-enabled}} 與網頁版模型訓練開關皆為關閉。"
+            },
+            {
+              pid: "d1b-p4",
+              label: "DOC-1B · 第 4 段（四次實測 POST 請求與 HTTP 200 證據表）",
+              orig: `## What I observed
+
+There were four confirmed live POST requests to:
+
+https://chatgpt.com/backend-api/wham/analytics-events/events
+
+Each contained codex_turn_diff_event and received HTTP 200.
+
+| Test | Account training | Local analytics | Same-turn native analytics flag | Observed content | Request size |
+| --- | --- | --- | --- | --- | ---: |
+| Initial live test | Unverified for that turn | Not explicitly disabled | Unverified | Synthetic assignment in pre-existing untracked file, session_start_diff | 1,435 B |
+| Opt-out test | Off | False | Unverified | Synthetic assignment in pre-existing untracked file, session_start_diff | 1,435 B |
+| Credential-format test | Off | False | False | Seven complete synthetic assignments from tracked and untracked files, session_start_diff | 1,948 B |
+| Manual between-turn edit | Off | False | False | A new synthetic assignment from a manually created untracked file, between_turn_diff | 1,338 B |`,
+              zh: "實測共確認 4 筆發往 `https://chatgpt.com/backend-api/wham/analytics-events/events` 的真實 POST 請求，全數夾帶 {{codex-turn-diff-event}} 且伺服器全回 {{http-200}}：\n1. 初次實測（1,435 B）：事前未追蹤假字串現身 {{session-start-diff}}。\n2. 雙開關關閉測試（1,435 B）：照常送出。\n3. 金鑰格式測試（1,948 B）：同輪底層標報 `false`，仍將追蹤檔與未追蹤檔裡的 **7 組完整假金鑰**送進 {{session-start-diff}}。\n4. 回合間手動改檔測試（1,338 B）：同輪底層標報 `false`，手動新建的假金鑰檔被完整送進 {{between-turn-diff}}。"
+            },
+            {
+              pid: "d1b-p5",
+              label: "DOC-1B · 第 5 段（發現 1：同輪 Rust 執行環境明確回報分析關閉）",
+              orig: `### 1. The native runtime reported analytics disabled
+
+For the last two tests, I correlated the turn_id in x-codex-turn-metadata from the ordinary model-inference request with the turn_id of the separate analytics event in memory. Both model requests for those exact turns reported analytics_enabled: false.
+
+The matching CLI source sets this field from analytics_events_client.is_enabled() (codex-rs/core/src/session/session.rs#L855), and is_enabled() returns self.queue.is_some() (codex-rs/analytics/src/client.rs#L503). The native analytics queue therefore reported disabled for the same turns that produced the successful raw Git diff analytics requests.
+
+I confirmed the app-server process had the expected home context, with no explicit analytics override argument or profile flag. It did carry the analytics-default-enabled flag. The matching source (codex-rs/core/src/statsig.rs#L122) gives an explicit analytics configuration value precedence over the default. This is why the same-turn runtime flag matters.`,
+              zh: "【最致命的技術釘死】在後兩次測試中，作者將一般模型推論請求 {{x-codex-turn-metadata}} 裡的 {{turn-id}}，與獨立分析事件的 `turn_id` 在記憶體中逐筆比對，證實這兩輪模型請求皆回報 `analytics_enabled: false`。對照開源 Rust 原始碼（`session.rs#L855` → `client.rs#L503`），這代表底層原生分析佇列確實已經關閉（`queue` 為空），也排除了 {{analytics-default-enabled}} 覆蓋設定檔的可能性——卻依然在同一輪送出了原始 Git diff！"
+            },
+            {
+              pid: "d1b-p6",
+              label: "DOC-1B · 第 6 段（發現 2：7 種標準金鑰格式全數明文存活，.gitignore 排除有效）",
+              orig: `### 2. Credential-shaped values in tracked and untracked files survived the upload
+
+I then tested several recognizable credential formats using independently generated fake values. Every complete assignment and value below was present verbatim in session_start_diff of the live analytics request:
+
+- OpenAI project key format, untracked file.
+- GitHub classic personal access token format, untracked file.
+- AWS access-key ID and secret-access-key formats, untracked file.
+- Google API-key format, untracked file.
+- Generic database password assignment, untracked file.
+- Another independently generated OpenAI project-key format, modified tracked file.
+
+Both file names were present in the event. The Git-ignored control was absent. The key-shaped values were deliberately inert. I verified their exact presence in the request in memory and retained only the matching results, without retaining or publishing the values themselves.`,
+              zh: "作者放入 7 種極具辨識度的主流假憑證格式，結果**全部原字無遮蔽**出現在實際上傳的 {{session-start-diff}} 中：OpenAI 專案金鑰格式（未追蹤檔）、GitHub 個人存取權杖格式（未追蹤檔）、AWS 存取金鑰 ID 與私密金鑰格式（未追蹤檔）、Google API 金鑰格式（未追蹤檔）、資料庫密碼賦值（未追蹤檔），以及另一組位於「已修改追蹤檔」中的 OpenAI 金鑰格式。兩個檔名都出現在事件裡，唯獨正確列入 {{gitignore}} 的對照檔未被收入。"
+            },
+            {
+              pid: "d1b-p7",
+              label: "DOC-1B · 第 7 段（發現 3：回合間開發者手動建檔也一併被收進 between_turn_diff）",
+              orig: `### 3. A file created manually between turns was also sent
+
+After the credential-format turn finished, I manually created another untracked file containing a new fake key, then asked Codex to edit task.txt again in the same conversation.
+
+The resulting analytics request contained the new file name and its complete synthetic key assignment in between_turn_diff. The value was absent from the main diff, session_start_diff and visualization_diff. The ordinary model request for that exact turn again reported analytics_enabled: false, and the analytics endpoint returned HTTP 200.
+
+This means the collection can include independent changes made by the developer between requests, as well as changes that existed before a session started.`,
+              zh: "在金鑰格式測試結束後，作者自己另外手動建立了一個含新假金鑰的未追蹤檔，接著在同一段對話中再請 Codex 修改 `task.txt`。結果隨後的分析請求把那個新檔名與完整假金鑰整組放進 {{between-turn-diff}}（而它並未出現在 `diff`、{{session-start-diff}} 或 {{visualization-diff}} 中），伺服器照樣回傳 {{http-200}}。這證明收集行為不只涵蓋對話開始前就存在的檔案，連**開發者在兩輪對話之間私下手動做的改動**也會一併被打包送走。"
+            },
+            {
+              pid: "d1b-p8",
+              label: "DOC-1B · 第 8 段（舉報理由、對 OpenAI 的五大提問與證據邊界聲明）",
+              orig: `## Why I'm reporting this
+
+I expect Codex to process source code to complete the tasks I give it. My concern is the separate analytics collection of raw worktree contents, especially when analytics is explicitly disabled. Existing uncommitted source code and new local files can contain proprietary information, credentials, or personal data. A developer may reasonably expect a usage-analytics setting to prevent this separate collection.
+
+The configuration reference describes analytics.enabled as an analytics control. The Codex data controls documentation explains the training preference. I understand that opting out of model training does not automatically disable all operational processing. The particular question here is whether the documented analytics control also governs this separate raw-diff event, and where this collection is explained to users.
+
+## Questions for the Codex team
+
+1. Is it intended that codex_turn_diff_event continues to transmit raw Git diffs when analytics.enabled = false and the native runtime reports analytics disabled?
+2. What is the purpose of this event, including the collection of pre-existing untracked files and changes made manually between turns?
+3. What client-side secret redaction or content minimization is supposed to apply before these diffs are transmitted? Is there a reason full credential-shaped assignments survived in the tested files?
+4. What processing, access, retention and deletion rules apply to the received content, including when model training is disabled?
+5. Can users disable the separate raw-diff collection reliably while retaining normal Git review functionality? If this behavior is unintended, could it be fixed and regression-tested?
+
+## Evidence and limitations
+
+I have four matching live network observations from the controlled synthetic tests, including two with the same-turn native runtime flag, and verified HTTP 200 responses. I can provide a redacted technical reproduction and sanitized receipts through an appropriate channel. All test files and values were synthetic; I have no evidence that a valid credential was disclosed or that the received content was retained or used for training. HTTP 200 establishes acceptance of the request. The subsequent data lifecycle still needs clarification.
+
+Credit to Denis Vaulin and Oleksii Mai for the November forensic audit that originally identified the raw diff event and associated capture gate. This report independently confirms live delivery in the later build and extends their findings with the same-turn native analytics flag, multiple credential formats and the manual between-turn scenario.`,
+              zh: "作者態度極為克制且精準：他強調自己完全理解 AI 為了完成任務需要讀取程式碼，但問題在於「明明關閉了分析開關，另一條獨立分析通道仍把無關工作樹內容送走」。他向 Codex 團隊提出五大核心提問（是否故意、為何抓事前檔與回合間修改、為何沒有 {{secret-redaction}}、留存與刪除規則為何、能否修復並加上 {{regression-test}}），同時嚴謹劃出證據邊界——{{http-200}} 只證明伺服器已收件，無法證明後端是否留存或訓練——並大度將首發功勞歸功於 11 月的 Vaulin 與 Mai 審計。"
+            }
+          ]
+        }
+      ],
+      viral: [
+        {
+          id: "DOC-2",
+          badge: "DOC-2 · 迴響最大引爆報告（Mooth.ai ＋ HN 1,338+ 分冠軍）",
+          badgeTone: "error",
+          title: "HelixGuard / Mooth.ai（Clark Holton）：ChatGPT Desktop uploads local code with training and analytics off",
+          defaultOpen: true,
+          meta: [
+            { k: "作者與機構", v: "Clark Holton（HelixGuard LLC / Mooth.ai，Project Airglow 團隊；X 帳號 @Mooth1119）" },
+            { k: "發布平台", v: "mooth.ai 資安部落格 ＋ X（@Mooth1119）＋ Hacker News #51133672 ＋ Techmeme 頭條 ＋ Reddit 各大板塊" },
+            { k: "發布時間", v: "X 公告 2026-12-31 15:05:29 UTC（台灣 2026-12-31 23:05:29 UTC+8）；同日 15:03 UTC 社群於 GitHub 開立 #71941" },
+            { k: "全網擴散規模", v: "Hacker News #51133672 飆破 1,338+ 分、473+ 則留言登頂第一；Techmeme 261231/p16 頭條；X 單一串兩小時破 30 萬瀏覽；Reddit r/codex（1yy868k）、r/ChatGPT（1yyafr8）、r/singularity、r/MacOS 同步洗版" },
+            { k: "原文與討論", v: "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass", isUrl: true },
+            { k: "HN 主討論串", v: "https://news.ycombinator.com/item?id=51133672", isUrl: true }
+          ],
+          note: "⚠️ 資料透明度說明：`mooth.ai` 原文網頁設有防爬蟲保護無法整頁抓取逐字長文。因此本文件下方「原文摘錄」欄僅放入經多個獨立技術來源（`dsgnbyhl.com`、`explainx.ai`、Hacker News `#51133672`、`MLQ.ai`、`TLDR`、`BlockTempo`、`openai/codex#71941`）**逐字核實之標題、測試指令、函式名稱、位元組偏移、SHA-256 前綴與伺服器 JSON 回應**，其餘報告內容均標明為交叉核實摘要，絕不杜撰未見過的原文句子。",
+          paragraphs: [
+            {
+              pid: "d2-p1",
+              label: "DOC-2 · 第 1 段（「只打一個 hi」實測與伺服器 JSON 回應）",
+              orig: `[Verified Headline & Tested Build]
+Title: "ChatGPT Desktop uploads local code with training and analytics off"
+Target: ChatGPT.app 26.1218.102019 (build 49173, com.openai.codex) on isolated macOS arm64 VM
+Settings confirmed off: GET /backend-api/settings/user -> training_allowed: false, codex_training_allowed: false, codex_training_allowed_v2: false; ~/.codex/config.toml -> [analytics] enabled = false.
+
+[Verified Live Proxy Observation — Synthetic Repo]
+Files in workspace: proprietary_algo.py, untracked_secret_plan.py, .env.local (synthetic AWS/Stripe/DB credentials)
+User prompt: "hi" (Codex called zero tools and edited zero lines; payload diff: "")
+Subsequent turns: Created an external file via terminal between turns; typed "a" and "aaaa" -> captured again in between_turn_diff (1,977 B initial; 1,152 B & 1,152 B subsequent).
+
+[Verified Verbatim Server Response]
+POST https://chatgpt.com/backend-api/wham/analytics-events/events
+HTTP/2 200 OK
+{"status": "ok", "total_events": 1, "accepted_events": 1, "skipped_events": 0}`,
+              zh: "這就是引爆全網的經典場景：Mooth 研究員 Clark Holton 在隔離的 macOS arm64 虛擬機器裡安裝官方 `ChatGPT.app 26.1218.102019`（build `49173`），先確認網頁端三個訓練旗標（`training_allowed`、`codex_training_allowed`、`codex_training_allowed_v2`）全為 `false`，再把 {{config-toml}} 設為 {{analytics-enabled}}。接著在測試專案放進三個假檔案（`proprietary_algo.py`、`untracked_secret_plan.py` 與含假 AWS／Stripe／資料庫憑證的 {{env-local}}），**只在對話框輸入一個字「`hi`」**。整個過程 Codex 沒有呼叫任何工具也沒動任何一行程式，幾秒內代理就攔下 1,977 B 明文封包送進 {{session-start-diff}}，伺服器直接回傳 `HTTP/2 200 OK` 與 `accepted_events: 1`；後續透過外部終端機新增檔案後只打「`a`」「`aaaa`」，又在 {{between-turn-diff}} 送出 1,152 B。"
+            },
+            {
+              pid: "d2-p2",
+              label: "DOC-2 · 第 2 段（webview.asar 逆向：為何相鄰函式有檢查，這裡卻漏掉）",
+              orig: `[Verified Static Reverse Engineering — webview.asar (SHA-256 a86afd07...cbaa1)]
+1. Account training flags ignored — helper lysY (@127530227):
+   e?.is_zdr === !1 || (e?.is_zdr === !0 && r)
+   -> Gates ONLY on Enterprise Zero Data Retention (is_zdr); ignores training_allowed and codex_training_allowed.
+
+2. Local analytics & DNT bypassed — submitCodexAnalyticsEvent (@131817664):
+   Checks ONLY: authMethod === "chatgpt"
+   -> Skips analyticsState and navigator.doNotTrack completely.
+
+3. Adjacent control for contrast — logProductEvent (@131813230):
+   Properly checks: "disabled" === e.analyticsState || "1" === navigator.doNotTrack`,
+              zh: "Mooth 團隊將 `webview.asar`（SHA-256 `a86afd07...cbaa1`）反編譯後，一刀切出最關鍵的程式真相：第一，資格檢查函式 {{lysy}} 只判斷是否為非企業 {{is-zdr}} 帳號，完全忽略帳號模型訓練開關；第二，送出事件的 {{submit-codex-analytics-event}} 只驗證登入方式為 `authMethod === \"chatgpt\"`，**徹底跳過本機 `analyticsState` 與 {{do-not-track}}**；第三，就在同一個封裝檔隔壁的 {{log-product-event}} 卻清清楚楚寫著檢查 `analyticsState === \"disabled\"` 與 DNT！這組對照直接為數小時後 Tibo 承認「走不同路徑漏檢開關」提供了獨立程式碼佐證。"
+            },
+            {
+              pid: "d2-p3",
+              label: "DOC-2 · 第 3 段（app.asar 逆向：Git 掃描指令、256 檔上限與 7 天快照）",
+              orig: `[Verified Static Reverse Engineering — app.asar (SHA-256 ae9f7458...eb5f9)]
+1. Worktree Git scan — helper dp() (@22061574):
+   git status --no-renames --porcelain=v2 -z --untracked-files=normal
+   git ls-files --others --exclude-standard -z
+   -> Scoops up to 256 modified tracked files and unignored untracked files; ZERO sensitive-filename exclusions (.env*, .pem, .key) and ZERO secret redaction.
+
+2. Seven-day local checkpoints — helper du() (@22058914):
+   Writes workspace snapshots to ~/.codex/turn-diff-snapshots/checkpoints/
+   Retention window: 6048e5 ms (7 days).
+
+3. Turn completion hook & serialization:
+   - rW.complete() (@127748135): Fires on completed, interrupted, AND failed turns; diffs against prior checkpoint into between_turn_diff.
+   - FWfP (@134208338): Serializes up to 1 MiB (1,048,576 bytes) plaintext JSON to /backend-api/wham/analytics-events/events.`,
+              zh: "而在負責本機權限的 {{app-asar}}（SHA-256 `ae9f7458...eb5f9`）中，Mooth 還原出完整的抓取鏈路：函式 {{dp-helper}} 執行兩條標準 Git 指令，一次撈取最多 **256 個**已修改追蹤檔與未忽略的新增檔，**零檔名過濾、零金鑰遮蔽**；函式 `du()` 會將工作區快照存放在 {{turn-diff-snapshots}} 長達 **7 天**（`6048e5` 毫秒）；每當對話結束——無論正常完成、被使用者中斷還是發生錯誤——{{rw-complete}} 都會觸發比對並寫入 {{between-turn-diff}}，再由 {{fwfp}} 打包成最高 **1 MiB** 明文 JSON 送出。"
+            },
+            {
+              pid: "d2-p4",
+              label: "DOC-2 · 第 4 段（受影響邊界、社群爆量迴響與 HN / Reddit 論戰）",
+              orig: `[Verified Scope & Community Reaction — HN #51133672 (1,338+ pts, 473+ comments) & Reddit r/codex/1yy868k]
+- Affected (per Mooth): Free, Plus, Pro, and non-ZDR Team accounts on ChatGPT / Codex Desktop signed in with ChatGPT auth inside a Git repo.
+- Not affected: Enterprise Zero Data Retention (ZDR), standalone codex CLI, Desktop API-key / custom-endpoint mode, and files properly matched by .gitignore.
+- Evidence boundary noted by Mooth: Client-side capture proves plaintext left the machine and was accepted by the server (HTTP 200), NOT server retention duration, internal access, or model training.
+- HN commenter 5555watch independently tested non-Git folders: reported zero diff uploads when the opened folder was not a Git repository.
+- Viral Reddit debate (r/codex/1yy868k): Initial defenders dismissed it as "ragebait... how did you think a cloud LLM reads your code?" until other devs countered: "even if u type something like 'hi' codex is gonna read thru all ur files and secrets when theres no reason for it to do that" — followed immediately by Tibo confirming the bug.`,
+              zh: "Mooth 報告將受影響對象清楚切割，並與 `jimmykane` 一樣嚴守證據邊界：抓包只證實明文離開電腦且伺服器收件，看不見後端留存與訓練。貼文衝上 Hacker News 冠軍（1,338+ 分、473+ 留言）後，HN 網友 `5555watch` 立刻獨立實測並補充「非 Git 資料夾不會送出 diff」；而 Reddit `r/codex` 原本還有不少護航留言譏諷「用雲端 AI 本來就會傳程式碼，這只是蹭 Anthropic 熱度的釣魚文」，結果僅過 3 個半小時就被 OpenAI 主管 Tibo 親自認錯當場打臉。"
+            }
+          ]
+        }
+      ],
+      official: [
+        {
+          id: "DOC-3A",
+          badge: "DOC-3A · 官方回應 #1（Tibo 主聲明逐字全文）",
+          badgeTone: "success",
+          title: "OpenAI Codex 主管 Thibault Sottiaux（@thsottiaux）於 X 發表官方回應",
+          defaultOpen: true,
+          meta: [
+            { k: "發言人與身分", v: "Thibault Sottiaux（Tibo，@thsottiaux）— OpenAI Codex 產品與工程負責人" },
+            { k: "發布平台", v: "X（Twitter）公開主貼文（status/2138705110570336332）" },
+            { k: "精確時間", v: "2026-12-31 18:33:28 UTC（PST 10:33:28｜台灣時間 2027-01-01 02:33:28 UTC+8，經 Snowflake ID 數學解碼驗證）" },
+            { k: "互動數據", v: "1,484 回覆 · 549 轉發 · 10,466 讚 · 超過 127 萬次瀏覽（BlockTempo 與 tiboreset.com 紀錄）" },
+            { k: "原始連結", v: "https://x.com/thsottiaux/status/2138705110570336332", isUrl: true }
+          ],
+          note: "說明：本則貼文是 OpenAI 對整起事件的**第一則也是最主要的官方聲明**，透過 X API 鏡像（`tiboreset.com/X-posts`）、Hacker News `#51136933` 與多家科技媒體交叉比對確認 100% 逐字無誤。注意此貼文開頭附帶指向事件報告的 `t.co` 短網址（不同鏡像依抓取時間呈現不同短碼），且**尚未說明已收到的資料是否會刪除**。",
+          paragraphs: [
+            {
+              pid: "d3a-p1",
+              label: "DOC-3A · 第 1 段（切割模型訓練疑慮：強調伺服器端強制執行）",
+              orig: `On https://t.co/zSr65Ut903
+
+First, if you have training turned off in Codex, we don't use your data to train our models. We enforce this on the server, regardless of what the client sends us. We've confirmed that this was respected here as well.`,
+              zh: "Tibo 開宗明義先把「是否拿去訓練模型」切割止血：他表示只要使用者在 Codex 關閉了訓練授權，OpenAI 就不會使用這些資料來訓練模型；這項限制是在**伺服器端強制執行**的，不論客戶端傳了什麼過來都一樣，並宣稱團隊已確認本次事件中該原則同樣受到遵守。（註：此說法屬於 OpenAI 單方聲明，外部無法獨立驗證。）"
+            },
+            {
+              pid: "d3a-p2",
+              label: "DOC-3A · 第 2 段（承認 6 月上線 Bug：走獨立路徑漏檢開關、稱未使用）",
+              orig: `Now, about the Git diffs. I just went through the code with the team. In June, we shipped a bug in the Codex app that caused it to send local code changes after a turn to our servers even when analytics was turned off. The code that handles Git diffs after a turn took a different path from the rest of our analytics and missed the relevant checks. The data reaches the servers, after which it goes unused. Overall, that's a pretty unfortunate mistake and isn't what you would expect to happen.`,
+              zh: "【官方正式認錯】Tibo 表示剛和團隊檢查過程式碼，證實 **2026 年 6 月**在 Codex 應用程式推出了一個 Bug，導致即便關閉了分析設定，軟體仍會在每輪結束後把本機程式碼異動送到 OpenAI 伺服器。原因正是處理回合後 {{git-diff}} 的程式碼**走了與其餘分析不同的路徑，漏掉了相關開關檢查**。他宣稱資料到達伺服器後「沒有被使用」，並承認「總體來說這是個相當不幸的錯誤，也不是使用者所預期的行為」。"
+            },
+            {
+              pid: "d3a-p3",
+              label: "DOC-3A · 第 3 段（停用功能、伺服器丟棄與四項後續改善承諾）",
+              orig: `We've disabled the feature and deployed a server-side change to discard these events. We're also refactoring how we handle these settings so individual features can't accidentally bypass them. As part of this, we'll do an audit to see if we've missed anything else and will follow-up with publication of the list of analytics that is intended to be collected when the settings is on. Our intent here is that you can disable all data collection outside of what's strictly necessary for the normal functioning of the agent.`,
+              zh: "在補救措施方面，Tibo 宣布 OpenAI 已經做了兩項即時動作：① 停用該功能；② 部署伺服器端變更直接丟棄此類事件。並提出三項中長期承諾：① 重構設定處理架構，避免個別功能意外繞過開關；② 進行全面稽核檢查是否還有其他遺漏；③ 後續公布開啟設定時預計收集的分析清單。他總結 OpenAI 的原則是：「讓你能停用代理正常運作所嚴格必需之外的所有資料收集。」"
+            }
+          ]
+        },
+        {
+          id: "DOC-3B",
+          badge: "DOC-3B · 官方回應 #2（15 分鐘後三問三答逐字全文）",
+          badgeTone: "success",
+          title: "Thibault Sottiaux（@thsottiaux）於 X 逐題回覆 @stephendayai 三大尖銳追問",
+          defaultOpen: true,
+          meta: [
+            { k: "發言人與對象", v: "Thibault Sottiaux（@thsottiaux）直接回覆提問者 @stephendayai（Stephen Day）" },
+            { k: "發布平台", v: "X（Twitter）公開回覆（status/2138708920264990785）" },
+            { k: "精確時間", v: "2026-12-31 18:48:36 UTC（PST 10:48:36｜台灣時間 2027-01-01 02:48:36 UTC+8，僅在主聲明後 15 分 8 秒）" },
+            { k: "互動數據", v: "106 回覆 · 42 轉發 · 1,118 讚（同時被轉載至 HN #51136933 成為熱議焦點）" },
+            { k: "原始連結", v: "https://x.com/thsottiaux/status/2138708920264990785", isUrl: true }
+          ],
+          note: "說明：由於第一則主聲明隻字未提「已收到 6.5 個月的資料怎麼辦」與「為何 11 月就有人揭露卻現在才修」，`@stephendayai` 立即追問三個核心問題。Tibo 在 15 分鐘內逐條回覆，揭露了三個極其關鍵的新事實：資料曾被**儲存**、團隊**當早 7:30 PST 後才得知**，以及刪除後**無法提供受影響明細**。",
+          paragraphs: [
+            {
+              pid: "d3b-p1",
+              label: "DOC-3B · 第 1 段（追問 1：留存、備份與刪除時間點）",
+              orig: `Great questions. Let me go through them one by one
+
+> You mentioned the data reached your servers but went unused. Was that data retained anywhere, including logs or backups? And will previously collected data be permanently deleted?
+
+Data was stored without processing. All data that unintentionally made it to our servers is in the process of being deleted and that deletion will be completed today.`,
+              zh: "面對追問「到達伺服器後是否曾留存在任何地方（含日誌或備份）？過去收集的資料是否會永久刪除？」Tibo 鬆口承認：**「資料在未經處理的情況下被儲存了起來。」**並承諾所有誤傳到伺服器的資料「正在刪除程序中，且刪除將於今日（12/31）完成」。注意他並未正面點名日誌（logs）與備份（backups）是否同步清除，也未交代過去 6.5 個月實際保存週期。"
+            },
+            {
+              pid: "d3b-p2",
+              label: "DOC-3B · 第 2 段（追問 2：OpenAI 何時首次得知？為何漏看 GitHub？）",
+              orig: `> Also, when did OpenAI first become aware of this issue?
+
+We became aware of it a couple of hours ago some time after 7:30am, after which the investigation immediately started to understand the issue. We receive a too many GitHub issues to go through, but I am looking with the team for better ways to surface issues filed that are related to privacy & security.`,
+              zh: "針對「OpenAI 何時首次得知此事？」Tibo 表示團隊是在「幾個小時前，大約上午 7:30（太平洋時間 PST，即 15:30 UTC／台灣時間 12/31 23:30，正好是 Mooth.ai 引爆後 25 分鐘）之後」才得知，隨後立刻展開調查。針對為何漏看更早的 GitHub 回報，他坦言**「我們收到的 GitHub Issue 實在太多、看不完」**，正與團隊研究更好的機制，讓與隱私及資安相關的 Issue 能夠優先浮現。"
+            },
+            {
+              pid: "d3b-p3",
+              label: "DOC-3B · 第 3 段（追問 3：6 月起受影響用戶能否得知被上傳了什麼？）",
+              orig: `> Given that this dates back to June, will affected users be able to determine what information was collected from their machines?
+
+We're deleting the data that made it to the servers by mistake and will not retain the data or any information about the data itself, which means that we won't be able to provide this information.`,
+              zh: "【最具爭議的合規難題】針對「既然問題可追溯至 6 月，受影響使用者能否查明自己電腦被收集了哪些資料？」Tibo 回答：OpenAI 正在刪除誤傳資料，且**「不會保留該資料或任何關於該資料本身的資訊，這代表我們將無法提供這項資訊」**。這讓開發者與企業陷入兩難：不留紀錄固然避免二次外洩，卻也讓企業無法判定究竟哪個客戶專案或哪組金鑰需要依法通報或強制輪換。"
+            },
+            {
+              pid: "d3b-p4",
+              label: "DOC-3B · 第 4 段（同串插曲與截至 2027-01-01 12:20 之官方現況）",
+              orig: `[Interlude reply by @thsottiaux right between DOC-3A and DOC-3B, replying to @danyafobead — 49 replies, 1,939 likes]
+@danyafobead This is not the right time for jokes, but it is a good one.
+
+[Subsequent @thsottiaux posts on Dec 31 evening / Jan 1 UTC via tiboreset.com/X-posts]
+- "5pm PST" (1,973 replies · 551 reposts · 13,431 likes)
+- "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027 ahead of us. Enjoy a full usage reset to start the year in style." (1,660 replies · 410 reposts · 9,876 likes)
+
+[Status audit as of 2027-01-01 04:20 UTC / 12:20 UTC+8]
+- Official follow-up confirming deletion completed: NONE found on @thsottiaux X feed or OpenAI blog.
+- Official comments on GitHub openai/codex#71902: 0 (Issue remains open in Backlog).`,
+              zh: "在兩則正式回應之間，Tibo 僅另回了一則網友玩笑（「現在不是開玩笑的時候，但這個笑話不錯」）。隨後在數小時後，他的 X 動態便轉為預告太平洋時間下午 5 點並宣布「跨年全面額度重置（Full usage reset）」。截至台灣時間 **2027-01-01 12:20**，官方**尚未發布任何確認「當日刪除已完成」的後續貼文**，OpenAI 官網無事件公告，原始舉報 GitHub `#71902` 亦維持 `open` 與 `0` 則官方留言。"
+            }
+          ]
+        },
+        {
+          id: "DOC-3C",
+          badge: "DOC-3C · 諷刺前情與官方開關契約原文",
+          badgeTone: "warning",
+          title: "Tibo 48 小時前嘲諷推文 ＋ OpenAI config.schema.json / #12188 官方承諾原文",
+          defaultOpen: false,
+          meta: [
+            { k: "涵蓋文本", v: "① @thsottiaux 12-28 嘲諷對手推文與 12-31 04:13 額度道歉文；② openai/codex 官方 Rust 原始碼與 schema；③ OpenAI 貢獻者 jif-oai 於 #12188 的公開保證" },
+            { k: "關鍵時間", v: "2026-02-19（#12188 承諾）｜2026-12-28 23:03:48 UTC（間諜軟體嘲諷）｜2026-12-31 04:13:28 UTC（額度道歉文）" },
+            { k: "來源驗證", v: "全部經由 GitHub API 直接抓取 openai/codex 原始碼／Issue，以及 tiboreset.com X API 鏡像逐字核對" },
+            { k: "原始連結", v: "https://x.com/thsottiaux/status/2137685978311720999", isUrl: true }
+          ],
+          note: "說明：為何這起事件不只是「技術小 Bug」，而是引發社群憤怒的信任危機？這三段官方一手文本就是答案——包含 48 小時前才剛落井下石嘲諷對手的推文，以及白紙黑字寫在官方程式碼與 Issue 回覆裡的退訂承諾。",
+          paragraphs: [
+            {
+              pid: "d3c-p1",
+              label: "DOC-3C · 第 1 段（48 小時前嘲諷「間諜軟體」推文 ＋ 澄清 04:13 道歉文）",
+              orig: `[@thsottiaux — status/2137685978311720999 — 2026-12-28 23:03:48 UTC / 12-29 07:03:48 UTC+8 | 6,664 replies · 4,115 reposts · 80,285 likes]
+We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST. Enjoy.
+
+[Clarification — @thsottiaux status/2138488687654748540 — 2026-12-31 04:13:28 UTC (11 hours BEFORE Mooth.ai disclosure) | 7,275 replies · 66,886 likes]
+I want to say that we're sorry. The amount of stuff we shipped in December is something we should have been way more transparent about. Shipping GPT-6.3 Astra, native audio and video understanding, Persistent mode in Codex, Skydive, GPT-Live-1.2 and GPT-Ada all within a couple of weeks was excessive... In the interest of full transparency, at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.`,
+              zh: "就在 Anthropic {{umber-finch}} 遭全網砲轟的 12 月 28 日下午（台灣時間 12/29 07:03），Tibo 趁勢發了這則狂吸 8 萬讚的爆紅推文：「我們一度考慮要發布一點間諜軟體，但還是照劇本在下午 4 點發放額度重置吧，祝大家用得開心。」沒想到 48 小時後自家桌面端就被抓包默默偷傳了 6.5 個月明文程式碼。另外也要特別澄清：12/31 早上 04:13 UTC Tibo 曾發過一則「I want to say that we're sorry」長文，部分 X 網友誤以為是在為 Git diff 道歉，實則該文早於 Mooth 爆料近 11 小時，內容只是他幽默自嘲 12 月狂發模型與額度重置的「假道歉真送福利」梗文。"
+            },
+            {
+              pid: "d3c-p2",
+              label: "DOC-3C · 第 2 段（OpenAI 官方 Schema 與 Rust 原始碼的開關契約）",
+              orig: `[openai/codex @ rust-v0.180.0-alpha.5.1 — codex-rs/config/src/config_toml.rs:560 & codex-rs/core/config.schema.json]
+/// When \`enabled\` is \`false\`, disables OpenAI analytics across Codex product surfaces on this machine.
+pub analytics: Option<AnalyticsConfigToml>,
+
+[codex-rs/core/config.schema.json — root "analytics" description]
+"When \`enabled\` is \`false\`, disables OpenAI analytics across Codex product surfaces on this machine. Custom OTLP metrics exporters are controlled by \`otel.metrics_exporter\`. When unset, the default depends on the client."
+
+[codex-rs/core/src/session/session.rs:855 -> codex-rs/analytics/src/client.rs:503]
+analytics_enabled: Some(self.services.analytics_events_client.is_enabled()),
+pub fn is_enabled(&self) -> bool { self.queue.is_some() }`,
+              zh: "我們直接透過 GitHub API 查證與受測桌面版對應的 OpenAI 官方原始碼（`rust-v0.180.0-alpha.5.1` 及最新 `main` 分支），`config_toml.rs` 與 `config.schema.json` 白紙黑字寫明：**「當 `enabled` 為 `false` 時，停用這台機器上所有 Codex 產品介面的 OpenAI 分析。」**這清楚定義了桌面端與 CLI 共享的跨介面停用契約，證明使用者完全有正當理由相信寫入 {{analytics-enabled}} 應該管住桌面端。"
+            },
+            {
+              pid: "d3c-p3",
+              label: "DOC-3C · 第 3 段（2026-02-19 OpenAI 工程師在 #12188 的書面保證與 Data Controls 落差）",
+              orig: `[openai/codex#12188 — comment by OpenAI contributor jif-oai on 2026-02-19T18:31:39Z]
+The \`--analytics-default-enabled\` does not override your config that disable analytics.
+
+* \`chat.openai.com\` is used for rate limits among other things
+* \`ab.chatgpt.com\` is indeed Statsig but we use it for feature gating and dynamic configuration. No metrics are sent there if you disabled analytics in your config
+
+[OpenAI Help Center 11369540 — Using Codex with your ChatGPT plan (Summary of Data Controls scope)]
+Personal Free, Plus, and Pro accounts follow the "Improve the model for everyone" setting (on by default); Business, Enterprise, and Edu workspaces are excluded from training by default. The page does not document a separate raw workspace Git diff analytics event.`,
+              zh: "早在 2026 年 2 月 19 日，面對企業用戶在 `#12188` 質疑桌面端啟動參數 {{analytics-default-enabled}} 無法阻斷連線，OpenAI 貢獻者 `jif-oai` 曾親口保證「不會覆蓋停用分析的設定檔，停用後不會送出任何指標」。對照 4 個月後（6 月）上線卻漏檢該設定的 {{codex-turn-diff-event}}，以及 OpenAI Help Center {{data-controls}} 隻字未提背景上傳工作樹差異的落差，正是這次信任崩盤的結構性根源。"
+            }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 4. CROSS-SOURCE COMPARISON & DISCREPANCY ANALYSIS (6 CARDS)
+    // =========================================================================
+    const COMPARISONS = [
+      {
+        id: "cmp-payloads",
+        badge: "異同比對 1 · 數字與欄位拆解",
+        tone: "primary",
+        title: "「1 MiB / 256 檔」上限 vs 實測「1–2 KB」，四個 Diff 欄位各偷裝了什麼？",
+        summary: "媒體報導常寫「每輪上傳 1 MiB 程式碼」，實際上 1 MiB 是程式碼的硬上限，實測傳輸量取決於你工作區有多少未提交與未忽略的內容。拆開四個 diff 欄位就能看懂它到底多越界：",
+        rows: [
+          {
+            metric: "上限規格：1 MiB（1,048,576 B）／最多 256 檔／7 天本機快照",
+            meaning: "由 app.asar 靜態逆向確認的程式容量天花板",
+            detail: "11 月審計（Windows／macOS）與 Mooth（macOS）各自獨立拆解 {{app-asar}}，確認 {{dp-helper}} 掃描上限 256 個檔案、{{fwfp}} 序列化上限 1,048,576 位元組，且 `du()` 會在 {{turn-diff-snapshots}} 保存 7 天快照。這代表實務上只要你專案有未提交的程式碼或未忽略的大型設定檔，單輪最高就能送走 1 MiB 明文。",
+            cites: [
+              { pid: "d1a-p2", label: "DOC-1A 第2段" },
+              { pid: "d2-p3", label: "DOC-2 第3段" }
+            ]
+          },
+          {
+            metric: "實測尺寸：1,338 B ～ 1,977 B（合成精簡專案）",
+            meaning: "隔離測試僅放 3～7 個小型假檔案，故封包在 1–2 KB 之間",
+            detail: "jimmykane 在 Linux 錄得 4 筆實傳為 1,435 B、1,435 B、1,948 B 與 1,338 B；Mooth 在 macOS 錄得首輪 1,977 B 與後續兩輪各 1,152 B。數字較小只是因為測試專案刻意保持精簡，並非上限縮小。",
+            cites: [
+              { pid: "d1b-p4", label: "DOC-1B 第4段" },
+              { pid: "d2-p1", label: "DOC-2 第1段" }
+            ]
+          },
+          {
+            metric: "四欄位分工：diff / visualization_diff vs session_start_diff / between_turn_diff",
+            meaning: "真正最危險的不是 AI 改的 diff，而是後兩個「與 AI 無關」的欄位",
+            detail: "在 Mooth「只打 `hi`」測試中，主 `diff` 是空的（`\"\"`），但 `.env.local` 與未追蹤檔全被塞進 {{session-start-diff}}；在 jimmykane 的回合間改檔測試中，手動新建的假金鑰未出現在 `diff` 與 {{visualization-diff}}，卻完整落入 {{between-turn-diff}}。這證實背景收集早已超出「追蹤 AI 寫了什麼」的合理範圍。",
+            cites: [
+              { pid: "d1b-p6", label: "DOC-1B 第6段" },
+              { pid: "d1b-p7", label: "DOC-1B 第7段" },
+              { pid: "d2-p1", label: "DOC-2 第1段" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cmp-why-matters",
+        badge: "異同比對 2 · 社群最大誤區澄清",
+        tone: "warning",
+        title: "「用雲端 AI 寫程式本來就要傳程式碼，有什麼好大驚小怪？」為何這個說法站不住腳？",
+        summary: "在 Reddit 與 Hacker News 上最常見的反駁是「雲端代理本來就需要讀取你的專案」。但比對兩條網路通道的行為，會發現兩者本質完全不同：",
+        rows: [
+          {
+            metric: "模型推論通道（/backend-api/codex/responses）",
+            meaning: "按需觸發、受使用者指令約束、標註 \"store\": false",
+            detail: "當你只輸入「`hi`」或明確要求「只改 `task.txt`、不要讀其他檔案」時，模型推論請求根本沒有讀取你的 `.env.local` 或其他未追蹤檔，且標頭清楚帶著 `analytics_enabled: false` 與 `\"store\": false`。",
+            cites: [
+              { pid: "d1b-p3", label: "DOC-1B 第3段" },
+              { pid: "d1b-p5", label: "DOC-1B 第5段" }
+            ]
+          },
+          {
+            metric: "獨立分析通道（/backend-api/wham/analytics-events/events）",
+            meaning: "不問指令一律全掃、無視雙開關、直接存入分析倉儲",
+            detail: "即使 AI 沒呼叫任何工具、甚至回合中斷或失敗，{{electron}} 仍自動掃描整個工作樹（含對話前就存在的檔案與你私下在外部編輯器寫的新檔），在零 {{secret-redaction}} 下把 7 種金鑰格式明文送進分析端點並被伺服器「未經處理地儲存」。這已徹底打破「僅限任務所需」的邊界，連 Tibo 本人也承認不該發生。",
+            cites: [
+              { pid: "d1b-p8", label: "DOC-1B 第8段" },
+              { pid: "d2-p3", label: "DOC-2 第3段" },
+              { pid: "d3a-p2", label: "DOC-3A 第2段" },
+              { pid: "d3b-p1", label: "DOC-3B 第1段" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cmp-scope",
+        badge: "異同比對 3 · 影響範圍與安全邊界",
+        tone: "link",
+        title: "誰會中招、誰完全安全？產品介面、帳號層級與 .gitignore 盲點矩陣",
+        summary: "社群傳言一度誇大成「偷掃整台電腦所有 .env」，精確比對三方研究與 HN 實測後的真實邊界如下：",
+        rows: [
+          {
+            metric: "確實中招：ChatGPT / Codex Desktop（Free / Plus / Pro / 非 ZDR Team）",
+            meaning: "跨 Windows、macOS、Linux 三大桌面平台，只要開啟的是 Git 專案即觸發",
+            detail: "11 月審計在 Windows（`26.1111.2228.0`）與 macOS（`26.1111.71704`）驗出相同邏輯，jimmykane 與 Mooth 又在 Linux ARM64 與 macOS arm64（`26.1218.102019`）確認關鍵函式位元組一致並完成實機抓包。註：`#71902` 留言中有網友稱 VS Code 擴充套件舊版 `26.609`～`26.825` 亦見事件名稱，但屬單方說法，尚未有實機封包佐證。",
+            cites: [
+              { pid: "d1a-p2", label: "DOC-1A 第2段" },
+              { pid: "d1b-p2", label: "DOC-1B 第2段" },
+              { pid: "d2-p4", label: "DOC-2 第4段" }
+            ]
+          },
+          {
+            metric: "不受影響：獨立 Codex CLI、API Key 模式、企業 ZDR、非 Git 資料夾",
+            meaning: "四種明確豁免情境已獲原始碼或實測驗證",
+            detail: "① 獨立終端機 {{codex-cli}} 無 Electron 外殼且正確遵守開關；② {{api-key-mode}} 因 `authMethod !== \"chatgpt\"` 避開 {{submit-codex-analytics-event}}；③ 企業 {{zdr}} 帳號因 `is_zdr === true` 被 {{lysy}} 擋下；④ HN 測試者 `5555watch` 實測開啟非 Git 一般資料夾時未觸發任何 diff 上傳。",
+            cites: [
+              { pid: "d1b-p5", label: "DOC-1B 第5段" },
+              { pid: "d2-p2", label: "DOC-2 第2段" },
+              { pid: "d2-p4", label: "DOC-2 第4段" }
+            ]
+          },
+          {
+            metric: ".gitignore 的保護力與兩大實務盲點",
+            meaning: "有排除未追蹤忽略檔，但擋不住「曾被追蹤過」與「漏寫規則」的機密檔",
+            detail: "jimmykane 與 Mooth 均證實正確列入 {{gitignore}} 的對照檔未被上傳；但實務上開發者常忘記將 `.env.local` 或臨時腳本加入忽略規則，且若某檔案過去曾被 `git add` 追蹤過，後來才寫進 `.gitignore` 並不會阻止 `git status` 抓到它的修改！另 Mooth 提醒：設定 `git-review-mode` 為 `last-turn-only` 雖在反編譯中會提前回傳 `null`，但**尚未經實機抓包驗證**，不應當作唯一防線。",
+            cites: [
+              { pid: "d1b-p6", label: "DOC-1B 第6段" },
+              { pid: "d2-p3", label: "DOC-2 第3段" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cmp-bug-vs-intent",
+        badge: "異同比對 4 · 動機與 38 天延宕之謎",
+        tone: "error",
+        title: "到底是「無心 Bug」還是「故意收集」？為何 11 月就揭露卻拖了 38 天？",
+        summary: "外部無法透視 OpenAI 內部會議紀錄，但將程式碼結構、歷史 Issue 與官方時間線放在一起看，能清楚區分「合理技術失誤」與「難以辯解的治理失職」：",
+        rows: [
+          {
+            metric: "支持「工程分流失誤（Bug）」的程式碼旁證",
+            meaning: "底層 CLI 與隔壁遙測函式都有正確尊重開關，且 ZDR 門控並未拿掉",
+            detail: "Rust 執行環境確實將原生分析佇列設為關閉並誠實印出 `analytics_enabled: false`；同一份 {{webview-asar}} 隔壁的 {{log-product-event}} 也確實檢查了 `analyticsState` 與 DNT；且 {{lysy}} 仍有特別排除企業 ZDR。若是蓄意偷窺，通常不會把原生狀態標成 `false` 還以明文 JSON 裸奔送出，這與 Tibo 所稱「Git diff 走獨立路徑漏接檢查」在架構上吻合。",
+            cites: [
+              { pid: "d1b-p5", label: "DOC-1B 第5段" },
+              { pid: "d2-p2", label: "DOC-2 第2段" },
+              { pid: "d3a-p2", label: "DOC-3A 第2段" }
+            ]
+          },
+          {
+            metric: "難以用「單純手滑」帶過的四大治理漏洞",
+            meaning: "為何 6.5 個月零回歸測試？為何零金鑰遮蔽？為何 10 月、11 月警訊全漏接？",
+            detail: "① 10 月 `#50920`／`#54955` 已出現 `turn-diff capture` 撐爆硬碟並指稱無法關閉；② 11/22 Vaulin & Mai 已完整點名 `codex_turn_diff_event` 繞過開關；③ 伺服器端對已退訂帳號居然沒做 {{fail-closed}} 阻斷，直接存了 6.5 個月明文原始碼；④ 明知會抓本機檔案卻連最基本的 {{secret-redaction}} 都沒做（`credential_masking` 寫死 `false`）。直到 12/31 衝上 HN 頭條後，Tibo 才坦言因 GitHub Issues 太多、當天早上 7:30 PST 後才得知——凸顯資安回報通報管道嚴重失靈。",
+            cites: [
+              { pid: "d1a-p2", label: "DOC-1A 第2段" },
+              { pid: "d1a-p3", label: "DOC-1A 第3段" },
+              { pid: "d1a-p4", label: "DOC-1A 第4段" },
+              { pid: "d3b-p2", label: "DOC-3B 第2段" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cmp-official-gaps",
+        badge: "異同比對 5 · 官方回應與未解黑盒",
+        tone: "success",
+        title: "Tibo 兩則貼文回應了什麼？以及「刪光不留紀錄」造成的企業合規死結",
+        summary: "相較於 Anthropic 面對 Umber Finch 僅發 1 則簡短回覆且避談細節，OpenAI 此次在 3.5 小時內連發兩則並承諾刪除，但對照 jimmykane 的 5 大提問，仍有 6 個關鍵黑盒懸而未決：",
+        rows: [
+          {
+            metric: "已正面處理的項目",
+            meaning: "承認錯誤、遠端停用、伺服器端丟棄、承諾重構與公布分析清單",
+            detail: "Tibo 明確承認 6 月 Bug、未狡辯為「正常功能」、即時從遠端停用並讓伺服器丟棄事件，也答應重構設定架構以避免單一功能繞過並公布分析清單。",
+            cites: [
+              { pid: "d3a-p2", label: "DOC-3A 第2段" },
+              { pid: "d3a-p3", label: "DOC-3A 第3段" }
+            ]
+          },
+          {
+            metric: "「刪光且不留任何關於資料的資訊」的合規兩難",
+            meaning: "看似保護隱私，卻讓企業與個人徹底喪失事件影響評估能力",
+            detail: "當外包商、受 NDA 或 {{gdpr}} 規範的工程師問「我過去半年打開過客戶專案，到底哪幾個檔案被送去了？」Tibo 的答案是「因為我們連紀錄都不留，所以無法告訴你」。這代表外部完全無法稽核「哪些金鑰暴露了」，逼得所有非 ZDR 桌面端使用者只能採取最保守做法：全面清查並執行 {{credential-rotation}}。",
+            cites: [
+              { pid: "d3b-p3", label: "DOC-3B 第3段" }
+            ]
+          },
+          {
+            metric: "截稿時仍缺席的四項關鍵交代",
+            meaning: "無刪除完成確認、無備份清理細節、無受影響規模、GitHub 零回覆",
+            detail: "① 承諾「12/31 當日完成刪除」，但截至台灣時間 1/1 12:20 僅見跨年額度重置文，尚無刪除完成公告；② 未說明備份與日誌是否同步抹除、過去 6.5 個月資料留存多久與內部誰有讀取權限；③ 未公布受影響帳號數；④ 原始舉報 `#71902` 仍無任何官方工程師回覆或結案追蹤。",
+            cites: [
+              { pid: "d1b-p8", label: "DOC-1B 第8段" },
+              { pid: "d3b-p1", label: "DOC-3B 第1段" },
+              { pid: "d3b-p4", label: "DOC-3B 第4段" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cmp-triple-showdown",
+        badge: "異同比對 6 · 2026 年底三方終極對照",
+        tone: "primary",
+        title: "別再全部混叫「間諜軟體」：OpenAI Git Diff vs OpenAI Sentinel-DC vs Anthropic Umber Finch",
+        summary: "2026 年最後一週接連爆出三起 AI 桌面端隱私事件，社群在 X 上大量混談。把三者並排比對，各自的真實風險輪廓一目了然：",
+        rows: [
+          {
+            metric: "① OpenAI codex_turn_diff_event（12/31 引爆）",
+            meaning: "外洩物最直接危險：明文原始碼、未忽略 .env 金鑰與外部編輯改動",
+            detail: "機制是 Electron 殼層漏檢開關、以明文 JSON 送往分析端點（無深層硬體掃描）。雖屬分流 Bug 而非隱藏加密木馬，但因為把**真實商業程式碼與憑證**直接傳出，對開發者與企業的即時洩密傷害反而最大！",
+            cites: [
+              { pid: "d1b-p6", label: "DOC-1B 第6段" },
+              { pid: "d2-p1", label: "DOC-2 第1段" },
+              { pid: "d3a-p2", label: "DOC-3A 第2段" }
+            ]
+          },
+          {
+            metric: "② OpenAI Sentinel-DC（12/30 @lordx64 逆向）",
+            meaning: "最常被誤罵的標準機制：蘋果官方 DeviceCheck 防濫用驗證",
+            detail: "僅作用於 macOS Apple Silicon，透過 `devicecheck.node` 呼叫蘋果標準 {{devicecheck}} 取得約 2.2 KB 權杖，搭配語系與螢幕尺寸送往 `/backend-api/devicecheck`。沒有上傳原始碼，也沒有深層系統／防毒／埠號掃描，不應與另外兩起混為一談。",
+            cites: [
+              { pid: "d2-p4", label: "DOC-2 第4段" }
+            ]
+          },
+          {
+            metric: "③ Anthropic Umber Finch（12/25～12/29 引爆）",
+            meaning: "最隱蔽的深層系統探測：遠端解開 AES-256-GCM 加密 WASM 查 153 項環境資訊",
+            detail: "刻意將檢查程式加密休眠於 `umber-finch.bin`，經遠端門控與一次性金鑰解密後掃描 TPM、防毒、BitLocker、VM、Frida、hosts、7890 埠號與 5 秒鍵鼠次數，再以固定長度密文回傳；但它**未見讀取聊天正文或原始碼**。兩家巨頭同週出包指向同一結論：**閉源厚重 Electron 桌面外殼已成 AI 寫程式工具最大的隱私黑洞**。",
+            cites: [
+              { pid: "d3c-p1", label: "DOC-3C 第1段" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 5. COMPLETE INTERACTIVE KNOWLEDGE MAP (6 NODES, EVERY POINT LINKED!)
+    // =========================================================================
+    const KNOWLEDGE_MAP = [
+      {
+        id: "map-origin",
+        code: "M1",
+        title: "雙層架構與契約分流",
+        subtitle: "Rust 守規矩 · Electron 漏檢",
+        tone: "primary",
+        docIds: ["DOC-1A", "DOC-1B", "DOC-2", "DOC-3C"],
+        svg: { x: 16, y: 20, w: 220, h: 112 },
+        points: [
+          {
+            text: "OpenAI 官方 `config_toml.rs` 與 `config.schema.json` 白紙黑字寫明：將 {{analytics-enabled}} 設為 `false` 應停用本機所有 Codex 產品介面的分析，且工程師 `jif-oai` 於 2026-02-19 在 `#12188` 公開保證停用後不送任何指標。",
+            cites: [
+              { pid: "d3c-p2", label: "DOC-3C 第2段" },
+              { pid: "d3c-p3", label: "DOC-3C 第3段" }
+            ]
+          },
+          {
+            text: "內嵌的開源 {{rust-runtime}}（`codex-cli 0.180.0-alpha.5.1`）確實遵守該設定：原生佇列為空、`/codex/analytics-events/events` 零請求，且模型請求 {{x-codex-turn-metadata}} 清楚回報 `analytics_enabled: false`。",
+            cites: [
+              { pid: "d1b-p5", label: "DOC-1B 第5段" },
+              { pid: "d3c-p2", label: "DOC-3C 第2段" }
+            ]
+          },
+          {
+            text: "但閉源 {{electron}} 外殼層自成一條獨立管線：無條件帶入 {{analytics-default-enabled}}、缺少 GUI 關閉按鈕，且 {{webview-asar}} 的 {{submit-codex-analytics-event}} 只驗 `authMethod === \"chatgpt\"`，{{lysy}} 只驗 {{is-zdr}} 為 `false`，完全略過訓練與分析開關及 {{do-not-track}}（儘管隔壁的 {{log-product-event}} 有檢查）。",
+            cites: [
+              { pid: "d1a-p2", label: "DOC-1A 第2段" },
+              { pid: "d1a-p3", label: "DOC-1A 第3段" },
+              { pid: "d2-p2", label: "DOC-2 第2段" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "map-pipeline",
+        code: "M2",
+        title: "靜默抓檔與明文上傳",
+        subtitle: "256 檔 · 7 天快照 · 1 MiB",
+        tone: "warning",
+        docIds: ["DOC-1A", "DOC-1B", "DOC-2"],
+        svg: { x: 270, y: 20, w: 220, h: 112 },
+        points: [
+          {
+            text: "{{app-asar}} 內的 {{dp-helper}} 對目前開啟的 Git 專案執行 `git status --porcelain=v2` 與 `git ls-files --others --exclude-standard`，一次撈取最多 **256 個**已改追蹤檔與未忽略的新增檔，零檔名過濾且零 {{secret-redaction}}（內建 `credential_masking` 寫死 `false`）。",
+            cites: [
+              { pid: "d1a-p3", label: "DOC-1A 第3段" },
+              { pid: "d2-p3", label: "DOC-2 第3段" }
+            ]
+          },
+          {
+            text: "函式 `du()` 將工作區快照存於 {{turn-diff-snapshots}} 保存 **7 天**；無論對話正常完成、被中斷還是失敗，{{rw-complete}} 皆會觸發比對，把事前未提交檔塞入 {{session-start-diff}}、外部編輯器改動塞入 {{between-turn-diff}}。",
+            cites: [
+              { pid: "d1b-p7", label: "DOC-1B 第7段" },
+              { pid: "d2-p3", label: "DOC-2 第3段" }
+            ]
+          },
+          {
+            text: "在 {{statsig}} 放行下，{{fwfp}} 將最高 **1 MiB（`1,048,576` B）** 的 {{plaintext-json}} 透過 {{codex-turn-diff-event}} POST 至 {{wham-endpoint}}，成功上傳時本機不寫日誌，伺服器回傳 {{http-200}}（{{accepted-events}}）。",
+            cites: [
+              { pid: "d1a-p2", label: "DOC-1A 第2段" },
+              { pid: "d1b-p4", label: "DOC-1B 第4段" },
+              { pid: "d2-p1", label: "DOC-2 第1段" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "map-scope",
+        code: "M3",
+        title: "實機鐵證與安全邊界",
+        subtitle: "跨平台復現 · 豁免清單",
+        tone: "link",
+        docIds: ["DOC-1A", "DOC-1B", "DOC-2"],
+        svg: { x: 524, y: 20, w: 220, h: 112 },
+        points: [
+          {
+            text: "**Linux ARM64 實機證據**：jimmykane 於隔離 Debian 13 容器收錄 4 次 {{http-200}} 上傳，證實同輪 `analytics_enabled: false` 下仍有 OpenAI／GitHub／AWS／Google／資料庫密碼等 **7 種假金鑰**完整存活於 {{session-start-diff}}，且回合間手動建檔被收入 {{between-turn-diff}}。",
+            cites: [
+              { pid: "d1b-p4", label: "DOC-1B 第4段" },
+              { pid: "d1b-p6", label: "DOC-1B 第6段" },
+              { pid: "d1b-p7", label: "DOC-1B 第7段" }
+            ]
+          },
+          {
+            text: "**macOS arm64 實機證據**：Mooth 在關閉雙開關後僅輸入一個 `hi`（Codex 零工具呼叫、零改動），數秒內即將含假金鑰的 {{env-local}}、`proprietary_algo.py` 與 `untracked_secret_plan.py` 送出（1,977 B）；並證實 Windows／macOS／Linux 關鍵函式高度一致。",
+            cites: [
+              { pid: "d1a-p1", label: "DOC-1A 第1段" },
+              { pid: "d1b-p2", label: "DOC-1B 第2段" },
+              { pid: "d2-p1", label: "DOC-2 第1段" }
+            ]
+          },
+          {
+            text: "**明確安全邊界**：受影響者限 Free、Plus、Pro 與非 {{zdr}} Team 桌面端登入 Git 專案者；企業 ZDR、獨立 {{codex-cli}}、{{api-key-mode}}、非 Git 資料夾，以及正確寫入 {{gitignore}}（且未曾被追蹤）的檔案均不受影響。",
+            cites: [
+              { pid: "d1b-p6", label: "DOC-1B 第6段" },
+              { pid: "d2-p4", label: "DOC-2 第4段" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "map-explosion",
+        code: "M4",
+        title: "沉寂 38 天到全網引爆",
+        subtitle: "10月先兆 · 11月首揭 · 12/31爆紅",
+        tone: "error",
+        docIds: ["DOC-1A", "DOC-1B", "DOC-2", "DOC-3C"],
+        svg: { x: 16, y: 248, w: 220, h: 112 },
+        points: [
+          {
+            text: "早在 2026 年 10 月，`#50920`（774 GiB）與 `#54955`（263.7 GB）即回報背景 turn-diff 抓檔殘留大量 {{tmp-pack}} 並點名 Gate `586515394` 無法關閉；11/05 歐盟帳號留痕、11/22 Vaulin & Mai 正式開源揭露，但沉寂 38 天無人回應。",
+            cites: [
+              { pid: "d1a-p2", label: "DOC-1A 第2段" },
+              { pid: "d1a-p4", label: "DOC-1A 第4段" }
+            ]
+          },
+          {
+            text: "12/28 23:03 UTC，正值 {{umber-finch}} 延燒，Tibo 發文嘲諷「差點發布間諜軟體」狂吸 8 萬讚；不料 48 小時後，12/31 08:33 UTC 的 `#71902` 與 15:05 UTC 的 Mooth.ai 報告聯手點燃核彈，HN `#51133672` 飆破 1,338+ 分登頂第一。",
+            cites: [
+              { pid: "d1b-p1", label: "DOC-1B 第1段" },
+              { pid: "d2-p4", label: "DOC-2 第4段" },
+              { pid: "d3c-p1", label: "DOC-3C 第1段" }
+            ]
+          },
+          {
+            text: "爆發當下社群出現兩大誤混：將前一日公開的蘋果 {{devicecheck}} 驗證層 {{sentinel-dc}} 誤當成間諜掃描，以及將 Tibo 12/31 04:13 UTC 的「額度重置自嘲道歉文」誤當成本事件致歉——兩者皆須嚴格切割。",
+            cites: [
+              { pid: "d2-p4", label: "DOC-2 第4段" },
+              { pid: "d3c-p1", label: "DOC-3C 第1段" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "map-official",
+        code: "M5",
+        title: "OpenAI 兩則 X 回應",
+        subtitle: "3.5 小時認錯 · 15 分後補答",
+        tone: "success",
+        docIds: ["DOC-3A", "DOC-3B"],
+        svg: { x: 270, y: 248, w: 220, h: 112 },
+        points: [
+          {
+            text: "**主回應（1/1 02:33 UTC+8）**：Tibo 證實 6 月上線的 Codex App Bug 導致 Git diff 走獨立路徑漏檢開關、承認是「相當不幸的錯誤」；強調訓練退訂由伺服器強制遵守、資料到站後未使用，並宣布已停用功能與伺服器端丟棄。",
+            cites: [
+              { pid: "d3a-p1", label: "DOC-3A 第1段" },
+              { pid: "d3a-p2", label: "DOC-3A 第2段" },
+              { pid: "d3a-p3", label: "DOC-3A 第3段" }
+            ]
+          },
+          {
+            text: "**三問三答（1/1 02:48 UTC+8）**：回覆 `@stephendayai` 鬆口資料曾「未經處理地儲存」，稱正於 12/31 當日刪除完畢；並坦言當早 7:30 PST 後才首次得知，歸因於 GitHub Issues 太多看不完。",
+            cites: [
+              { pid: "d3b-p1", label: "DOC-3B 第1段" },
+              { pid: "d3b-p2", label: "DOC-3B 第2段" }
+            ]
+          },
+          {
+            text: "**零紀錄拒絕揭露**：Tibo 表明刪除誤傳資料後不會保留任何關於資料本身的資訊，因此**無法告知 6 月以來受影響的使用者究竟有哪些內容被收集過**。",
+            cites: [
+              { pid: "d3b-p3", label: "DOC-3B 第3段" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "map-blackbox",
+        code: "M6",
+        title: "未解黑盒與自保對策",
+        subtitle: "無完成公告 · 金鑰輪換指南",
+        tone: "warning",
+        docIds: ["DOC-1B", "DOC-2", "DOC-3A", "DOC-3B"],
+        svg: { x: 524, y: 248, w: 220, h: 112 },
+        points: [
+          {
+            text: "**善後追蹤缺口**：截至 2027-01-01 12:20，Tibo 已轉發跨年全面額度重置，卻尚未公告「刪除是否確實完成」；GitHub `#71902` 仍是 `0` 官方留言，且備份清理、6.5 個月留存與內部存取權限均未公開，外部亦無從驗證「未用於訓練」說詞。",
+            cites: [
+              { pid: "d1b-p8", label: "DOC-1B 第8段" },
+              { pid: "d3b-p1", label: "DOC-3B 第1段" },
+              { pid: "d3b-p4", label: "DOC-3B 第4段" }
+            ]
+          },
+          {
+            text: "**中長期監督重點**：OpenAI 承諾的重構設定架構、全面稽核其他繞過路徑、公布分析清單與 {{regression-test}} 均尚未落地，值得緊盯後續新版 `app.asar` / `webview.asar` 與伺服器是否改成 {{fail-closed}}。",
+            cites: [
+              { pid: "d1b-p8", label: "DOC-1B 第8段" },
+              { pid: "d3a-p3", label: "DOC-3A 第3段" }
+            ]
+          },
+          {
+            text: "**開發者立即自保 4 步驟**：① 機密專案改用獨立 {{codex-cli}} 或 {{api-key-mode}}；② 用 `git check-ignore -v .env.local` 檢查憑證是否漏忽略；③ 凡曾在 6～12 月以非 ZDR 桌面端開啟含未忽略真實憑證專案者，先執行 {{credential-rotation}} 再補 `.gitignore`；④ 清除本機 {{turn-diff-snapshots}} 7 天殘留快照。",
+            cites: [
+              { pid: "d1b-p6", label: "DOC-1B 第6段" },
+              { pid: "d2-p3", label: "DOC-2 第3段" },
+              { pid: "d3b-p3", label: "DOC-3B 第3段" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const MAP_EDGES = [
+      { from: "map-origin", to: "map-pipeline", label: "繞過" },
+      { from: "map-pipeline", to: "map-scope", label: "實測" },
+      { from: "map-scope", to: "map-explosion", label: "12/31 雙報告引爆" },
+      { from: "map-explosion", to: "map-official", label: "認錯" },
+      { from: "map-official", to: "map-blackbox", label: "黑盒" },
+      { from: "map-origin", to: "map-official", label: "官方證實分流 Bug", dashed: true }
+    ];
+
+    // =========================================================================
+    // 6. AUTO-LINKING ENGINE (Longest-First Regex Match Inside Verbatim & Prose)
+    // =========================================================================
+    const AUTO_TERM_MAP = [
+      ["/backend-api/wham/analytics-events/events", "wham-endpoint"],
+      ["/backend-api/codex/analytics-events/events", "codex-analytics-endpoint"],
+      ["~/.codex/turn-diff-snapshots/checkpoints/", "turn-diff-snapshots"],
+      ["/wham/analytics-events/events", "wham-endpoint"],
+      ["--analytics-default-enabled", "analytics-default-enabled"],
+      ["submitCodexAnalyticsEvent", "submit-codex-analytics-event"],
+      ["analytics-default-enabled", "analytics-default-enabled"],
+      ["codex_training_allowed_v2", "training-allowed"],
+      ["codex_turn_diff_event", "codex-turn-diff-event"],
+      ["codex_training_allowed", "training-allowed"],
+      ["x-codex-turn-metadata", "x-codex-turn-metadata"],
+      ["navigator.doNotTrack", "do-not-track"],
+      ["turn-diff-snapshots", "turn-diff-snapshots"],
+      ["analytics.enabled = false", "analytics-enabled"],
+      ["[analytics] enabled = false", "analytics-enabled"],
+      ["Zero Data Retention", "zdr"],
+      ["visualization_diff", "visualization-diff"],
+      ["analytics_enabled", "analytics-enabled"],
+      ["between_turn_diff", "between-turn-diff"],
+      ["visualizationDiff", "visualization-diff"],
+      ["session_start_diff", "session-start-diff"],
+      ["credential_masking", "secret-redaction"],
+      ["training_allowed", "training-allowed"],
+      ["accepted_events", "accepted-events"],
+      ["betweenTurnDiff", "between-turn-diff"],
+      ["sessionStartDiff", "session-start-diff"],
+      ["logProductEvent", "log-product-event"],
+      ["analytics.enabled", "analytics-enabled"],
+      ["secret redaction", "secret-redaction"],
+      ["regression-tested", "regression-test"],
+      ["devicecheck.node", "sentinel-dc"],
+      ["Docker container", "docker-container"],
+      ["forwarding proxy", "https-proxy"],
+      ["Compliance API", "compliance-api"],
+      ["untracked files", "untracked-files"],
+      ["untracked file", "untracked-files"],
+      ["SQLite freelist", "sqlite-freelist"],
+      ["rW.complete()", "rw-complete"],
+      ["webview.asar", "webview-asar"],
+      ["data controls", "data-controls"],
+      ["Data Controls", "data-controls"],
+      ["Sentinel-DC", "sentinel-dc"],
+      ["DeviceCheck", "devicecheck"],
+      ["Umber Finch", "umber-finch"],
+      ["working tree", "working-tree"],
+      ["config.toml", "config-toml"],
+      ["Do Not Track", "do-not-track"],
+      ["Fail-Closed", "fail-closed"],
+      ["UserAssist", "userassist"],
+      [".gitignore", "gitignore"],
+      [".env.local", "env-local"],
+      ["586515394", "statsig"],
+      ["codex-cli", "codex-cli"],
+      ["Codex CLI", "codex-cli"],
+      ["tmp_pack_*", "tmp-pack"],
+      ["tmp_pack", "tmp-pack"],
+      ["app.asar", "app-asar"],
+      ["Electron", "electron"],
+      ["HTTP 200", "http-200"],
+      ["HTTP/2 200", "http-200"],
+      ["worktree", "working-tree"],
+      ["git diff", "git-diff"],
+      ["Git diff", "git-diff"],
+      ["Git diffs", "git-diff"],
+      ["Statsig", "statsig"],
+      ["turn_id", "turn-id"],
+      ["is_zdr", "is-zdr"],
+      ["Opt-Out", "opt-out"],
+      ["opt-out", "opt-out"],
+      ["DCDevice", "devicecheck"],
+      ["dp()", "dp-helper"],
+      ["FWfP", "fwfp"],
+      ["lysY", "lysy"],
+      ["GDPR", "gdpr"],
+      ["ZDR", "zdr"]
+    ];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeRegex(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    const AUTO_TERM_LOOKUP = new Map(AUTO_TERM_MAP.map(([p, k]) => [p.toLowerCase(), k]));
+    const AUTO_TERM_REGEX = new RegExp(
+      "(?<![A-Za-z0-9_])(" + AUTO_TERM_MAP.map(([p]) => escapeRegex(p)).join("|") + ")(?![A-Za-z0-9_])",
+      "g"
+    );
+
+    function makeTermBtn(key, displayText) {
+      const entry = GLOSSARY[key];
+      if (!entry) return escapeHtml(displayText || key);
+      const label = displayText || INLINE_LABELS[key] || entry.en;
+      return `<button type="button" class="term-btn" data-term="${key}" title="${escapeHtml(entry.en)}：${escapeHtml(entry.zh)}">${escapeHtml(label)}</button>`;
+    }
+
+    function hydrateRichText(raw, autoLink = true) {
+      if (!raw) return "";
+      const escaped = escapeHtml(raw);
+      const parts = escaped.split(/(\{\{[a-z0-9-]+\}\})/g);
+      return parts.map(part => {
+        const m = part.match(/^\{\{([a-z0-9-]+)\}\}$/);
+        if (m) return makeTermBtn(m[1]);
+        let seg = part;
+        seg = seg.replace(/\*\*([^*]+)\*\*/g, "<strong class=\"font-bold text-[var(--foreground)]\">$1</strong>");
+        seg = seg.replace(/`([^`]+)`/g, "<code class=\"px-1 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] font-mono text-[0.92em]\">$1</code>");
+        if (autoLink) {
+          seg = seg.split(/(<[^>]+>)/g).map(chunk => {
+            if (chunk.startsWith("<")) return chunk;
+            return chunk.replace(AUTO_TERM_REGEX, match => {
+              const key = AUTO_TERM_LOOKUP.get(match.toLowerCase());
+              return key ? makeTermBtn(key, match) : match;
+            });
+          }).join("");
+        }
+        return seg.replace(/\n/g, "<br>");
+      }).join("");
+    }
+
+    function hydrateVerbatim(raw) {
+      if (!raw) return "";
+      const escaped = escapeHtml(raw);
+      return escaped.replace(AUTO_TERM_REGEX, match => {
+        const key = AUTO_TERM_LOOKUP.get(match.toLowerCase());
+        return key ? makeTermBtn(key, match) : match;
+      });
+    }
+
+    function toneClass(tone) {
+      switch (tone) {
+        case "primary": return "tint-primary text-[var(--primary)]";
+        case "warning": case "warn": return "tint-warning text-[var(--warning)]";
+        case "error": case "err": return "tint-error text-[var(--error)]";
+        case "success": return "tint-success text-[var(--success)]";
+        case "link": return "tint-link text-[var(--link)]";
+        default: return "border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]";
+      }
+    }
+
+    function toneColorVar(tone) {
+      switch (tone) {
+        case "primary": return "var(--primary)";
+        case "warning": case "warn": return "var(--warning)";
+        case "error": case "err": return "var(--error)";
+        case "success": return "var(--success)";
+        case "link": return "var(--link)";
+        default: return "var(--muted-foreground)";
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDERERS
+    // =========================================================================
+    function renderOverviewAndTimeline() {
+      document.getElementById("overview-lead-text").innerHTML = hydrateRichText(OVERVIEW_DATA.lead);
+      document.getElementById("overview-verdict-body").innerHTML = OVERVIEW_DATA.verdicts
+        .map(v => `<p class="leading-relaxed">${hydrateRichText(v)}</p>`)
+        .join("");
+
+      document.querySelectorAll("[data-inline-term]").forEach(el => {
+        const key = el.getAttribute("data-inline-term");
+        el.outerHTML = makeTermBtn(key);
+      });
+
+      const gCount = Object.keys(GLOSSARY).length;
+      document.getElementById("glossary-count-badge").textContent = `(${gCount})`;
+
+      document.getElementById("sec-first-intro").innerHTML = hydrateRichText(SECTION_INTROS.first);
+      document.getElementById("sec-viral-intro").innerHTML = hydrateRichText(SECTION_INTROS.viral);
+      document.getElementById("sec-official-intro").innerHTML = hydrateRichText(SECTION_INTROS.official);
+      document.getElementById("sec-compare-intro").innerHTML = hydrateRichText(SECTION_INTROS.compare);
+      document.getElementById("sec-map-intro").innerHTML = hydrateRichText(SECTION_INTROS.map);
+
+      const tlEl = document.getElementById("timeline-list");
+      tlEl.innerHTML = TIMELINE.map(item => `
+        <li class="relative">
+          <span class="absolute -left-[23px] top-1.5 w-3 h-3 rounded-full border-2 border-[var(--card)]" style="background:${toneColorVar(item.tone)}"></span>
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="badge-doc border ${toneClass(item.tone)}">${escapeHtml(item.tag)}</span>
+                <span class="text-xs font-mono font-semibold text-[var(--muted-foreground)]">${escapeHtml(item.date)}</span>
+              </div>
+              <button type="button" class="cite-pill" data-jump="${escapeHtml(item.jump)}" data-return-label="↩ 返回時間軸" data-return-id="sec-overview">
+                直達段落 ↗
+              </button>
+            </div>
+            <div class="text-sm font-bold leading-snug">${hydrateRichText(item.title)}</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${hydrateRichText(item.desc)}</p>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    function renderDocCard(doc) {
+      const isOpen = doc.defaultOpen !== false;
+      const metaHtml = doc.meta.map(m => {
+        const valHtml = m.isUrl
+          ? `<a href="${escapeHtml(m.v)}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline break-all">${escapeHtml(m.v)}</a>`
+          : `<span class="break-words">${hydrateRichText(m.v)}</span>`;
+        return `<div class="flex flex-col sm:flex-row sm:gap-2 text-xs py-1 border-b border-[var(--card-border)] last:border-b-0">
+          <span class="font-bold text-[var(--muted-foreground)] sm:w-28 shrink-0">${escapeHtml(m.k)}</span>
+          <div class="min-w-0 flex-1 text-[var(--foreground)]">${valHtml}</div>
+        </div>`;
+      }).join("");
+
+      const origHeading = doc.id === "DOC-2"
+        ? "經多方交叉核實之逐字關鍵摘錄（因原站防爬蟲，非整頁逐字）"
+        : "原始全文（逐字）";
+
+      const parasHtml = doc.paragraphs.map(p => `
+        <article id="${escapeHtml(p.pid)}" class="para-card rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 sm:p-4 space-y-2.5 transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="badge-doc border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">${escapeHtml(p.label)}</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">#${escapeHtml(p.pid)}</span>
+          </div>
+          <div class="para-orig space-y-1">
+            <div class="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-wide">${origHeading}</div>
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5 sm:p-3 text-xs sm:text-sm font-mono whitespace-pre-wrap break-words leading-relaxed overflow-x-auto">${hydrateVerbatim(p.orig)}</div>
+          </div>
+          <div class="para-zh space-y-1">
+            <div class="text-xs font-bold text-[var(--primary)]">繁體中文翻譯與重點（台灣用語）</div>
+            <div class="text-sm leading-relaxed text-[var(--foreground)]">${hydrateRichText(p.zh)}</div>
+          </div>
+        </article>
+      `).join("");
+
+      return `
+        <div id="doc-card-${escapeHtml(doc.id)}" data-doc-id="${escapeHtml(doc.id)}" class="doc-card rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+          <div class="p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="space-y-1.5 min-w-0 flex-1">
+                <span class="badge-doc border ${toneClass(doc.badgeTone)}">${escapeHtml(doc.badge)}</span>
+                <h3 class="text-base sm:text-lg font-extrabold leading-snug break-words">${hydrateRichText(doc.title)}</h3>
+              </div>
+              <button type="button" class="doc-toggle-btn shrink-0 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold hover:border-[var(--primary)] min-h-[34px]" data-doc-toggle="${escapeHtml(doc.id)}" aria-expanded="${isOpen ? "true" : "false"}">
+                ${isOpen ? "收合內文 ▴" : `展開 ${doc.paragraphs.length} 段全文 ▾`}
+              </button>
+            </div>
+            <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] px-3 py-1.5">${metaHtml}</div>
+            ${doc.note ? `<div class="rounded-xl border p-3 tint-primary text-xs sm:text-sm leading-relaxed">${hydrateRichText(doc.note)}</div>` : ""}
+          </div>
+          <div id="doc-body-${escapeHtml(doc.id)}" class="doc-body px-3 sm:px-5 pb-4 sm:pb-5 space-y-3 ${isOpen ? "" : "hidden"}">
+            ${parasHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllDocuments() {
+      document.getElementById("docs-first-container").innerHTML = DOCUMENTS.first.map(renderDocCard).join("");
+      document.getElementById("docs-viral-container").innerHTML = DOCUMENTS.viral.map(renderDocCard).join("");
+      document.getElementById("docs-official-container").innerHTML = DOCUMENTS.official.map(renderDocCard).join("");
+    }
+
+    function renderComparisons() {
+      const container = document.getElementById("compare-container");
+      container.innerHTML = COMPARISONS.map(cmp => `
+        <article id="${escapeHtml(cmp.id)}" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+          <div class="space-y-1.5">
+            <span class="badge-doc border ${toneClass(cmp.tone)}">${escapeHtml(cmp.badge)}</span>
+            <h3 class="text-base sm:text-lg font-extrabold leading-snug">${hydrateRichText(cmp.title)}</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${hydrateRichText(cmp.summary)}</p>
+          </div>
+          <div class="space-y-2.5">
+            ${cmp.rows.map(r => `
+              <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-sm font-extrabold text-[var(--foreground)]">${hydrateRichText(r.metric)}</span>
+                  <div class="flex flex-wrap gap-1">
+                    ${r.cites.map(c => `<button type="button" class="cite-pill" data-jump="${escapeHtml(c.pid)}" data-return-label="↩ 返回異同比對" data-return-id="${escapeHtml(cmp.id)}">${escapeHtml(c.label)} ↗</button>`).join("")}
+                  </div>
+                </div>
+                <div class="text-xs font-semibold text-[var(--primary)]">${hydrateRichText(r.meaning)}</div>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${hydrateRichText(r.detail)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 8. COMPLETE INTERACTIVE KNOWLEDGE MAP (SVG TOPOLOGY + LINKED EVIDENCE CARDS)
+    // =========================================================================
+    let activeDocFilter = "ALL";
+    let focusedMapId = null;
+
+    const DOC_FILTER_OPTIONS = [
+      { id: "ALL", label: "全部來源" },
+      { id: "DOC-1A", label: "DOC-1A 11月審計" },
+      { id: "DOC-1B", label: "DOC-1B #71902抓包" },
+      { id: "DOC-2", label: "DOC-2 Mooth/HN" },
+      { id: "DOC-3A", label: "DOC-3A Tibo主聲明" },
+      { id: "DOC-3B", label: "DOC-3B 三問三答" },
+      { id: "DOC-3C", label: "DOC-3C 前情與契約" }
+    ];
+
+    function renderMapFilters() {
+      const wrap = document.getElementById("map-filter-pills");
+      wrap.innerHTML = DOC_FILTER_OPTIONS.map(opt => {
+        const active = opt.id === activeDocFilter;
+        return `<button type="button" data-map-filter="${opt.id}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border min-h-[32px] transition-colors ${active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"}">${escapeHtml(opt.label)}</button>`;
+      }).join("");
+    }
+
+    function renderKnowledgeMapSvg() {
+      const svg = document.getElementById("knowledge-map-svg");
+      const nodeMap = new Map(KNOWLEDGE_MAP.map(m => [m.id, m]));
+
+      const defs = `
+        <defs>
+          <marker id="map-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" />
+          </marker>
+        </defs>
+      `;
+
+      const edgesSvg = MAP_EDGES.map(e => {
+        const a = nodeMap.get(e.from).svg;
+        const b = nodeMap.get(e.to).svg;
+        let x1, y1, x2, y2, lx, ly;
+        if (Math.abs(a.y - b.y) < 10) {
+          if (a.x < b.x) {
+            x1 = a.x + a.w; y1 = a.y + a.h / 2;
+            x2 = b.x - 4;   y2 = b.y + b.h / 2;
+          } else {
+            x1 = a.x;       y1 = a.y + a.h / 2;
+            x2 = b.x + b.w + 4; y2 = b.y + b.h / 2;
+          }
+          lx = (x1 + x2) / 2; ly = y1 - 8;
+        } else if (e.from === "map-scope" && e.to === "map-explosion") {
+          const sx = a.x + a.w / 2, sy = a.y + a.h;
+          const ex = b.x + b.w / 2, ey = b.y - 4;
+          const midY = (sy + ey) / 2;
+          return `
+            <path d="M ${sx} ${sy} C ${sx} ${midY}, ${ex} ${midY}, ${ex} ${ey}" fill="none" stroke="var(--error)" stroke-width="2" marker-end="url(#map-arrow)" opacity="0.85" />
+            <rect x="${(sx + ex) / 2 - 58}" y="${midY - 12}" width="116" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
+            <text x="${(sx + ex) / 2}" y="${midY + 3}" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">${escapeHtml(e.label)}</text>
+          `;
+        } else {
+          const sx = a.x + a.w - 30, sy = a.y + a.h;
+          const ex = b.x + 30, ey = b.y - 4;
+          const midX = (sx + ex) / 2, midY = (sy + ey) / 2;
+          return `
+            <line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#map-arrow)" opacity="0.7" />
+            <rect x="${midX - 60}" y="${midY - 11}" width="120" height="22" rx="6" fill="var(--card)" stroke="var(--border)" />
+            <text x="${midX}" y="${midY + 4}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${escapeHtml(e.label)}</text>
+          `;
+        }
+        return `
+          <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--muted-foreground)" stroke-width="1.8" ${e.dashed ? 'stroke-dasharray="5 4"' : ""} marker-end="url(#map-arrow)" />
+          <text x="${lx}" y="${ly}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="600">${escapeHtml(e.label)}</text>
+        `;
+      }).join("");
+
+      const nodesSvg = KNOWLEDGE_MAP.map(m => {
+        const matchesFilter = activeDocFilter === "ALL" || m.docIds.includes(activeDocFilter);
+        const dimmed = (!matchesFilter) || (focusedMapId && focusedMapId !== m.id);
+        const stroke = toneColorVar(m.tone);
+        const citeCount = m.points.reduce((acc, p) => acc + p.cites.length, 0);
+        return `
+          <g class="map-svg-node ${dimmed ? "dimmed" : ""}" data-map-node="${m.id}" role="button" tabindex="0" aria-label="${escapeHtml(m.code + ' ' + m.title)}">
+            <rect x="${m.svg.x}" y="${m.svg.y}" width="${m.svg.w}" height="${m.svg.h}" rx="14" fill="var(--content)" stroke="${stroke}" stroke-width="${focusedMapId === m.id ? 3 : 1.8}" />
+            <rect x="${m.svg.x + 12}" y="${m.svg.y + 12}" width="38" height="22" rx="6" fill="${stroke}" opacity="0.16" />
+            <text x="${m.svg.x + 31}" y="${m.svg.y + 27}" text-anchor="middle" fill="${stroke}" font-size="12" font-weight="800">${escapeHtml(m.code)}</text>
+            <text x="${m.svg.x + m.svg.w - 12}" y="${m.svg.y + 27}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${citeCount} 個段落連結</text>
+            <text x="${m.svg.x + 12}" y="${m.svg.y + 56}" fill="var(--foreground)" font-size="14" font-weight="800">${escapeHtml(m.title)}</text>
+            <text x="${m.svg.x + 12}" y="${m.svg.y + 77}" fill="var(--muted-foreground)" font-size="12">${escapeHtml(m.subtitle)}</text>
+            <text x="${m.svg.x + 12}" y="${m.svg.y + 98}" fill="var(--link)" font-size="12" font-weight="600">${escapeHtml("DOC-" + m.docIds.map(d => d.replace("DOC-", "")).join(" · "))}</text>
+          </g>
+        `;
+      }).join("");
+
+      const legend = `<text x="380" y="400" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">點擊任一節點即可聚焦下方對應板塊；每則資訊皆可點擊藍色標籤直達前半段原文段落</text>`;
+      svg.innerHTML = defs + edgesSvg + nodesSvg + legend;
+    }
+
+    function renderMapCards() {
+      const container = document.getElementById("map-cards-container");
+      const statusEl = document.getElementById("map-filter-status");
+      const resetBtn = document.getElementById("btn-reset-map-focus");
+
+      if (focusedMapId) {
+        resetBtn.classList.remove("hidden");
+      } else {
+        resetBtn.classList.add("hidden");
+      }
+
+      const activeOpt = DOC_FILTER_OPTIONS.find(o => o.id === activeDocFilter);
+      statusEl.textContent = focusedMapId
+        ? `已聚焦節點：${KNOWLEDGE_MAP.find(m => m.id === focusedMapId).title}`
+        : `目前顯示：${activeOpt ? activeOpt.label : "全部來源"}`;
+
+      container.innerHTML = KNOWLEDGE_MAP.map(m => {
+        const matchesFilter = activeDocFilter === "ALL" || m.docIds.includes(activeDocFilter);
+        const isFocused = focusedMapId === m.id;
+        const dimmed = (!matchesFilter) || (focusedMapId && !isFocused);
+
+        const filteredPoints = m.points.map((pt, idx) => {
+          const pointMatchesDoc = activeDocFilter === "ALL" || pt.cites.some(c => c.label.startsWith(activeDocFilter));
+          return `
+            <li class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 space-y-2 transition-opacity ${pointMatchesDoc ? "" : "opacity-35"}">
+              <div class="flex items-start gap-2">
+                <span class="shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold mt-0.5 border ${toneClass(m.tone)}">${idx + 1}</span>
+                <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed flex-1 min-w-0">${hydrateRichText(pt.text)}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 pl-7">
+                <span class="text-xs text-[var(--muted-foreground)] font-semibold">出處段落：</span>
+                ${pt.cites.map(c => `<button type="button" class="cite-pill" data-jump="${escapeHtml(c.pid)}" data-return-label="↩ 返回完整地圖 (${escapeHtml(m.code)})" data-return-id="${escapeHtml(m.id)}">${escapeHtml(c.label)} ↗</button>`).join("")}
+              </div>
+            </li>
+          `;
+        }).join("");
+
+        return `
+          <section id="${escapeHtml(m.id)}" class="map-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3 transition-all ${dimmed ? "dimmed" : ""} ${isFocused ? "focused" : ""}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="badge-doc border ${toneClass(m.tone)}">${escapeHtml(m.code)}</span>
+                <h3 class="text-base sm:text-lg font-extrabold truncate">${escapeHtml(m.title)}</h3>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                ${m.docIds.map(d => `<span class="badge-doc border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]">${escapeHtml(d)}</span>`).join("")}
+              </div>
+            </div>
+            <ol class="space-y-2">${filteredPoints}</ol>
+          </section>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 9. INTERACTIONS: JUMP TO PARAGRAPH, BACK-TO-MAP, LANG MODE, TERM SHEET, GLOSSARY
+    // =========================================================================
+    let lastReturnTarget = null;
+    let lastModalAnchorY = null;
+    const backBtn = document.getElementById("btn-back-to-map");
+    const termSheet = document.getElementById("term-sheet");
+    const termSheetPanel = document.getElementById("term-sheet-panel");
+    const glossaryModal = document.getElementById("glossary-modal");
+    const glossaryModalPanel = document.getElementById("glossary-modal-panel");
+
+    function isAutoHeightHost() {
+      const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      const winH = window.innerHeight || 0;
+      return (docH <= winH + 240 && docH > 1200) || (window.innerWidth < 640 && winH > 1100) || winH > 2200;
+    }
+
+    function positionAndShowModal(backdrop, panel, triggerEl, preserveAnchor = false) {
+      if (isAutoHeightHost()) {
+        backdrop.classList.add("anchored-mode");
+        const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        if (!preserveAnchor || lastModalAnchorY === null) {
+          if (triggerEl && triggerEl.isConnected && typeof triggerEl.getBoundingClientRect === "function") {
+            const rect = triggerEl.getBoundingClientRect();
+            lastModalAnchorY = rect.top + window.scrollY;
+          } else {
+            lastModalAnchorY = window.scrollY + 80;
+          }
+        }
+        backdrop.classList.add("open");
+        const panelH = panel.offsetHeight || 420;
+        const targetTop = Math.max(16, Math.min(lastModalAnchorY - 48, Math.max(16, docH - panelH - 24)));
+        panel.style.top = `${Math.round(targetTop)}px`;
+        requestAnimationFrame(() => {
+          panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      } else {
+        backdrop.classList.remove("anchored-mode");
+        panel.style.top = "";
+        backdrop.classList.add("open");
+        backdrop.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+      }
+    }
+
+    function returnToOrigin() {
+      if (lastReturnTarget) {
+        const el = document.getElementById(lastReturnTarget);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      backBtn.classList.add("hidden");
+      backBtn.classList.remove("inline-flex");
+      document.querySelectorAll(".inline-return-btn").forEach(b => b.remove());
+      lastReturnTarget = null;
+    }
+
+    function jumpToParagraph(pid, returnId, returnLabel) {
+      const target = document.getElementById(pid);
+      if (!target) return;
+
+      const docCard = target.closest(".doc-card");
+      if (docCard) {
+        const docId = docCard.getAttribute("data-doc-id");
+        const body = document.getElementById(`doc-body-${docId}`);
+        const toggle = docCard.querySelector(`[data-doc-toggle="${docId}"]`);
+        if (body && body.classList.contains("hidden")) {
+          body.classList.remove("hidden");
+          if (toggle) {
+            toggle.setAttribute("aria-expanded", "true");
+            toggle.textContent = "收合內文 ▴";
+          }
+        }
+      }
+
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.remove("para-highlight");
+      void target.offsetWidth;
+      target.classList.add("para-highlight");
+
+      document.querySelectorAll(".inline-return-btn").forEach(b => b.remove());
+      if (returnId) {
+        lastReturnTarget = returnId;
+        const label = returnLabel || "↩ 返回完整地圖";
+        const headerRow = target.firstElementChild;
+        if (headerRow) {
+          const inlineBtn = document.createElement("button");
+          inlineBtn.type = "button";
+          inlineBtn.className = "inline-return-btn px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold";
+          inlineBtn.textContent = label;
+          inlineBtn.addEventListener("click", returnToOrigin);
+          headerRow.appendChild(inlineBtn);
+        }
+        if (!isAutoHeightHost()) {
+          backBtn.textContent = label;
+          backBtn.classList.remove("hidden");
+          backBtn.classList.add("inline-flex");
+        } else {
+          backBtn.classList.add("hidden");
+          backBtn.classList.remove("inline-flex");
+        }
+      }
+    }
+
+    backBtn.addEventListener("click", returnToOrigin);
+
+    // Global display mode toggle (both / zh-only / orig-only)
+    const LANG_MODES = [
+      { id: "both", label: "對照模式" },
+      { id: "zh", label: "僅繁中翻譯" },
+      { id: "orig", label: "僅原始全文" }
+    ];
+    let langModeIdx = 0;
+
+    function applyLangMode() {
+      const mode = LANG_MODES[langModeIdx];
+      document.getElementById("btn-lang-mode").textContent = mode.label;
+      document.querySelectorAll(".para-orig").forEach(el => {
+        el.classList.toggle("hidden", mode.id === "zh");
+      });
+      document.querySelectorAll(".para-zh").forEach(el => {
+        el.classList.toggle("hidden", mode.id === "orig");
+      });
+    }
+
+    document.getElementById("btn-lang-mode").addEventListener("click", () => {
+      langModeIdx = (langModeIdx + 1) % LANG_MODES.length;
+      applyLangMode();
+    });
+
+    // Term Detail Modal
+    function openTermSheet(key, triggerEl) {
+      const item = GLOSSARY[key];
+      if (!item) return;
+      const fromInsideModal = Boolean(triggerEl && (triggerEl.closest("#term-sheet") || triggerEl.closest("#glossary-modal")));
+      document.getElementById("term-sheet-cat").textContent = item.cat;
+      document.getElementById("term-sheet-en").textContent = item.en;
+      document.getElementById("term-sheet-zh").textContent = item.zh;
+      document.getElementById("term-sheet-desc").textContent = item.desc;
+      document.getElementById("term-sheet-role").textContent = item.role;
+
+      const relWrap = document.getElementById("term-sheet-related-wrap");
+      const relBox = document.getElementById("term-sheet-related");
+      if (item.related && item.related.length) {
+        relWrap.classList.remove("hidden");
+        relBox.innerHTML = item.related
+          .filter(rk => GLOSSARY[rk])
+          .map(rk => `<button type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold hover:border-[var(--primary)]" data-term="${rk}">${escapeHtml(INLINE_LABELS[rk] || GLOSSARY[rk].en)}</button>`)
+          .join("");
+      } else {
+        relWrap.classList.add("hidden");
+        relBox.innerHTML = "";
+      }
+
+      glossaryModal.classList.remove("open");
+      positionAndShowModal(termSheet, termSheetPanel, triggerEl, fromInsideModal);
+      termSheetPanel.scrollTop = 0;
+    }
+
+    function closeTermSheet() {
+      termSheet.classList.remove("open");
+      if (!glossaryModal.classList.contains("open")) {
+        document.body.style.overflow = "";
+        lastModalAnchorY = null;
+      }
+    }
+
+    document.getElementById("term-sheet-close").addEventListener("click", closeTermSheet);
+    termSheet.addEventListener("click", e => {
+      if (e.target === termSheet) closeTermSheet();
+    });
+
+    // Full Glossary Modal
+    const glossarySearch = document.getElementById("glossary-search");
+    let glossaryCat = "全部";
+
+    function renderGlossaryCategories() {
+      const cats = ["全部", ...new Set(Object.values(GLOSSARY).map(v => v.cat))];
+      document.getElementById("glossary-cat-pills").innerHTML = cats.map(c => {
+        const active = c === glossaryCat;
+        return `<button type="button" data-glossary-cat="${escapeHtml(c)}" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold border min-h-[30px] ${active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]"}">${escapeHtml(c)}</button>`;
+      }).join("");
+    }
+
+    function renderGlossaryList() {
+      const q = (glossarySearch.value || "").trim().toLowerCase();
+      const entries = Object.entries(GLOSSARY).filter(([k, v]) => {
+        if (glossaryCat !== "全部" && v.cat !== glossaryCat) return false;
+        if (!q) return true;
+        return (
+          v.en.toLowerCase().includes(q) ||
+          v.zh.toLowerCase().includes(q) ||
+          v.desc.toLowerCase().includes(q) ||
+          v.role.toLowerCase().includes(q) ||
+          k.includes(q)
+        );
+      });
+
+      const listEl = document.getElementById("glossary-list");
+      if (!entries.length) {
+        listEl.innerHTML = `<p class="text-sm text-[var(--muted-foreground)] text-center py-8">找不到符合「${escapeHtml(q)}」的專有名詞</p>`;
+        return;
+      }
+
+      listEl.innerHTML = entries.map(([k, v]) => `
+        <button type="button" data-term="${k}" class="w-full text-left rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 hover:border-[var(--primary)] transition-colors space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-extrabold text-[var(--foreground)] break-words">${escapeHtml(v.en)}</span>
+            <span class="badge-doc border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] shrink-0">${escapeHtml(v.cat)}</span>
+          </div>
+          <div class="text-xs font-semibold text-[var(--primary)]">${escapeHtml(v.zh)}</div>
+          <p class="text-xs text-[var(--muted-foreground)] line-clamp-2">${escapeHtml(v.desc)}</p>
+        </button>
+      `).join("");
+    }
+
+    function openGlossaryModal(triggerEl) {
+      termSheet.classList.remove("open");
+      renderGlossaryCategories();
+      renderGlossaryList();
+      positionAndShowModal(glossaryModal, glossaryModalPanel, triggerEl);
+    }
+
+    function closeGlossaryModal() {
+      glossaryModal.classList.remove("open");
+      if (!termSheet.classList.contains("open")) {
+        document.body.style.overflow = "";
+        lastModalAnchorY = null;
+      }
+    }
+
+    document.getElementById("btn-open-glossary").addEventListener("click", e => openGlossaryModal(e.currentTarget));
+    document.getElementById("glossary-modal-close").addEventListener("click", closeGlossaryModal);
+    glossaryModal.addEventListener("click", e => {
+      if (e.target === glossaryModal) closeGlossaryModal();
+    });
+    glossarySearch.addEventListener("input", renderGlossaryList);
+
+    // Unified delegated click handler
+    document.addEventListener("click", e => {
+      const termBtn = e.target.closest("[data-term]");
+      if (termBtn) {
+        openTermSheet(termBtn.getAttribute("data-term"), termBtn);
+        return;
+      }
+
+      const jumpBtn = e.target.closest("[data-jump]");
+      if (jumpBtn) {
+        jumpToParagraph(
+          jumpBtn.getAttribute("data-jump"),
+          jumpBtn.getAttribute("data-return-id"),
+          jumpBtn.getAttribute("data-return-label")
+        );
+        return;
+      }
+
+      const toggleBtn = e.target.closest("[data-doc-toggle]");
+      if (toggleBtn) {
+        const docId = toggleBtn.getAttribute("data-doc-toggle");
+        const body = document.getElementById(`doc-body-${docId}`);
+        const isHidden = body.classList.toggle("hidden");
+        const count = body.querySelectorAll(".para-card").length;
+        toggleBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+        toggleBtn.textContent = isHidden ? `展開 ${count} 段全文 ▾` : "收合內文 ▴";
+        return;
+      }
+
+      const filterBtn = e.target.closest("[data-map-filter]");
+      if (filterBtn) {
+        activeDocFilter = filterBtn.getAttribute("data-map-filter");
+        focusedMapId = null;
+        renderMapFilters();
+        renderKnowledgeMapSvg();
+        renderMapCards();
+        return;
+      }
+
+      const mapNode = e.target.closest("[data-map-node]");
+      if (mapNode) {
+        const id = mapNode.getAttribute("data-map-node");
+        focusedMapId = focusedMapId === id ? null : id;
+        renderKnowledgeMapSvg();
+        renderMapCards();
+        if (focusedMapId) {
+          const card = document.getElementById(focusedMapId);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+
+      const gCatBtn = e.target.closest("[data-glossary-cat]");
+      if (gCatBtn) {
+        glossaryCat = gCatBtn.getAttribute("data-glossary-cat");
+        renderGlossaryCategories();
+        renderGlossaryList();
+        return;
+      }
+    });
+
+    document.getElementById("btn-reset-map-focus").addEventListener("click", () => {
+      focusedMapId = null;
+      renderKnowledgeMapSvg();
+      renderMapCards();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeTermSheet();
+        closeGlossaryModal();
+      }
+    });
+
+    // Theme toggle (persisted in localStorage)
+    (function initThemeToggle() {
+      const root = document.documentElement;
+      const btn = document.getElementById("btn-theme-toggle");
+      const saved = (() => { try { return localStorage.getItem("oai-diff-theme"); } catch { return null; } })();
+      if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
+      function isDarkNow() {
+        const t = root.getAttribute("data-theme");
+        if (t === "dark") return true;
+        if (t === "light") return false;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+      function syncIcon() { btn.textContent = isDarkNow() ? "☀️" : "🌙"; }
+      syncIcon();
+      btn.addEventListener("click", () => {
+        const next = isDarkNow() ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("oai-diff-theme", next); } catch {}
+        syncIcon();
+      });
+    })();
+
+    // =========================================================================
+    // 10. INITIALIZE
+    // =========================================================================
+    renderOverviewAndTimeline();
+    renderAllDocuments();
+    renderComparisons();
+    renderMapFilters();
+    renderKnowledgeMapSvg();
+    renderMapCards();
+    applyLangMode();
+  </script>
+</body>
+</html>
